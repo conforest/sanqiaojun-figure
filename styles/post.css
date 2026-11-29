@@ -1,0 +1,140 @@
+/* 推文图样式：颜色全部来自 visual-core 主题变量，尺寸全部来自 rules.py */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:var(--W);background:var(--page);color:var(--m-text);font-family:var(--font-zh);padding:var(--pad-y) var(--pad-x) calc(var(--pad-y) * .7);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
+.ink:before{content:"";position:absolute;right:-30%;top:-35%;width:90%;height:75%;background:radial-gradient(closest-side,var(--hot-glow),transparent);opacity:.45;pointer-events:none}
+body>*{position:relative}
+.p-title{white-space:pre-line;font-size:var(--fs-title);font-weight:900;line-height:1.28;letter-spacing:-.01em}
+.p-sub{font-size:var(--fs-note);color:var(--m-sub);line-height:1.5;margin-top:var(--sp-s)}
+.p-hot{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-sign{display:flex;gap:var(--sp-s);align-items:center;margin-top:var(--sp-xl);font-size:var(--fs-sign);color:var(--m-dim);letter-spacing:.08em}
+.p-sign span{margin-left:auto}
+.p-sign b{font-weight:700;color:var(--m-sub)}
+.p-sign:before{content:"";width:calc(var(--fs-sign) * 2.4);height:4px;border-radius:2px;background:var(--grad)}
+
+/* 方向 A：清单式（大字、细分隔线、唯一焦点行） */
+.p-list{margin-top:var(--sp-xl)}
+.p-list .row{display:flex;align-items:center;justify-content:space-between;padding:var(--sp-m) 0;border-top:2px solid var(--m-rule);font-size:var(--fs-body)}
+.p-list .row:last-child{border-bottom:2px solid var(--m-rule)}
+.p-list .k{font-weight:700}
+.p-list .v{display:flex;align-items:center;gap:var(--sp-s);font-weight:800}
+.p-list .v:before{content:"";width:calc(var(--fs-body) * .36);height:calc(var(--fs-body) * .36);border-radius:50%;background:var(--m-text)}
+.p-list .v.off{color:var(--m-sub);font-weight:600}
+.p-list .v.off:before{background:transparent;box-shadow:inset 0 0 0 4px var(--m-sub)}
+.p-list .row.focus{border-top-color:var(--hot);position:relative}
+.p-list .row.focus .v{color:var(--hot)}
+.p-list .row.focus .v:before{background:transparent;box-shadow:inset 0 0 0 4px var(--hot)}
+.p-list .row.focus+.row,.p-list .row.focus:last-child{border-bottom-color:var(--hot)}
+.p-answer{white-space:pre-line;margin-top:var(--sp-l);font-size:var(--fs-lead);font-weight:900;line-height:1.35}
+
+/* 方向 B：卡片式（浅底、一张白卡、焦点行填色） */
+.p-card{margin-top:var(--sp-xl);background:var(--m-fill);border-radius:var(--r);box-shadow:var(--m-shadow);padding:var(--sp-xs) var(--sp-l)}
+.p-card .row{display:flex;align-items:center;justify-content:space-between;padding:var(--sp-m) 0;font-size:var(--fs-body)}
+.p-card .row+.row{border-top:2px solid var(--m-rule)}
+.p-card .k{font-weight:700}
+.p-card .v{font-weight:800}
+.p-card .v.off{color:var(--m-sub);font-weight:600}
+.p-card .row.focus{margin:0 calc(var(--sp-l) * -1);padding-left:var(--sp-l);padding-right:var(--sp-l);background:var(--hot-tint);border-top-color:transparent}
+.p-card .row.focus+.row{border-top-color:transparent}
+.p-card .row.focus .v{color:var(--hot)}
+.p-card .row.focus:last-child{border-radius:0 0 var(--r) var(--r);margin-bottom:calc(var(--sp-xs) * -1)}
+
+/* ───── 图表类配图：线条全部用 CSS 画，颜色只取变量 ───── */
+.p-fig{margin-top:var(--sp-xl)}
+.p-box{background:var(--m-fill2);box-shadow:var(--m-shadow);border-radius:var(--r);padding:var(--sp-s) var(--sp-m);font-size:var(--fs-body);font-weight:800;line-height:1.3}
+.p-box.focus{box-shadow:0 0 0 4px var(--hot),0 20px 60px -20px var(--hot-glow)}
+.p-box.focus .t{color:var(--hot)}
+.p-down{height:calc(var(--sp-l) * 1.1);position:relative}
+.p-down:before{content:"";position:absolute;left:50%;top:10px;bottom:16px;width:4px;margin-left:-2px;background:var(--m-wire);border-radius:2px}
+.p-down:after{content:"";position:absolute;left:50%;bottom:4px;width:18px;height:18px;margin-left:-9px;border-right:4px solid var(--m-wire);border-bottom:4px solid var(--m-wire);transform:rotate(45deg)}
+.p-note{font-size:var(--fs-note);color:var(--m-sub);font-weight:500;line-height:1.4}
+
+/* 流程图：竖排主干，出口挂在右侧 */
+.p-flow .r{display:grid;grid-template-columns:1fr calc(var(--sp-l) * 1.2) .9fr;align-items:center}
+.p-flow .r .p-box{text-align:center}
+.p-flow .r.end .p-box{background:transparent;box-shadow:inset 0 0 0 3px var(--m-rule);color:var(--m-sub)}
+.p-flow .link{height:0;border-top:4px dashed var(--m-wire);position:relative}
+.p-flow .link:after{content:"";position:absolute;right:2px;top:-13px;width:18px;height:18px;border-right:4px solid var(--m-wire);border-top:4px solid var(--m-wire);transform:rotate(45deg)}
+.p-flow .exit{border-radius:var(--r);padding:var(--sp-xs) var(--sp-s);box-shadow:inset 0 0 0 3px var(--m-rule)}
+.p-flow .exit b{display:block;font-size:var(--fs-note);font-weight:800;line-height:1.35}
+.p-flow .exit.focus{box-shadow:inset 0 0 0 4px var(--hot)}
+.p-flow .exit.focus b{color:var(--hot)}
+.p-flow .gap{display:grid;grid-template-columns:1fr calc(var(--sp-l) * 1.2) .9fr}
+
+/* 架构图：分层，层内模块两列 */
+.p-arch .layer{background:var(--m-fill);box-shadow:var(--m-shadow);border-radius:calc(var(--r) * 1.2);padding:var(--sp-m)}
+.p-arch .lh{display:flex;align-items:center;gap:var(--sp-xs);font-size:var(--fs-note);font-weight:700;color:var(--m-sub);letter-spacing:.06em;margin-bottom:var(--sp-s)}
+.p-arch .lh:before{content:"";width:12px;height:12px;border-radius:3px;background:var(--m-sub)}
+.p-arch .mods{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-s)}
+.p-arch .mods .p-box{font-size:var(--fs-note);text-align:center;padding:var(--sp-s) var(--sp-xs)}
+.p-arch .layer.has-focus .lh{color:var(--m-text)}.p-arch .layer.has-focus .lh:before{background:var(--hot)}
+
+/* 思维导图：竖向树（手机上横向放射会挤成一团） */
+.p-mind .root{display:inline-block;padding:var(--sp-s) var(--sp-l);border-radius:999px;background:var(--m-fill2);box-shadow:0 0 0 3px var(--hot),0 0 50px -4px var(--hot-glow),inset 0 0 30px -10px var(--hot-glow);font-size:var(--fs-lead);font-weight:900}
+.p-mind .root span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-mind .tree{margin-left:calc(var(--sp-m) + 2px);border-left:4px solid var(--m-wire);padding-top:var(--sp-s)}
+.p-mind .br{position:relative;padding:var(--sp-s) 0 var(--sp-s) var(--sp-l)}
+.p-mind .br:before{content:"";position:absolute;left:0;top:calc(var(--sp-s) + var(--fs-body) * .65);width:calc(var(--sp-l) - 16px);border-top:4px solid var(--m-wire)}
+.p-mind .br:last-child{background:var(--page);margin-left:-4px;padding-left:calc(var(--sp-l) + 4px)}
+.p-mind .br:last-child:after{content:"";position:absolute;left:0;top:0;height:calc(var(--sp-s) + var(--fs-body) * .65);border-left:4px solid var(--m-wire)}
+.p-mind .br:last-child:before{left:0}
+.p-mind .bt{font-size:var(--fs-body);font-weight:900}
+.p-mind .leaves{display:flex;flex-wrap:wrap;gap:var(--sp-xs);margin-top:var(--sp-xs)}
+.p-mind .leaf{font-size:var(--fs-note);padding:6px var(--sp-s);border-radius:12px;background:var(--m-chipbg)}
+.p-mind .leaf.focus{background:transparent;box-shadow:inset 0 0 0 4px var(--hot);color:var(--hot);font-weight:800}
+
+/* 界面图：完整 390×844 真实比例；屏内是亮色 App（主题 paper 变量作用在 .scr 内），字号按真实界面，豁免手机阅读下限 */
+.p-ui{display:flex;justify-content:center}
+.p-phone{transform-origin:top left;width:390px;height:844px;border-radius:56px;padding:11px;background:var(--m-fill2);box-shadow:0 0 0 2px var(--m-rule),0 40px 90px -30px var(--hot-glow),0 30px 60px -20px rgba(0,0,0,.6);position:relative}
+.p-phone .scr{width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--m-fill);color:var(--m-text);position:relative;font-family:var(--font-zh)}
+.p-phone .sb{height:54px;position:relative;display:grid;grid-template-columns:1fr 126px 1fr;align-items:center;padding-top:4px;font-size:16px;font-weight:600}
+.p-phone .sb .tm{justify-self:center}
+.p-phone .sb .ic{justify-self:center;grid-column:3}
+/* 灵动岛：按 iPhone 实际位置，屏幕水平居中、距顶 11px、126×37，状态栏时间和图标分居左右两耳居中 */
+.p-phone .island{position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;border-radius:19px;background:var(--m-text)}
+.p-phone .sb .ic{display:flex;gap:6px;align-items:center}
+.p-phone .top{height:50px;display:flex;align-items:center;gap:10px;padding:0 14px}
+.p-phone .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--hot-tint),var(--hot))}
+.p-phone .who{flex:1;font-size:15px;font-weight:600}
+.p-phone .follow{font-size:13px;font-weight:700;color:var(--hot);padding:5px 14px;border-radius:15px;box-shadow:inset 0 0 0 1.2px var(--hot)}
+.p-phone .photo{height:400px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hot-tint) 0%,var(--hot-soft) 40%,var(--hot) 62%,var(--hot-ring) 66%)}
+.p-phone .photo .sun{position:absolute;left:50%;top:180px;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:var(--m-fill);box-shadow:0 0 60px 20px var(--hot-soft)}
+.p-phone .photo .hill{position:absolute;left:-10%;right:-10%;top:232px;height:60px;background:color-mix(in srgb,var(--m-text) 70%,var(--hot));border-radius:50% 60% 0 0/100% 100% 0 0}
+.p-phone .photo .sea{position:absolute;left:0;right:0;top:262px;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--hot) 45%,var(--m-text)),var(--m-text))}
+.p-phone .photo .sea:after{content:"";position:absolute;left:44%;width:12%;top:6px;height:70px;background:repeating-linear-gradient(180deg,var(--hot-soft) 0 3px,transparent 3px 11px)}
+.p-phone .cnt{position:absolute;right:12px;top:12px;font-size:12px;color:var(--m-inv);background:rgba(0,0,0,.35);border-radius:10px;padding:2px 8px}
+.p-phone .dots{display:flex;justify-content:center;gap:5px;padding:9px 0 2px}.p-phone .dots i{width:6px;height:6px;border-radius:50%;background:var(--m-rule)}.p-phone .dots i.on{background:var(--hot)}
+.p-phone .body{padding:6px 16px 0}
+.p-phone .tt{font-size:17px;font-weight:700;line-height:1.4}
+.p-phone .tx{font-size:15px;line-height:1.55;margin-top:6px}
+.p-phone .tags{margin-top:4px;font-size:15px;color:color-mix(in srgb,var(--hot) 55%,var(--m-bad))}.p-phone .tags span{margin-right:8px}
+.p-phone .lab{margin-top:9px}
+.p-phone .ai{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--m-sub);background:var(--m-chipbg);border-radius:4px;padding:3px 7px}
+.p-phone .meta{font-size:12px;color:var(--m-dim);margin-top:9px}
+.p-phone .bar{position:absolute;left:0;right:0;bottom:30px;height:52px;display:flex;align-items:center;gap:14px;padding:0 14px;border-top:1px solid var(--m-rule);background:var(--m-fill)}
+.p-phone .inp{flex:1;display:flex;align-items:center;gap:6px;height:34px;border-radius:17px;background:var(--m-chipbg);color:var(--m-dim);font-size:13px;padding:0 12px}
+.p-phone .st{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:600}
+.p-phone .home{position:absolute;left:50%;bottom:9px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--m-text)}
+.p-phone .hl{position:relative;display:inline-block;border-radius:6px;box-shadow:0 0 0 2px var(--hot),0 0 16px var(--hot-glow)}
+.p-phone .pin{position:absolute;right:-32px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:var(--hot);color:var(--on-hot);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--m-fill)}
+.p-pins{margin-top:var(--sp-l)}
+.p-pins .pn{display:flex;gap:var(--sp-s);align-items:flex-start;font-size:var(--fs-note);line-height:1.45;padding:var(--sp-xs) 0}
+.p-pins .pn b{flex:0 0 calc(var(--fs-note) * 1.4);height:calc(var(--fs-note) * 1.4);border-radius:50%;background:transparent;box-shadow:inset 0 0 0 3px var(--hot);color:var(--hot);display:flex;align-items:center;justify-content:center;font-size:var(--min-px);margin-top:4px}
+/* 打码：用户昵称、头像默认打码，避免引流（app.mask=false 关闭） */
+.p-phone .who .mask{display:inline-block;filter:blur(4.5px);opacity:.85;user-select:none}
+.p-phone .av.mask{filter:blur(3px)}
+/* 界面图 · 列表页（设置页、详细信息页） */
+.p-phone .scr:has(.nav2){background:var(--m-fill2)}
+.p-phone .nav2{justify-content:space-between}.p-phone .nav2 .ttl{font-size:17px;font-weight:700}
+.p-phone .thumb{padding:6px 16px 4px}.p-phone .thumb .photo{height:220px;border-radius:14px}
+.p-phone .thumb .photo .sun{top:80px;width:60px;height:60px;margin-left:-30px}.p-phone .thumb .photo .hill{top:112px;height:40px}.p-phone .thumb .photo .sea{top:132px}
+.p-phone .gname{font-size:13px;color:var(--m-sub);padding:18px 32px 6px}
+.p-phone .grp{margin:0 16px;background:var(--m-fill);border-radius:12px;overflow:visible}
+.p-phone .cell{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;font-size:15px}
+.p-phone .cell+.cell{border-top:1px solid var(--m-rule)}
+.p-phone .cell .vl{color:var(--m-sub);font-size:15px}
+.p-phone .cell .hl .lb{padding:2px 4px}
+.p-phone .sw{display:inline-block;width:51px;height:31px;border-radius:16px;background:var(--m-chipbg);position:relative;vertical-align:middle}
+.p-phone .sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:var(--m-fill);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.p-phone .sw.on{background:var(--hot)}.p-phone .sw.on:after{left:22px}
+/* 没有出口的流程图：主干独占整行，不留右侧空列 */
+.p-flow.solo .r,.p-flow.solo .gap{grid-template-columns:1fr 0 0}

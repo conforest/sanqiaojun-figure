@@ -1,0 +1,75 @@
+# 配图类型 v0.2（2026-11-29）
+# 配图 = 图表关系（流程图、架构图、思维导图、界面图、对照表），出图交给 post-figure（推文作图 skill）。
+# 每张图对应大纲里的一拍（Beat），默认由这一拍的写作手法决定画成什么；
+# 大纲里的 beat 写了 figure: <类型> 时，以大纲为准（适合架构图、思维导图这类不由手法决定的图）。
+# 字段：
+#   from        哪些手法会触发这种图（technique-skill/techniques.yaml）
+#   mode        auto = 自动出图；annotate = 需要真实截图
+#   enabled     false = 暂不规划（文字卡类，2026-11-29 本人定：配图以图表关系为主）
+#   priority    一节只放一张图时，优先级高的先上
+#   limits      字数上限：标题、每格
+#   max         每篇最多几张这种图（默认 2）
+# 通用规则（2026-11-29 本人定）：
+#   - 图里只放内容本身，不写"方案原型""示意"之类制作备注；出处写在图下方的图注里，不进图
+#   - 橙色只给一个焦点；渐变只上字，不铺大色块
+types:
+  - id: flow
+    name: 流程图
+    from: [H05, H18]
+    mode: auto
+    fields: {title: 标题, steps: "[{t, exit?:{if, then}, end?}]", focus: 第几步的出口, answer: 可选一句结论}
+    priority: 5
+    limits: {title: 20, cell: 16}
+  - id: compare
+    name: 对照表
+    from: [H07]
+    mode: auto
+    fields: {title: 标题, sub: 一句说明, rows: "[{k, v, ok}]", focus: 第几行, answer: 可选一句结论}
+    priority: 5
+    limits: {title: 20, cell: 24}
+  - id: ui
+    name: 界面图
+    from: [H04, H11]
+    mode: auto
+    fields: {title: 标题, app: "page=post 内容详情页 {author,title,text,tags,labels[{text,mark}],meta,stats} / page=list 列表页 {screen_title,thumb,groups[{name,rows[{k,v|toggle,mark}]}]}", notes: 按 mark 编号的说明}
+    priority: 4
+    limits: {title: 20, cell: 30}
+    rules:
+      - 按手机真实比例完整画，还原常见 App 的页面结构，但不画任何品牌 logo、名称和专属配色
+      - 用户昵称、头像默认打码
+      - 平台提示原话、菜单路径必须来自这一拍的材料
+  - id: arch
+    name: 架构图
+    from: []          # 不由手法触发；大纲 beat 写 figure: arch
+    mode: auto
+    fields: {title: 标题, layers: "[{name, mods[]}]", focus: "层.模块", answer: 可选一句结论}
+    priority: 4
+    limits: {title: 20, cell: 10}
+  - id: mind
+    name: 思维导图
+    from: []          # 不由手法触发；大纲 beat 写 figure: mind（常用在全文梳理）
+    mode: auto
+    fields: {title: 标题, root: 中心词, branches: "[{t, leaves[]}]", focus: "分支.叶子"}
+    priority: 3
+    limits: {title: 20, cell: 10}
+  - id: number
+    name: 数字卡
+    from: [H10]
+    enabled: false
+    mode: auto
+    priority: 2
+    limits: {title: 20, cell: 30}
+  - id: quote
+    name: 原文高亮卡
+    from: [H08, H19]
+    enabled: false
+    mode: auto
+    priority: 1
+    limits: {title: 24, cell: 90}
+  - id: shot
+    name: 真实截图标注（可选）
+    from: []
+    mode: annotate
+    fields: {image: 本人提供的真实截图, boxes: "标注框 [{x,y,w,h,label}]"}
+    priority: 0
+    limits: {title: 20, cell: 12}

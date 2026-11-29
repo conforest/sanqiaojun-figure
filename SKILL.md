@@ -1,0 +1,66 @@
+---
+name: "sanqiaojun-figure"
+description: "三桥君推文配图：把文章大纲里需要图的段落，画成手机上看得清的流程图、架构图、思维导图、界面图、对照表，自检后按原话位置插进正文。与课件 course-html-ppt 共用橙色视觉基因，排版规则单独为推文定。"
+license: "Proprietary - All Rights Reserved"
+metadata:
+  version: "0.1.0"
+  author: "sanqiaojun"
+  alias: "conforest"
+  copyright_holder: "三桥君"
+  copyright: "Copyright © 2026 三桥君. All rights reserved."
+  status: "online"
+  created: "2026-11-29"
+  last_updated: "2026-11-29"
+---
+
+# 三桥君推文配图
+
+配图讲的是**关系**：流程、分层、结构、界面。不是文字卡片，也不是把幻灯片缩小贴进文章。
+
+## 什么时候用
+- 写公众号文章时，要给某几段配图。
+- 已有大纲（outline.json）和写作手法分配（techniques.json），或者直接手写一份配图清单（images.json）。
+
+## 一条命令链
+```
+python3 scripts/plan_images.py plan outline.json techniques.json -o images.json   # 选哪几拍配什么图
+#  → 填每张图的 data（字段见 image_types.yaml）、anchor（正文里这一拍的原话片段）、caption（出处图注）
+python3 scripts/plan_images.py check outline.json images.json                     # P1–P8，不过不出图
+node scripts/render.js images.json out/                                            # 出图 + 自检
+python3 scripts/insert_images.py article.md images.json out -o article.with-images.md   # 插图，正文一字不改
+```
+之后交给公众号排版（wechat-post-skill 的 build_post.py），它认 Markdown 图片行。
+
+## 五种图（image_types.yaml）
+| type | 图 | 默认由什么触发 | 手机上的取舍 |
+|---|---|---|---|
+| flow | 流程图 | 拆成步骤（H05）、替产品做决定（H18） | 主干竖排，出口挂右侧；没有出口时主干占满一行 |
+| compare | 对照表 | 前后对照（H07） | 清单式，焦点行描橙线 |
+| ui | 界面图 | 手边就能试（H04）、平台原话当证据（H11） | 390×844 完整真实比例，还原常见 App 页面（内容详情页 / 列表页）；昵称头像打码；屏内编号 ↔ 下方说明 |
+| arch | 架构图 | 大纲 beat 写 `figure: arch` | 分层竖排，层内模块两列 |
+| mind | 思维导图 | 大纲 beat 写 `figure: mind` | 竖向树，不用横向放射 |
+
+## 排版规则（scripts/rules.py）
+所有尺寸从"图在手机上实际显示多宽"倒推：1080 宽的图在手机上约 343pt 宽。
+- 标题 26pt、结论 19pt、正文 16pt、注释 13.5pt（图内约 82 / 60 / 50 / 43px）；任何正文不小于 13pt（界面图屏内按真实界面字号，豁免）。
+- 宽固定 1080，高随内容。不做 PPT 式固定画布。
+- 一图一个观点、一个焦点。不加页眉、角标、页脚，只留一条署名。
+
+## 审美规则（本人定稿，2026-11-29）
+- **橙色**按课件封面的用法：焦点 = 暗底 + 橙色描边 + 柔光；渐变只上字；不铺大块渐变（会有 AI 味）。
+- **图里只放内容**：不写"方案原型""示意""按真实比例画"之类制作备注；出处放在图下方的图注里。
+- **界面图要像真的**：真实比例、灵动岛在正中（距顶 11、126×37）、状态栏两耳对称；不画任何品牌 logo、名称和专属配色；用户昵称、头像默认打码，避免引流。
+- 颜色只写在 `themes/*.json`；`styles/post.css` 只用变量（测试会查）。
+
+## 检查
+- `plan_images.py check`：P1 每张图对应大纲一拍 · P2 每节最多一张 · P3 3–6 张 · P4 事实来自这一拍的出处 · P5 相邻不同类 · P6 字数和系统叫法 · P7 截图不自造 · P8 界面图无品牌、已打码、编号和说明对得上、无制作备注。
+- `render.js` 出图自检：手机上字号不小于 13pt、焦点只有一个；不过则退出码非 0。
+- `python3 -m pytest -q tests`：主题与课件一致、色值只在主题、全部样例能出图并通过自检。
+
+## 与其他 skill 的关系
+- **course-html-ppt**：共用视觉基因（themes/orange.json 与课件 visual-core 一致，测试里钉住主色）。排版不共用：横屏课件和竖长推文图的最优解相反。
+- **sanqiaojun-writer / wechat-post-skill**：写作在要配图的地方留原话，本 skill 按原话插图；排版脚本负责成稿。
+- **人设**：`plan_images.py` 读人设里的系统层叫法清单，防止图里出现；路径用环境变量 `SANQIAOJUN_PERSONA` 指定。
+
+## 依赖
+Node 18+ 与 playwright（Chromium），Python 3 与 PyYAML、Pillow（测试用）。

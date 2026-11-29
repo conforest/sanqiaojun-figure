@@ -1,0 +1,251 @@
+{
+ "outline": "../owner-library/examples/watermark/outline.with-owner.json",
+ "order": [
+  "J_legal",
+  "J_hidden",
+  "J_implicit",
+  "J_platform",
+  "J_lost",
+  "J_detect",
+  "J_cond",
+  "J_duty",
+  "J_declare",
+  "J_follow",
+  "J_ban"
+ ],
+ "plan": [
+  {
+   "node": "J_legal",
+   "unit": "open",
+   "slot": "open",
+   "technique": "H01",
+   "reason": "文本命中「开场」"
+  },
+  {
+   "node": "J_legal",
+   "unit": "b1",
+   "slot": "M",
+   "technique": "H02",
+   "reason": "文本命中「场景」"
+  },
+  {
+   "node": "J_legal",
+   "unit": "b2",
+   "slot": "J",
+   "technique": "H08",
+   "reason": "文本命中「办法」；有国家标准/法规原文材料"
+  },
+  {
+   "node": "J_legal",
+   "unit": "b3",
+   "slot": "I",
+   "technique": "H14",
+   "reason": "文本命中「你」"
+  },
+  {
+   "node": "J_legal",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H16",
+   "reason": "文本命中「先得」"
+  },
+  {
+   "node": "J_hidden",
+   "unit": "b1",
+   "slot": "M",
+   "technique": "H04",
+   "reason": "文本命中「打开」；有说明性示例材料"
+  },
+  {
+   "node": "J_hidden",
+   "unit": "b2",
+   "slot": "I",
+   "technique": "H14",
+   "reason": "该槽位的默认写法"
+  },
+  {
+   "node": "J_hidden",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H16",
+   "reason": "文本命中「就是在」"
+  },
+  {
+   "node": "J_implicit",
+   "unit": "b1",
+   "slot": "M",
+   "technique": "H06",
+   "reason": "文本命中「元数据」"
+  },
+  {
+   "node": "J_implicit",
+   "unit": "b2",
+   "slot": "J",
+   "technique": "H12",
+   "reason": "该槽位的默认写法"
+  },
+  {
+   "node": "J_implicit",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H15",
+   "reason": "文本命中「？」"
+  },
+  {
+   "node": "J_platform",
+   "unit": "b1",
+   "slot": "J",
+   "technique": "H11",
+   "reason": "文本命中「平台」；有媒体材料"
+  },
+  {
+   "node": "J_platform",
+   "unit": "b2",
+   "slot": "I",
+   "technique": "H13",
+   "reason": "文本命中「只是换了」"
+  },
+  {
+   "node": "J_platform",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H15",
+   "reason": "文本命中「？」"
+  },
+  {
+   "node": "J_lost",
+   "unit": "b1",
+   "slot": "M",
+   "technique": "H03",
+   "reason": "文本命中「截图」"
+  },
+  {
+   "node": "J_lost",
+   "unit": "b2",
+   "slot": "J",
+   "technique": "H07",
+   "reason": "文本命中「原样」；有验证（模拟）材料"
+  },
+  {
+   "node": "J_lost",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H16",
+   "reason": "前两座桥已是问句，这座改写成陈述交接",
+   "rewrite": true
+  },
+  {
+   "node": "J_detect",
+   "unit": "b1",
+   "slot": "J",
+   "technique": "H11",
+   "reason": "文本命中「抖音」；有媒体材料"
+  },
+  {
+   "node": "J_detect",
+   "unit": "b2",
+   "slot": "I",
+   "technique": "H14",
+   "reason": "文本命中「取决于」"
+  },
+  {
+   "node": "J_detect",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H15",
+   "reason": "文本命中「？」"
+  },
+  {
+   "node": "J_cond",
+   "unit": "b1",
+   "slot": "J",
+   "technique": "H18",
+   "reason": "这一拍挂了owner推演素材；有owner推演材料"
+  },
+  {
+   "node": "J_cond",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H15",
+   "reason": "文本命中「？」"
+  },
+  {
+   "node": "J_duty",
+   "unit": "b2",
+   "slot": "M",
+   "technique": "H02",
+   "reason": "该槽位的默认写法"
+  },
+  {
+   "node": "J_duty",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H16",
+   "reason": "前两座桥已是问句，这座改写成陈述交接",
+   "rewrite": true
+  },
+  {
+   "node": "J_declare",
+   "unit": "b1",
+   "slot": "M",
+   "technique": "H05",
+   "reason": "文本命中「：不用管。发公众号、小红书、抖音：」"
+  },
+  {
+   "node": "J_declare",
+   "unit": "b2",
+   "slot": "J",
+   "technique": "H08",
+   "reason": "文本命中「要求」；有法规原文材料"
+  },
+  {
+   "node": "J_declare",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H15",
+   "reason": "文本命中「？」"
+  },
+  {
+   "node": "J_follow",
+   "unit": "b1",
+   "slot": "M",
+   "technique": "H03",
+   "reason": "文本命中「截图」"
+  },
+  {
+   "node": "J_follow",
+   "unit": "b2",
+   "slot": "I",
+   "technique": "H12",
+   "reason": "文本命中「也行」"
+  },
+  {
+   "node": "J_follow",
+   "unit": "bridge",
+   "slot": "bridge",
+   "technique": "H16",
+   "reason": "没有更合适的，取库里第一个可用"
+  },
+  {
+   "node": "J_ban",
+   "unit": "b1",
+   "slot": "J",
+   "technique": "H08",
+   "reason": "文本命中「办法」；有法规原文材料"
+  },
+  {
+   "node": "J_ban",
+   "unit": "b2",
+   "slot": "M",
+   "technique": "H02",
+   "reason": "文本命中「再当原图发」"
+  },
+  {
+   "node": "J_ban",
+   "unit": "close",
+   "slot": "close",
+   "technique": "H17",
+   "reason": "文本命中「回扣」"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+[
+ {"id":"A-ink-list","type":"compare","surface":"ink","look":"list","data":{
+   "title":"截一张图，\n那层信息还在吗？","sub":"用标准格式造的模拟文件测的，不是豆包原图",
+   "rows":[{"k":"原样复制","v":"还在","ok":true},{"k":"转存成 JPG","v":"没了"},{"k":"浏览器里截图","v":"没了"}],"focus":2,
+   "answer":"标识跟着[文件]走，\n不跟着画面走"}},
+ {"id":"B-paper-card","type":"compare","surface":"paper","look":"card","data":{
+   "title":"截一张图，\n那层信息还在吗？","sub":"用标准格式造的模拟文件测的，不是豆包原图",
+   "rows":[{"k":"原样复制","v":"还在","ok":true},{"k":"转存成 JPG","v":"没了"},{"k":"浏览器里截图","v":"没了"}],"focus":2,
+   "answer":"标识跟着[文件]走，\n不跟着画面走"}}
+]
