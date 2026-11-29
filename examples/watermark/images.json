@@ -8,6 +8,8 @@
    "type": "ui",
    "from_technique": "H04",
    "mode": "auto",
+   "stuck": "画面以外还能有什么信息？",
+   "slot": "figures/img1.png",
    "beat_text": "打开手机相册任意一张照片的「详细信息」：拍摄时间、地点、机型都在，画面上一个字没有，但它跟着文件走",
    "support": [
     "E1"
@@ -84,6 +86,8 @@
    "type": "arch",
    "from_technique": "大纲指定",
    "mode": "auto",
+   "stuck": "里面具体写了什么？",
+   "slot": "figures/img2.png",
    "beat_text": "办法第5条要求在元数据里加隐式标识；国标规定字段带「AIGC」，写着是否 AI 生成、哪家服务商、内容编号",
    "support": [
     "S4",
@@ -127,6 +131,8 @@
    "type": "ui",
    "from_technique": "H11",
    "mode": "auto",
+   "stuck": "平台真的会读吗？",
+   "slot": "figures/img3.png",
    "beat_text": "办法第6条要求传播平台核验这层信息并在内容旁提示；抖音读到就标「作品含 AI 生成内容」",
    "support": [
     "S6",
@@ -181,6 +187,8 @@
    "type": "compare",
    "from_technique": "H07",
    "mode": "auto",
+   "stuck": "有证据吗？",
+   "slot": "figures/img4.png",
    "beat_text": "模拟实验：按国标格式写入 AIGC 标签，原样复制还在，转存 JPG 和截图后都没了。注明是模拟，有豆包原图后替换",
    "support": [
     "S10",
@@ -222,6 +230,8 @@
    "type": "flow",
    "from_technique": "H18",
    "mode": "auto",
+   "stuck": "法规要求的标识，凭什么能关？关的条件是什么？",
+   "slot": "figures/img5.png",
    "beat_text": "办法第9条：用户要无水印内容，服务商得先在用户协议里写明用户的标识义务和责任，并把这次请求留存日志至少六个月",
    "support": [
     "S8",

@@ -3,6 +3,10 @@
 
   python3 plan_images.py plan  <outline.json> <techniques.json> -o images.json
   python3 plan_images.py check <outline.json> images.json
+  python3 plan_images.py slots images.json        打印每个配图位的注释行，交给写作照抄进稿子
+配图在认知链（大纲）定稿时就规划好：每张图记下它在哪一拍（node.beat）、解决读者哪个卡点（stuck，取这一拍 closes 的 gap）、
+图片文件出在哪（slot，默认 figures/<id>.png）。写作照 slots 的注释行留位，出图照 images.json 画到 slot，两边并行，
+最后由 wechat-post 的 integrate.py 核对图文并出预览。
 退出码：0 通过，1 有不通过。
 规则：
   P1 每张图都对应大纲里存在的一拍
@@ -62,9 +66,12 @@ def plan(outline, tech):
     picked = sorted((order.index(k), k) + v for k, v in chosen.items())
     out = []
     for i, (_, node, beat, tid, h) in enumerate(picked):
-        b = next(x for x in outline["nodes"][node]["beats"] if x["id"] == beat)
+        nd = outline["nodes"][node]
+        b = next(x for x in nd["beats"] if x["id"] == beat)
+        gap = next((g["text"] for g in nd.get("gaps", []) if g["id"] == b.get("closes")), "")
         out.append({"id": f"img{i+1}", "node": node, "beat": beat, "type": tid, "from_technique": h,
-                    "mode": TYPES[tid]["mode"], "beat_text": b["text"], "support": b.get("support", []),
+                    "mode": TYPES[tid]["mode"], "stuck": gap, "slot": f"figures/img{i+1}.png",
+                    "beat_text": b["text"], "support": b.get("support", []),
                     "data": None, "status": "待填数据" if TYPES[tid]["mode"] == "auto" else "待本人提供截图"})
     return {"target": target, "images": out}
 
@@ -130,8 +137,20 @@ def check(outline, doc):
     return R
 
 
+def slots(doc):
+    """写作要照抄进稿子的配图位注释：说明 | 图片文件 | 图注。说明给编辑看，图注（出处）排在图下方。"""
+    for i in doc["images"]:
+        desc = i.get("brief") or (i.get("data") or {}).get("title", i["beat_text"]).replace("\n", "")
+        parts = [desc, i.get("slot", f"figures/{i['id']}.png")] + ([i["caption"]] if i.get("caption") else [])
+        yield i, "<!-- 配图：" + " | ".join(parts) + " -->"
+
+
 def main():
     a = sys.argv[1:]
+    if a[0] == "slots":
+        for i, line in slots(json.loads(Path(a[1]).read_text(encoding="utf-8"))):
+            print(f"# {i['id']} 放在 {i['node']}.{i['beat']} 这一拍之后（解决：{i.get('stuck') or '—'}）\n{line}")
+        return
     outline = json.loads(Path(a[1]).read_text(encoding="utf-8"))
     if a[0] == "plan":
         doc = plan(outline, json.loads(Path(a[2]).read_text(encoding="utf-8")))

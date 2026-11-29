@@ -53,3 +53,11 @@ def test_insert_images_keeps_text():
     art = ROOT / "examples/watermark/article.with-images.md"
     lines = [l for l in art.read_text(encoding="utf-8").split("\n\n") if l.startswith("![")]
     assert len(lines) == 5
+
+
+def test_plan_marks_stuck_and_slot():
+    doc = json.loads((ROOT / "examples/watermark/images.json").read_text(encoding="utf-8"))
+    for i in doc["images"]:
+        assert i["stuck"] and i["slot"] == f"figures/{i['id']}.png"
+    r = run(sys.executable, str(S / "plan_images.py"), "slots", "examples/watermark/images.json")
+    assert r.returncode == 0 and r.stdout.count("<!-- 配图：") == len(doc["images"])
