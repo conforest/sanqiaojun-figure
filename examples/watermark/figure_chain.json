@@ -1,0 +1,1004 @@
+{
+ "version": "figure-chain-engine-v0.1",
+ "fingerprint": "67d638e5e2cf57c8",
+ "nodes": [
+  {
+   "key": "open",
+   "source": {
+    "kind": "开场"
+   },
+   "chain_node": "N1",
+   "need": {
+    "reader_before": "豆包 App 可以在设置里关闭「AI 生成」水印，11月21日起在微博、小红书被大量转发；网上也有很多第三方去水印教程",
+    "after_seeing": "关掉豆包的 AI 水印，别人就看不出这张图是 AI 生成的了吗？",
+    "need_type": "情绪",
+    "facts": [],
+    "terms": [],
+    "must_see": "自己正在做的那张小红书封面，右下角那行「AI 生成」"
+   },
+   "anchor": {
+    "node": "J_legal",
+    "beat": "b1"
+   },
+   "form": {
+    "suggest": "场景插画",
+    "renderer": null,
+    "ready": false
+   },
+   "elements": [
+    {
+     "role": "scene",
+     "content": "用豆包做小红书封面",
+     "source": [
+      "beat:J_legal.b1"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "右下角一行「AI 生成」",
+     "source": [
+      "beat:J_legal.b1"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "text",
+     "content": "设置里能关",
+     "source": [
+      "beat:J_legal.b1"
+     ]
+    }
+   ],
+   "load": 2,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F01"
+  },
+  {
+   "key": "M:M1",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M1"
+    ]
+   },
+   "chain_node": "N1",
+   "need": {
+    "reader_before": [
+     "那行「AI 生成」是豆包自己加的，关不关是个人喜好"
+    ],
+    "after_seeing": "画面上那行「AI 生成」是法规要求加的标识，不是豆包的装饰",
+    "need_type": "证据",
+    "facts": [
+     "S1",
+     "S3",
+     "S5",
+     "S9"
+    ],
+    "terms": [
+     "法定标识",
+     "水印",
+     "法律规定"
+    ],
+    "must_see": "法规和国标的原话：AI 生成的图片要加显著提示，字高不低于最短边 5%"
+   },
+   "anchor": {
+    "node": "J_legal",
+    "beat": "b2"
+   },
+   "form": {
+    "suggest": "原文高亮",
+    "renderer": null,
+    "ready": false
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "《人工智能生成合成内容标识办法》第4条",
+     "source": [
+      "S3"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "图片在适当位置加显著提示",
+     "source": [
+      "S3"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "data",
+     "content": "文字高度不低于最短边 5%",
+     "source": [
+      "S5"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "2025年9月1日起施行",
+     "source": [
+      "S9"
+     ]
+    },
+    {
+     "role": "annotation",
+     "content": "圈出「显著提示」",
+     "on": 1
+    }
+   ],
+   "load": 4,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F02"
+  },
+  {
+   "key": "M:M4",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M4"
+    ]
+   },
+   "chain_node": "N2",
+   "need": {
+    "reader_before": [
+     "一张图就是画面本身，没有别的东西"
+    ],
+    "after_seeing": "一个图片文件除了画面，还带着人眼看不见的信息",
+    "need_type": "理解",
+    "facts": [
+     "E1"
+    ],
+    "terms": [
+     "隐藏信息",
+     "图片"
+    ],
+    "must_see": "手机相册一张照片的「详细信息」：时间、地点、机型都在，画面上一个字没有"
+   },
+   "anchor": {
+    "node": "J_hidden",
+    "beat": "b1"
+   },
+   "form": {
+    "suggest": "界面",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "照片「详细信息」",
+     "source": [
+      "E1"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "拍摄时间",
+     "source": [
+      "E1"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "地点",
+     "source": [
+      "E1"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "机型",
+     "source": [
+      "E1"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "画面以外看不见的信息",
+     "source": [
+      "N2"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "annotation",
+     "content": "框出详细信息区",
+     "on": 0
+    }
+   ],
+   "load": 5,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F03"
+  },
+  {
+   "key": "M:M2",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M2"
+    ]
+   },
+   "chain_node": "N3",
+   "need": {
+    "reader_before": [
+     "水印是 AI 图唯一的标记"
+    ],
+    "after_seeing": "法规要求 AI 图在这些看不见的信息里也写上「AI 生成」，所以关掉水印后它还在",
+    "need_type": "理解",
+    "facts": [
+     "S4",
+     "S5",
+     "S2",
+     "S11"
+    ],
+    "terms": [
+     "隐式标识",
+     "法定标识",
+     "隐藏信息"
+    ],
+    "must_see": "一张 AI 图分两层：画面上的字（显式标识，开关能关），文件里的 AIGC 字段（隐式标识，开关关不掉）"
+   },
+   "anchor": {
+    "node": "J_implicit",
+    "beat": "b1"
+   },
+   "form": {
+    "suggest": "层级",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "画面：显式标识「AI 生成」",
+     "source": [
+      "S3"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "文件元数据：隐式标识",
+     "source": [
+      "S4"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "data",
+     "content": "字段含 AIGC",
+     "source": [
+      "S5"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "服务提供者名称、内容编号",
+     "source": [
+      "S4"
+     ]
+    },
+    {
+     "role": "relation",
+     "content": "关水印只关掉画面上的字",
+     "source": [
+      "S2",
+      "beat:J_implicit.b2"
+     ]
+    }
+   ],
+   "load": 5,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F04"
+  },
+  {
+   "key": "M:M8",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M8"
+    ]
+   },
+   "chain_node": "N4",
+   "need": {
+    "reader_before": [
+     "「别人」就是看图的人"
+    ],
+    "after_seeing": "「别人」不只是看图的人，还有平台；平台读到隐式标识，会替你把「AI 生成」标回去",
+    "need_type": "理解",
+    "facts": [
+     "S6",
+     "S7"
+    ],
+    "terms": [
+     "平台读标识",
+     "平台",
+     "隐式标识"
+    ],
+    "must_see": "图发到平台后：平台读文件里的隐式标识，再在内容旁边标回「AI 生成」"
+   },
+   "anchor": {
+    "node": "J_platform",
+    "beat": "b2"
+   },
+   "form": {
+    "suggest": "流程",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "你关掉的那行字",
+     "source": [
+      "beat:J_platform.b2"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "平台核验元数据",
+     "source": [
+      "S6"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "标「作品含 AI 生成内容」",
+     "source": [
+      "S7"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "relation",
+     "content": "读到隐式标识 → 标回去",
+     "source": [
+      "N4"
+     ]
+    }
+   ],
+   "load": 4,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F05"
+  },
+  {
+   "key": "M:M5+M10",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M5",
+     "M10"
+    ]
+   },
+   "chain_node": "N5",
+   "need": {
+    "reader_before": [
+     "截图、转存不会改变图里的任何东西",
+     "反正文件里有标签，平台总会替我标出来，我什么都不用管"
+    ],
+    "after_seeing": "截图或转存会生成一个只剩画面的新文件，隐式标识就丢了",
+    "need_type": "证据",
+    "facts": [
+     "S10",
+     "S11"
+    ],
+    "terms": [
+     "标识会丢",
+     "截图",
+     "转存",
+     "隐式标识"
+    ],
+    "must_see": "同一个带 AIGC 标签的文件，原样复制、转存 JPG、截图三种操作后标签还在不在"
+   },
+   "anchor": {
+    "node": "J_lost",
+    "beat": "b2"
+   },
+   "form": {
+    "suggest": "实验结果",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "写入 AIGC 标签的 PNG",
+     "source": [
+      "S10"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "原样复制：仍在",
+     "source": [
+      "S10"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "转存 JPG：丢失",
+     "source": [
+      "S10"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "截图：丢失",
+     "source": [
+      "S10"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "text",
+     "content": "模拟实验",
+     "source": [
+      "beat:J_lost.b2"
+     ]
+    },
+    {
+     "role": "icon",
+     "content": "勾 / 叉",
+     "on": 1
+    }
+   ],
+   "load": 5,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F06"
+  },
+  {
+   "key": "M:M11",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M11"
+    ]
+   },
+   "chain_node": "N6",
+   "need": {
+    "reader_before": [
+     "截一张图再发，就没人能认出来了"
+    ],
+    "after_seeing": "隐式标识丢了，平台还能靠检测把疑似 AI 的图标出来",
+    "need_type": "证据",
+    "facts": [
+     "S6",
+     "S7"
+    ],
+    "terms": [
+     "平台检测",
+     "标识会丢",
+     "平台",
+     "审核"
+    ],
+    "must_see": "抖音的两种标签原话：读到标识标什么，检测出疑似标什么"
+   },
+   "anchor": {
+    "node": "J_detect",
+    "beat": "b1"
+   },
+   "form": {
+    "suggest": "对照",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "读到隐式标识",
+     "source": [
+      "S7"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "作品含 AI 生成内容",
+     "source": [
+      "S7"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "检测到疑似 AI",
+     "source": [
+      "S7"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "疑似使用了 AI 生成技术，请谨慎甄别",
+     "source": [
+      "S7"
+     ],
+     "emphasis": "焦点"
+    }
+   ],
+   "load": 4,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F07"
+  },
+  {
+   "key": "P:P1",
+   "source": {
+    "kind": "探针",
+    "probe": "P1"
+   },
+   "chain_node": "N6",
+   "need": {
+    "reader_before": "关掉豆包水印后，别人还能看出这是 AI 图吗？",
+    "after_seeing": "看图的人多数看不出；但文件里还有法定的隐式标识，平台读到会标回「AI 生成」；截图转存后标识会丢，平台仍可能靠检测标出疑似 AI。能不能被认出，不由你控制",
+    "need_type": "记忆",
+    "facts": [],
+    "terms": [
+     "平台检测"
+    ],
+    "must_see": "四种「别人」各能不能认出：看图的人、平台读标识、截图转存后、平台检测"
+   },
+   "anchor": {
+    "node": "J_detect",
+    "beat": "b2"
+   },
+   "form": {
+    "suggest": "对照",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "看图的人：多数看不出",
+     "source": [
+      "P1"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "平台读到隐式标识：标回「AI 生成」",
+     "source": [
+      "P1"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "截图转存后：标识会丢",
+     "source": [
+      "P1"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "平台检测：标出疑似 AI",
+     "source": [
+      "P1"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "能不能被认出，不由你控制",
+     "source": [
+      "P1"
+     ],
+     "emphasis": "焦点"
+    }
+   ],
+   "load": 5,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F08"
+  },
+  {
+   "key": "M:M6+M7+M9",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M6",
+     "M7",
+     "M9"
+    ]
+   },
+   "chain_node": "N7",
+   "need": {
+    "reader_before": [
+     "只要别人看不出来，就没事",
+     "关水印只是一个开关，不附带任何条件",
+     "既然法规要求加标识，豆包让我关水印就是在帮我违法"
+    ],
+    "after_seeing": "关掉水印的那一刻，你在用户协议里接下了自己标注的义务，认不认得出都不改变这一点",
+    "need_type": "理解",
+    "facts": [
+     "S8",
+     "O01"
+    ],
+    "terms": [
+     "标注义务",
+     "用户协议",
+     "开关",
+     "法定标识"
+    ],
+    "must_see": "关水印这一下背后的步骤：申请无水印 → 协议写明你的标识义务 → 留存日志六个月 → 义务在你身上"
+   },
+   "anchor": {
+    "node": "J_duty",
+    "beat": "b2"
+   },
+   "form": {
+    "suggest": "流程",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "申请无显式标识内容",
+     "source": [
+      "S8"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "用户协议写明标识义务和责任",
+     "source": [
+      "S8"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "留存日志至少六个月",
+     "source": [
+      "S8"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "接下自己标注的义务",
+     "source": [
+      "N7"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "relation",
+     "content": "开关 → 义务转到你身上",
+     "source": [
+      "beat:J_duty.b2"
+     ]
+    }
+   ],
+   "load": 5,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F09"
+  },
+  {
+   "key": "M:M13",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M13"
+    ]
+   },
+   "chain_node": "N9",
+   "need": {
+    "reader_before": [
+     "那 AI 图不管拿来干什么都必须标"
+    ],
+    "after_seeing": "标注义务跟着「发出去给别人看」走：发布时用平台的声明功能标出来，自己留着用不用管",
+    "need_type": "理解",
+    "facts": [
+     "S6"
+    ],
+    "terms": [
+     "发布时声明",
+     "标注义务",
+     "发布",
+     "平台"
+    ],
+    "must_see": "两条路：自己留着用，不用管；发出去给别人看，发布时用平台声明"
+   },
+   "anchor": {
+    "node": "J_declare",
+    "beat": "b1"
+   },
+   "form": {
+    "suggest": "流程",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "壁纸、自己存着看",
+     "source": [
+      "beat:J_declare.b1"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "不用管",
+     "source": [
+      "beat:J_declare.b1"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "发公众号、小红书、抖音",
+     "source": [
+      "beat:J_declare.b1"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "发布时勾选 AI 内容声明",
+     "source": [
+      "beat:J_declare.b1"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "relation",
+     "content": "发出去给别人看 → 才要声明",
+     "source": [
+      "N9"
+     ]
+    }
+   ],
+   "load": 5,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F10"
+  },
+  {
+   "key": "P:P5",
+   "source": {
+    "kind": "探针",
+    "probe": "P5"
+   },
+   "chain_node": "N10",
+   "need": {
+    "reader_before": "你在小红书发图时声明了 AI 生成，有人截走这张图发到别处当真照片，会怎样？",
+    "after_seeing": "你的声明只留在你的帖子里，截走的图上什么都没有；隐式标识也随截图丢了。只有画面上的水印会跟着图走",
+    "need_type": "记忆",
+    "facts": [],
+    "terms": [
+     "水印跟着画面"
+    ],
+    "must_see": "图被截走转发后，三种标记各自还在不在"
+   },
+   "anchor": {
+    "node": "J_follow",
+    "beat": "b2"
+   },
+   "form": {
+    "suggest": "对照",
+    "renderer": "sanqiaojun-figure",
+    "ready": true
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "帖子里的声明：只留在你的帖子里",
+     "source": [
+      "P5"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "文件里的隐式标识：随截图丢了",
+     "source": [
+      "P5"
+     ]
+    },
+    {
+     "role": "subject",
+     "content": "画面上的水印：跟着图走",
+     "source": [
+      "P5"
+     ],
+     "emphasis": "焦点"
+    }
+   ],
+   "load": 3,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F11"
+  },
+  {
+   "key": "M:M3+M12",
+   "source": {
+    "kind": "误解",
+    "misconceptions": [
+     "M3",
+     "M12"
+    ]
+   },
+   "chain_node": "N8",
+   "need": {
+    "reader_before": [
+     "关不掉的话，用第三方工具把水印抹掉再发就行",
+     "我不用豆包的开关，自己用工具抹，就没签那份协议，义务不算我的"
+    ],
+    "after_seeing": "法规禁止任何人恶意删除或隐匿 AI 标识，用工具抹掉水印当原图发，正踩在这条线上",
+    "need_type": "证据",
+    "facts": [
+     "S12",
+     "I1"
+    ],
+    "terms": [
+     "禁止删除标识",
+     "法律规定",
+     "法定标识",
+     "第三方工具"
+    ],
+    "must_see": "办法第10条原话：任何组织和个人不得恶意删除、隐匿标识"
+   },
+   "anchor": {
+    "node": "J_ban",
+    "beat": "b1"
+   },
+   "form": {
+    "suggest": "原文高亮",
+    "renderer": null,
+    "ready": false
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "content": "办法第10条",
+     "source": [
+      "S12"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "任何组织和个人不得恶意删除、篡改、伪造、隐匿标识",
+     "source": [
+      "S12"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "text",
+     "content": "用工具抹掉水印当原图发：风险区",
+     "source": [
+      "I1"
+     ]
+    },
+    {
+     "role": "annotation",
+     "content": "圈出「任何组织和个人」",
+     "on": 1
+    }
+   ],
+   "load": 3,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F12"
+  },
+  {
+   "key": "close",
+   "source": {
+    "kind": "收尾",
+    "probes": [
+     "P2",
+     "P3",
+     "P4"
+    ]
+   },
+   "chain_node": "N8",
+   "need": {
+    "reader_before": "关掉豆包的 AI 水印，别人就看不出这张图是 AI 生成的了吗？",
+    "after_seeing": "要不要在设置里关掉水印？自己留着用无所谓；要发出去，关了就得自己声明；容易被当成真照片的图，留着水印，因为只有水印会跟着图被转走；关了水印的图发小红书当封面，该怎么做？发布时用平台的 AI 内容声明功能标出来，因为关水印时你已经接下了标注义务，平台读不读得到标签都不改变这一点；用第三方工具把水印抹掉，当原图发，行不行？不行",
+    "need_type": "记忆",
+    "facts": [],
+    "terms": [],
+    "must_see": "发图前问自己三件事，每件一个答案"
+   },
+   "anchor": {
+    "node": "J_ban",
+    "beat": "b2"
+   },
+   "form": {
+    "suggest": "清单",
+    "renderer": null,
+    "ready": false
+   },
+   "elements": [
+    {
+     "role": "text",
+     "content": "要不要关水印？要发出去，关了就得自己声明",
+     "source": [
+      "P2"
+     ]
+    },
+    {
+     "role": "text",
+     "content": "发小红书封面？用平台的 AI 内容声明",
+     "source": [
+      "P3"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "text",
+     "content": "第三方工具抹水印？不行",
+     "source": [
+      "P4"
+     ]
+    }
+   ],
+   "load": 3,
+   "avoid": [
+    "品牌 logo 和名称",
+    "制作备注",
+    "系统层叫法",
+    "真人昵称头像"
+   ],
+   "fid": "F13"
+  }
+ ],
+ "check": {
+  "errors": [],
+  "warnings": [
+   "open: 「场景插画」暂无作图 skill，节点保留，暂不能出图",
+   "M:M1: 「原文高亮」暂无作图 skill，节点保留，暂不能出图",
+   "M:M3+M12: 「原文高亮」暂无作图 skill，节点保留，暂不能出图",
+   "close: 「清单」暂无作图 skill，节点保留，暂不能出图",
+   "K3: F04 用到待核实信源 S11",
+   "K3: F06 用到待核实信源 S11"
+  ]
+ }
+}

@@ -94,3 +94,20 @@ def test_regression_frozen_picks():
         assert o["figure_chain"]["chain_hash"] == chain_hash(o, o["order"]), f"{f} 的配图链和认知链对不上"
         got = [f"{i['node']}.{i['beat']}" for i in plan(o)["images"]]
         assert got == want, f"{f}：冻结时 {want}，现在 {got}"
+
+
+def test_figure_chain_engine_watermark():
+    """配图链引擎：同一份读者模型 + 标注，两次结果一致；误解、探针全覆盖；无校验错误。"""
+    import sys as _s
+    _s.path.insert(0, str(ROOT / "scripts"))
+    import figure_chain as fce
+    d = ROOT / "examples/watermark"
+    chain, outline = json.load(open(d / "chain.json")), json.load(open(d / "outline.json"))
+    notes = json.load(open(d / "figure-notes.json"))
+    a, b = fce.build(chain, outline, notes), fce.build(chain, outline, notes)
+    assert a == b
+    assert a["check"]["errors"] == []
+    assert len(a["nodes"]) == 13
+    ms = {m for f in a["nodes"] for m in f["source"].get("misconceptions", [])}
+    assert ms == {m["id"] for m in chain["misconceptions"]}
+    assert {f["chain_node"] for f in a["nodes"]} == {n["id"] for n in chain["nodes"]}

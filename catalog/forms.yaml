@@ -1,0 +1,15 @@
+# 图片类型目录（表现层）。按实际需要往下加；加一种类型 = 加一条，写清适合什么需求、文字上限。
+# 用哪个作图 skill 出图，不写在这里，见 renderers.yaml。
+version: forms-v0.1
+forms:
+  流程:     {fits: [理解], max_text: 80,  desc: 有先后、有分叉的几步}
+  层级:     {fits: [理解], max_text: 80,  desc: A 里面有几样 B}
+  对照:     {fits: [理解, 证据, 记忆], max_text: 90, desc: 几个对象在同样属性上比}
+  界面:     {fits: [证据, 理解], max_text: 40, desc: 在屏幕上认出、找到某个东西}
+  数字:     {fits: [证据], max_text: 60, desc: 三个以上数字比大小}
+  原文高亮: {fits: [证据], max_text: 120, desc: 法规、公告、平台规则的原话，圈出关键句}
+  实验结果: {fits: [证据], max_text: 80, desc: 同一个东西在几种操作后的前后对比}
+  场景插画: {fits: [情绪], max_text: 20, desc: 读者此刻所处的画面}
+  金句卡:   {fits: [记忆], max_text: 30, desc: 一句要带走的话}
+  清单:     {fits: [记忆], max_text: 100, desc: 几条照着做的动作}
+  表情包:   {fits: [情绪], max_text: 12, desc: 一个情绪反应}
