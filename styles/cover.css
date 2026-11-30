@@ -50,3 +50,20 @@ body:before{content:"";position:absolute;right:-18%;top:-60%;width:80%;height:15
 .c-legend{display:flex;flex-direction:column;gap:calc(var(--u) * 1.6);margin-top:calc(var(--u) * 3.6)}
 /* 1:1 只放符号：符号放大到占满方块（--u 按画布高 / 72 算） */
 .c-share{--u:calc(var(--H) / 82)}
+
+/* D 图文穿插（海报风）：浅底、巨型黑字、主体压在字之间，指定的字压回主体前面（橙色，唯一焦点），细橙线做装饰 */
+body.c-poster:before{display:none}
+.c-poster .c-wrap{display:block;inset:0}
+.c-poster .gl{position:absolute;top:0;left:0;width:100%;height:100%;font-family:var(--font-display);font-weight:900;line-height:1;color:var(--m-text)}
+.c-poster .gl span{position:absolute}
+.c-poster .gl.front span{visibility:hidden}
+.c-poster .gl.front span.hot{visibility:visible;color:var(--hot)}
+.c-poster .gl.back span.hot{color:var(--hot)}
+.c-poster .subj{position:absolute;top:0;height:100%;left:50%;transform:translateX(-50%);filter:grayscale(1) contrast(1.08)}
+.c-poster .ring{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--hot)}
+.c-poster .dot{position:absolute;width:calc(var(--u) * 2.2);height:calc(var(--u) * 2.2);border-radius:50%;background:var(--hot)}
+.c-poster .rules{position:absolute;display:flex;flex-direction:column;gap:calc(var(--u) * 1.4)}
+.c-poster .rules i{display:block;height:1.5px;background:var(--hot)}
+.c-poster .sub{position:absolute;font-size:var(--fs-label);font-weight:800;letter-spacing:.16em;color:var(--m-text);white-space:nowrap;background:var(--page);padding:calc(var(--u) * 1) calc(var(--u) * 3);border-radius:calc(var(--u) * 1)}
+.c-poster .sub b{color:var(--hot);margin:0 .4em}
+.c-poster .grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none}

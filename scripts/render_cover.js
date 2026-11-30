@@ -3,7 +3,7 @@
 // 输入是封面的配图原始需求（cover-need.json，C1 = 2.35:1、C2 = 1:1，两个独立需求），字段同配图节点；本脚本是能读这份需求的一个作图 skill。
 // 每个方案出三样：<方案>-235.png、<方案>-1x1.png、<方案>-upload.png（3.35:1 横拼：左 2.35:1、右 1:1，公众号「编辑封面」里各框各的，裁剪框写在 covers.json）。
 // 另出 preview.png：三个方案按手机上的真实显示大小摆在一起，给本人挑。
-const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
+const fs = require('fs'), fs_ = fs, path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
 const HERE = __dirname, ROOT = path.join(HERE, '..');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
@@ -23,6 +23,7 @@ function fromNeed(N) {
   const node = slot => N.nodes.find(n => n.slot === slot), el = (n, k) => n && n.elements.find(e => e.key === k);
   const F = node('feed'), S = node('share'), t = el(F, 'title'), off = el(F, 'off'), on = el(F, 'on');
   return {
+    styles: { feed: F.form.styles || {}, share: S.form.styles || {} },
     cover_text: t.content, focus: t.focus_word, eyebrow: el(F, 'eyebrow')?.content,
     share_text: (S?.elements || []).filter(e => e.role === 'text').map(e => e.content),
     metaphor: { off: { name: off.content, state: off.state }, on: { name: on.content, state: on.state, readout: on.readout } },
@@ -54,7 +55,25 @@ const VIS = {
     </div>${labels ? `<div class="c-legend"><div class="c-label off"><b>${esc(c.layers.off.name)}</b>${esc(c.layers.off.state)}</div><div class="c-label on"><b>${esc(c.layers.on.name)}</b>${esc(c.layers.on.state)}</div></div>` : ''}</div>`,
 };
 
+// D 图文穿插：大字两层（主体后面一层黑字、主体前面一层只显示焦点字），中间夹主体图
+function poster(P, kind, base) {
+  const chars = [...P.display], n = chars.length, feed = kind === 'feed';
+  const fs = feed ? 84 : 80;                                       // 字高占画布高的百分比（--u = 画布高 / 100）
+  const pos = i => feed ? (n === 1 ? 'left:50%;transform:translateX(-50%)' : i === 0 ? 'left:1%' : 'right:1%') : 'right:-6%';
+  const inFront = P.in_front !== false;   // false：焦点字整个放在主体后面（1:1 小图，主体要露全）
+  const glyphs = cls => `<div class="gl ${cls}" style="font-size:calc(var(--u) * ${fs})">${chars.map((ch, i) => `<span class="${ch === P.front ? 'hot' + ((cls === 'front') === inFront ? ' focus' : '') : ''}" style="${pos(i)};top:calc(var(--u) * ${feed ? 2 : 10})">${esc(ch)}</span>`).join('')}</div>`;
+  const src = 'data:image/svg+xml;base64,' + fs_.readFileSync(path.join(base, P.subject.image)).toString('base64');
+  const subj = `<img class="subj" src="${src}" style="${feed ? 'left:57%;' : 'left:38%;'}height:${feed ? 92 : 96}%">`;
+  const deco = feed
+    ? `<i class="ring" style="left:calc(57% - var(--u) * 46);top:calc(var(--u) * 20);width:calc(var(--u) * 92);height:calc(var(--u) * 92)"></i><i class="dot" style="left:calc(var(--u) * 6);top:calc(var(--u) * 8)"></i><div class="rules" style="left:0;top:calc(var(--u) * 46)">${'<i style="width:calc(var(--u) * 14)"></i>'.repeat(3)}</div><div class="rules" style="right:0;top:calc(var(--u) * 10)">${'<i style="width:calc(var(--u) * 10)"></i>'.repeat(3)}</div>`
+    : `<i class="ring" style="left:calc(var(--u) * 4);top:calc(var(--u) * 26);width:calc(var(--u) * 64);height:calc(var(--u) * 64)"></i><i class="dot" style="left:calc(var(--u) * 8);top:calc(var(--u) * 8)"></i>`;
+  const sub = feed && P.subline ? `<div class="sub" style="left:calc(var(--u) * 6);bottom:calc(var(--u) * 5)">${P.subline.split(/[，,]/).map(esc).join('<b>·</b>')}</div>` : '';
+  const grain = `<svg class="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity=".25"/></svg>`;
+  return deco + glyphs('back') + subj + (inFront ? glyphs('front') : '') + sub + grain;
+}
+
 function page(T, c, v, kind, vars) {
+  if (T.variants[v].visual === 'poster') return `<html><head><meta charset="utf-8"><style>${vars}</style></head><body class="c-${kind} c-poster"><div class="c-wrap">${poster(c.styles[kind].poster, kind, c.base)}</div></body></html>`;
   const V = T.variants[v], C = T.canvas[kind], ls = lines(c.cover_text, T.text.lines_max);
   const titleFocus = V.visual === 'question' ? c.focus : null;       // 一张图一个焦点：有符号时焦点给符号，标题不上渐变
   const title = `<div class="c-title">${ls.map(l => hot(l, titleFocus)).join('\n')}</div>`;
@@ -87,7 +106,8 @@ async function main() {
     for (const w of words) if (!text.includes(norm(w))) errs.push(`「${w}」正文里没有，图和正文叫法要一致`);
   }
   const css = fs.readFileSync(path.join(ROOT, 'styles', 'cover.css'), 'utf8');
-  const colors = execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, T.surface]).toString();
+  const colorsOf = sf => execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, sf]).toString(), colors = colorsOf(T.surface);
+  c.base = path.dirname(path.resolve(specFile));
   const variants = Object.keys(T.variants).filter(v => !only || v === only);
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch(), meta = {};
@@ -96,12 +116,12 @@ async function main() {
     for (const kind of ['feed', 'share']) {
       const C = T.canvas[kind], sz = sizeVars(T, kind);
       const p = await b.newPage({ viewport: { width: C.w, height: C.h }, deviceScaleFactor: T.dpr });
-      await p.setContent(page(T, c, v, kind, colors + sz.css + css)); await p.evaluate(() => document.fonts.ready);
+      await p.setContent(page(T, c, v, kind, colorsOf(T.variants[v].surface || T.surface) + sz.css + css)); await p.evaluate(() => document.fonts.ready);
       const qa = await p.evaluate(({ minPx, feed }) => {
         const W = innerWidth, H = innerHeight, all = [...document.querySelectorAll('.c-wrap *')];
         const small = feed ? all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < minPx).map(e => e.textContent.trim().slice(0, 10)) : [];
         const bad = r => r.width && (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1);
-        const out = all.filter(e => !e.closest('.c-photo')).filter(e => { if (bad(e.getBoundingClientRect())) return true; const t = [...e.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (!t) return false; const R = document.createRange(); R.selectNodeContents(t); return bad(R.getBoundingClientRect()); }).map(e => e.className || e.textContent.trim().slice(0, 8));
+        const out = document.body.classList.contains('c-poster') ? [] : all.filter(e => !e.closest('.c-photo')).filter(e => { if (bad(e.getBoundingClientRect())) return true; const t = [...e.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (!t) return false; const R = document.createRange(); R.selectNodeContents(t); return bad(R.getBoundingClientRect()); }).map(e => e.className || e.textContent.trim().slice(0, 8));
         return { small, out, focus: document.querySelectorAll('.focus').length };
       }, { minPx: sz.minPx, feed: kind === 'feed' });
       if (qa.small.length) errs.push(`${v}-${kind} 字太小（手机上 < ${T.min_pt}pt）：${qa.small.join(' / ')}`);
