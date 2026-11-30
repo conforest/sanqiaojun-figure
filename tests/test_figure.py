@@ -214,3 +214,13 @@ def test_effects_one_article():
         assert any("没有深色" in e for e in plan(dark))
     css = (ROOT / "styles/post-print.css").read_text(encoding="utf-8")
     assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", css)
+
+
+def test_ipmark_trace():
+    """IP 水印：几种摆法；出好的小绿书卡片文件里写着作者（溯源）。"""
+    T = json.loads((ROOT / "templates/xiaolvshu.json").read_text(encoding="utf-8"))["ip_mark"]
+    assert len(T["variants"]) >= 4 and T["meta"]["Author"]
+    with tempfile.TemporaryDirectory() as d:
+        r = run("node", str(S / "render_xiaolvshu.js"), "examples/watermark/xiaolvshu-need.json", d)
+        assert r.returncode == 0, r.stdout
+        assert Image.open(Path(d) / "X3.png").text.get("Author") == T["meta"]["Author"]

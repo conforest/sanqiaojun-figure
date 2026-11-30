@@ -20,7 +20,7 @@ async function main() {
     const surface = s.surface || 'ink';
     const colors = execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, surface]).toString() + execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, 'paper']).toString().replace(':root', '.p-phone .scr');
     const d = s.data;
-    const body = `${lib ? ipmark.html(W.ip_mark, 1080, ipmark.toneOf(ROOT, theme)) : ''}<div class="p-title">${hot(d.title)}</div>${d.sub ? `<div class="p-sub">${esc(d.sub)}</div>` : ''}${L[s.type](d, s.look)}${d.answer ? `<div class="p-answer">${hot(d.answer)}</div>` : ''}${lib ? '' : `<div class="p-sign"><b>三桥君</b><span>${esc(d.sign || 'AI 落地记录')}</span></div>`}`;
+    const body = `${lib ? ipmark.html(W.ip_mark, 1080, ipmark.toneOf(ROOT, theme), /^F\d+$/.test(s.id) ? +s.id.slice(1) : specs.indexOf(s)) : ''}<div class="p-title">${hot(d.title)}</div>${d.sub ? `<div class="p-sub">${esc(d.sub)}</div>` : ''}${L[s.type](d, s.look)}${d.answer ? `<div class="p-answer">${hot(d.answer)}</div>` : ''}${lib ? '' : `<div class="p-sign"><b>三桥君</b><span>${esc(d.sign || 'AI 落地记录')}</span></div>`}`;
     const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css}</style></head><body class="${surface}${lib ? ' print' : ''}">${body}</body></html>`;
     await p.setContent(html); await p.evaluate(() => document.fonts.ready);
     // 自检：手机上看得清（最小字号）、只有一个焦点
@@ -37,6 +37,7 @@ async function main() {
     const f = path.join(outDir, s.id + '.png');
     const h = await p.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height));
     await p.screenshot({ path: f, clip: { x: 0, y: 0, width: 1080, height: h }, fullPage: true });
+    if (lib) ipmark.stamp(f, W.ip_mark, { Title: String(d.title || '').replace(/\[|\]/g, '') });
     console.log(`${s.id} → ${f}  (1080×${h})`);
   }
   await b.close();

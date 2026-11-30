@@ -24,7 +24,7 @@ async function main() {
   for (const [fid, o] of nodes) {
     const colors = py(path.join(HERE, 'tokens_css.py'), theme, T.surface === 'ink' ? 'paper' : T.surface);
     const page = { id: fid, kicker: o.poster.kicker, data: o.poster };
-    const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(page, 0, 0, ipmark.html(T.ip_mark, CV.w, ipmark.toneOf(ROOT, theme)), base)}</body></html>`;
+    const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(page, 0, 0, ipmark.html(T.ip_mark, CV.w, ipmark.toneOf(ROOT, theme), /^F\d+$/.test(fid) ? +fid.slice(1) : 0), base)}</body></html>`;
     const p = await b.newPage({ viewport: { width: CV.w, height: CV.h }, deviceScaleFactor: T.dpr });
     await p.setContent(html); await p.evaluate(() => document.fonts.ready);
     const qa = await p.evaluate(({ minPx, exempt }) => {
@@ -35,7 +35,7 @@ async function main() {
     if (qa.small.length) errs.push(`${fid} 字太小（手机上 < ${T.min_pt}pt）：${qa.small.join(' / ')}`);
     if (qa.focus !== 1) errs.push(`${fid} 强调色应只有 1 处，现在 ${qa.focus} 处`);
     const vis = await visibility(p); errs.push(...judge(vis, E.check, fid, false), ...await captionClash(p, fid), ...await ipmark.check(p, T.ip_mark, fid));
-    const f = path.join(outDir, o.out || fid + '.png'); await p.screenshot({ path: f }); await p.close();
+    const f = path.join(outDir, o.out || fid + '.png'); await p.screenshot({ path: f }); await p.close(); ipmark.stamp(f, T.ip_mark, { Title: (o.poster.caption?.title || '').replace(/\n/g, '') });
     console.log(`${fid} 海报式 · ${theme} → ${f}  (${CV.w * T.dpr}×${CV.h * T.dpr})，大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
   }
   await b.close();

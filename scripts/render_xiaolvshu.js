@@ -78,7 +78,7 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch(), files = [];
   const htmlOf = pg => pg.recipe === 'poster'
-    ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(pg, N.pages.indexOf(pg), N.pages.length, ipmark.html(T.ip_mark, C.w, ipmark.toneOf(ROOT, theme)), base)}</body></html>`
+    ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(pg, N.pages.indexOf(pg), N.pages.length, ipmark.html(T.ip_mark, C.w, ipmark.toneOf(ROOT, theme), N.pages.indexOf(pg)), base)}</body></html>`
     : pg.role === 'cover'
     ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover">${cover(pg, T, base)}</body></html>`
     : `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('xiaolvshu.css')}</style></head><body class="${T.surface} x-card">${card(pg, N.pages.indexOf(pg), N.pages.length, T.ip_mark?.text)}</body></html>`;
@@ -124,7 +124,7 @@ async function main() {
       const k = T.canvas.thumb.view_pt / C.w, fs_ = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.x-sub')).fontSize));
       if (fs_ * k < T.thumb_min_pt) errs.push(`${pg.id} 缩略图里副题只有 ${(fs_ * k).toFixed(1)}pt，至少 ${T.thumb_min_pt}pt`);
     }
-    const f = path.join(outDir, pg.id + '.png'); await p.screenshot({ path: f }); await p.close(); files.push(f);
+    const f = path.join(outDir, pg.id + '.png'); await p.screenshot({ path: f }); await p.close(); files.push(f); ipmark.stamp(f, T.ip_mark, { Title: N.copy.title });
     console.log(`${pg.id} → ${f}  (${C.w * T.dpr}×${C.h * T.dpr})`);
   }
   fs.writeFileSync(path.join(outDir, 'xiaolvshu.json'), JSON.stringify({ template: T.version, theme, title: N.copy.title, text: N.copy.text, images: files.map(f => path.basename(f)) }, null, 1));

@@ -66,7 +66,7 @@ node scripts/render_xiaolvshu.js xiaolvshu-need.json out/
 python3 scripts/effects.py plan effects.json                 # 每个节点用什么效果，自检
 node scripts/render_poster.js effects.json <稿子目录>/figures/  # 出海报式的那几张，其余照旧 render.js
 ```
-**一篇统一**：一篇一个配色家族（`effects.json` 顶层 `palette`；同一个强调色，各场景可挑明暗，比如推文白卡纸、小绿书黑卡纸）；文中以信息图为主，海报式最多 2 张、只给情绪 / 记忆类节点；配色库主题出的信息图自动去掉发光、渐变、圆角卡片。**IP 不做落款**：所有图的 IP 名都是背景大字（很淡、出血裁掉一部分，第一眼看不出、细看认得出），配置在各场景模板的 `ip_mark`。见 [docs/figure-chain-engine.md](docs/figure-chain-engine.md) 五½。
+**一篇统一**：一篇一个配色家族（`effects.json` 顶层 `palette`；同一个强调色，各场景可挑明暗，比如推文白卡纸、小绿书黑卡纸）；文中以信息图为主，海报式最多 2 张、只给情绪 / 记忆类节点；配色库主题出的信息图自动去掉发光、渐变、圆角卡片。**IP 不做落款**：所有图的 IP 名都是背景大字（很淡、出血裁掉一部分，几种摆法轮换，第一眼看不出、细看认得出），PNG 文件里写入作者信息用来溯源（`scripts/png_meta.py read`）；配置在各场景模板的 `ip_mark`。见 [docs/figure-chain-engine.md](docs/figure-chain-engine.md) 五½。
 
 ## 场景模板（2026-11-30）
 每个场景一份 `templates/<场景>.json`：画布、手机上的显示大小、字号、版式。现有推文配图、推文封面、小绿书，短视频和课件只登记。`python3 scripts/scene.py` 列出全部。加新场景 = 加一份模板和一个出图入口，需求、检查、主题都不动。见 [docs/scenes.md](docs/scenes.md)。

@@ -35,21 +35,74 @@
  },
  "layout": "宽固定 1080，高随内容；一图一个观点、一个焦点；不加页眉、角标、页脚，只留一条署名",
  "ip_mark": {
-  "text": "三桥君",
-  "size_w": 0.36,
-  "at": {
-   "left": 0.08,
-   "bottom": -0.26
-  },
+  "_about": "IP 水印：画面上是背景大字（多种摆法轮换，相邻不重复；很淡、出血裁掉一部分；第一眼看不出、细看认得出），文件里写入作者信息用来溯源。只在配色库主题里用（推文旧的 orange、teal 主题仍是底部署名行）",
   "opacity": {
    "light": 0.045,
    "dark": 0.035
   },
+  "variants": [
+   {
+    "name": "正放 · 压底边",
+    "text": "三桥君",
+    "size_w": 0.36,
+    "at": {
+     "left": 0.08,
+     "bottom": -0.26
+    }
+   },
+   {
+    "name": "倒置 · 压顶边",
+    "text": "三桥君",
+    "size_w": 0.34,
+    "rotate": 180,
+    "at": {
+     "right": 0.06,
+     "top": -0.3
+    }
+   },
+   {
+    "name": "斜放 · 拼音",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "size_w": 0.2,
+    "rotate": -14,
+    "at": {
+     "left": -0.12,
+     "bottom": 0.15
+    }
+   },
+   {
+    "name": "镜面 · 压底边",
+    "text": "三桥君",
+    "size_w": 0.36,
+    "mirror": true,
+    "at": {
+     "right": -0.1,
+     "bottom": -0.24
+    }
+   },
+   {
+    "name": "竖排 · 贴右边",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "vertical": true,
+    "size_w": 0.22,
+    "at": {
+     "right": -0.05,
+     "top": 0.2
+    }
+   }
+  ],
   "check": {
    "op_max": 0.08,
    "op_min": 0.025,
-   "shown_min": 0.5
+   "shown_min": 0.4,
+   "shown_max": 0.97
   },
-  "_about": "IP 水印 · 背景大字：版面里最大、最淡的一层，出血裁掉一部分；第一眼看不出，细看认得出。只在配色库主题里用（推文旧的橙、teal 主题仍是底部署名行）"
+  "meta": {
+   "Author": "三桥君 SANQIAOJUN",
+   "Copyright": "三桥君 · AI 落地记录",
+   "Source": "sanqiaojun-figure"
+  }
  }
 }
