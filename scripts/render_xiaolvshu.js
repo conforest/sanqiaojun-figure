@@ -23,7 +23,7 @@ function checkNeed(N, T, base) {
     if (p.role !== 'cover' && !p.fid) e.push(`${p.id} 没写取自哪个配图节点（fid）`);
   }
   const rs = P.filter(p => p.role !== 'cover').map(p => p.recipe);
-  rs.forEach((r, i) => { if (!R[r]) e.push(`${P[i + 1].id} 的版式 ${r} 不存在`); else if (i && r === rs[i - 1]) e.push(`${P[i + 1].id} 和上一张都是 ${r}，同一种版式不连着用`); });
+  rs.forEach((r, i) => { if (!R[r]) e.push(`${P[i + 1].id} 的版式 ${r} 不存在`); else if (i && r === rs[i - 1] && r !== 'poster') e.push(`${P[i + 1].id} 和上一张都是 ${r}，同一种版式不连着用`); });
   const kinds = new Set(rs).size, need = Math.min(6, rs.length);
   if (kinds < need) e.push(`内页只用了 ${kinds} 种版式，至少 ${need} 种`);
   const C = N.copy, len = s => [...String(s).replace(/\s/g, '')].length;
@@ -56,6 +56,20 @@ function cover(page, T, base) {
   return `<div class="c-wrap">${deco}${glyphs('back')}${subj}${glyphs('front')}${sub}${grain}</div>`;
 }
 
+// 海报式内页（recipe: poster）：和首图同一套语言——巨型字、一个去色主体、穿插、细线、颗粒。位置都写在需求单里（单位 u = 卡片高 / 100）
+function posterCard(page, i, total, ip, base) {
+  const d = page.data, u = v => `calc(var(--u) * ${v})`, pos = o => ['left', 'right', 'top', 'bottom'].filter(k => o[k] !== undefined).map(k => `${k}:${u(o[k])}`).join(';');
+  const img = f => 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(base, f)).toString('base64');
+  let fset = false; const fx = () => (fset ? '' : (fset = true, ' focus'));
+  const glyphs = layer => `<div class="gl ${layer}">${d.glyphs.map(g => `<span class="${g.hot ? 'hot' : ''}${g.hot && (layer === 'front') === !!g.front && g.focus ? fx() : ''}${layer === 'front' && !g.front ? ' off' : ''}" style="${pos(g)};font-size:${u(g.size)};letter-spacing:${g.track || 0}em${layer === 'front' && g.clip ? `;clip-path:inset(${g.clip.map(v => v + '%').join(' ')})` : ''}">${esc(g.ch)}</span>`).join('')}</div>`;   // clip：前面一层只露出这个字的一部分（上 右 下 左，百分比）
+  const subj = s => `<img class="subj" src="${img(s.image)}" style="${pos(s)};width:${u(s.w)};height:auto;transform:rotate(${s.rotate || 0}deg)">`;
+  const tag = t => `<span class="x-tag${t.ghost ? ' ghost' : ''}${t.focus ? fx() : ''}" style="${pos(t)};transform:rotate(${t.rotate || 0}deg)">${esc(t.text)}</span>`;
+  const C = d.caption, cap = `<div class="x-cap" style="${pos(C)};width:${u(C.w)}"><b>${esc(C.title).replace(/\n/g, '<br>')}</b>${(C.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}</div>`;
+  const deco = (d.deco || []).map(x => x.ring ? `<i class="ring" style="${pos(x)};width:${u(x.ring)};height:${u(x.ring)}"></i>` : `<div class="rules" style="${pos(x)}">${`<i style="width:${u(x.rules)}"></i>`.repeat(3)}</div>`).join('');
+  return `<div class="c-wrap">${deco}${glyphs('back')}${(d.subjects || []).map(subj).join('')}${glyphs('front')}${(d.tags || []).map(tag).join('')}${cap}${grain}
+    <div class="x-pmeta">${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}${page.kicker ? ` · ${esc(page.kicker)}` : ''}</div>${ip ? `<div class="x-ip">${esc(ip)}</div>` : ''}</div>`;
+}
+
 async function main() {
   const a = process.argv.slice(2), theme = opt(a, '--theme', 'orange');
   const [needFile, outDir] = a, base = path.dirname(path.resolve(needFile)), N = JSON.parse(fs.readFileSync(needFile, 'utf8'));
@@ -66,7 +80,9 @@ async function main() {
   const css = f => fs.readFileSync(path.join(ROOT, 'styles', f), 'utf8');
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch(), files = [];
-  const htmlOf = pg => pg.role === 'cover'
+  const htmlOf = pg => pg.recipe === 'poster'
+    ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(pg, N.pages.indexOf(pg), N.pages.length, T.ip_mark?.text, base)}</body></html>`
+    : pg.role === 'cover'
     ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover">${cover(pg, T, base)}</body></html>`
     : `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('xiaolvshu.css')}</style></head><body class="${T.surface} x-card">${card(pg, N.pages.indexOf(pg), N.pages.length, T.ip_mark?.text)}</body></html>`;
   for (const pg of N.pages) {
@@ -94,11 +110,16 @@ async function main() {
       return { small, out, focus, gap, span, over };
     }, { minPx, exempt: T.min_exempt || [], gapMax: T.density.gap_max, coverMin: T.density.cover_min });
     if (qa.over > 1) errs.push(`${pg.id} 版式内容超出 ${qa.over}px，压进了收尾句：删字、换版式或拆卡`);
-    if (!isCover && qa.span < T.density.cover_min) errs.push(`${pg.id} 内容只撑到画布高的 ${Math.round(qa.span * 100)}%，至少 ${T.density.cover_min * 100}%：加内容或换版式`);
-    if (!isCover && qa.gap > T.density.gap_max) errs.push(`${pg.id} 有一段 ${Math.round(qa.gap * 100)}% 画布高的空白，最多 ${T.density.gap_max * 100}%`);
+    const isPoster = pg.recipe === 'poster';
+    if (!isCover && !isPoster && qa.span < T.density.cover_min) errs.push(`${pg.id} 内容只撑到画布高的 ${Math.round(qa.span * 100)}%，至少 ${T.density.cover_min * 100}%：加内容或换版式`);
+    if (!isCover && !isPoster && qa.gap > T.density.gap_max) errs.push(`${pg.id} 有一段 ${Math.round(qa.gap * 100)}% 画布高的空白，最多 ${T.density.gap_max * 100}%`);
     if (qa.small.length) errs.push(`${pg.id} 字太小（手机上 < ${T.min_pt}pt）：${qa.small.join(' / ')}`);
     if (qa.out.length) errs.push(`${pg.id} 有东西出了卡片：${[...new Set(qa.out)].join(' ')}`);
     if (qa.focus !== 1) errs.push(`${pg.id} 焦点（橙色）应只有 1 处，现在 ${qa.focus} 处`);
+    if (isPoster) {
+      const vis = await visibility(p); errs.push(...judge(vis, T.poster_check, pg.id, false));
+      console.log(`  ${pg.id} 穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
+    }
     if (isCover) {
       const vis = await visibility(p); errs.push(...judge(vis, T.poster_check, pg.id, true));
       console.log(`  穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);

@@ -7,6 +7,7 @@ const n2 = i => String(i + 1).padStart(2, '0');
 const F = x => x ? ' focus' : '';
 
 const R = {
+  poster: () => '',   // 海报式内页由 render_xiaolvshu.js 的 posterCard 出（要读主体图），这里只登记名字
   // 原文 + 一个大数字：法规原话一段，最硬的那个数字放大成焦点
   statement: d => `<div class="x-mega focus"><span class="v">${esc(d.mega.value)}</span><span class="l">${br(d.mega.label)}</span></div>
     <div class="x-quote">${d.quote.map(q => `<p>${br(q)}</p>`).join('')}<p class="x-from">${br(d.from)}</p></div>`,

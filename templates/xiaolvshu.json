@@ -101,7 +101,8 @@
  "min_exempt": [
   ".x-meta",
   ".x-ip",
-  ".n"
+  ".n",
+  ".x-pmeta"
  ],
  "ip_mark": {
   "text": "SANQIAOJUN",

@@ -88,3 +88,14 @@ body.x-card{width:var(--W);height:var(--H);overflow:hidden;position:relative;bac
 body.x-cover{width:var(--W);height:var(--H)}
 .x-cover .x-sub{position:absolute;font-size:calc(var(--fs-lead) * 1.25);font-weight:800;letter-spacing:.14em;line-height:1.5;color:var(--m-text);background:var(--page);padding:calc(var(--u) * .6) calc(var(--u) * 1.6);border-radius:calc(var(--u) * .8);white-space:nowrap;margin:0}
 .x-cover .x-sub b{color:var(--hot);margin-left:.3em;font-weight:800}
+
+/* 海报式内页（recipe: poster）：和首图同一套语言。主体是去色的实物，橙色只给一处焦点 */
+.x-pcard .gl span{position:absolute;line-height:1;white-space:nowrap}
+.x-pcard .gl.front span.off{visibility:hidden}
+.x-pcard .subj{position:absolute;filter:grayscale(1) contrast(1.04);transform-origin:50% 50%}
+.x-pcard .x-tag{position:absolute;font-family:var(--font-mono);font-size:var(--fs-mid);font-weight:700;letter-spacing:.08em;color:var(--on-hot);background:var(--hot);padding:calc(var(--u) * .5) calc(var(--u) * 1.4)}
+.x-pcard .x-tag.ghost{background:transparent;color:var(--m-sub);box-shadow:inset 0 0 0 2px var(--m-sub);text-decoration:line-through;text-decoration-thickness:2px}
+.x-pcard .x-cap{position:absolute;display:flex;flex-direction:column;gap:var(--sp-s)}
+.x-pcard .x-cap b{font-family:var(--font-display);font-size:calc(var(--fs-lead) * 1.25);font-weight:900;letter-spacing:.06em;line-height:1.3;color:var(--m-text)}
+.x-pcard .x-cap p{font-size:var(--fs-body);font-weight:500;line-height:1.5;color:var(--m-text)}
+.x-pcard .x-pmeta{position:absolute;left:var(--pad-x);top:calc(var(--u) * 4);font-family:var(--font-mono);font-size:var(--fs-meta);font-weight:500;letter-spacing:.16em;color:var(--m-sub)}
