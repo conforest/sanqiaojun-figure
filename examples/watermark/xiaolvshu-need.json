@@ -1,0 +1,67 @@
+{
+ "scene": "xiaolvshu",
+ "_about": "水印篇的小绿书需求单。一张卡一个判断，按认知链的顺序排；图从配图链（figure_chain.json）里取，文案从认知链（chain.json）压缩。改卡片先改这里，出图脚本不放内容。",
+ "source": {"chain": "chain.json", "figure_chain": "figure_chain.json", "figure_specs": "figure-specs.json", "text": "article.with-images.md"},
+ "copy": {
+  "title": "关了豆包水印，就认不出是 AI 图了？",
+  "text": "这周很多人发现，豆包设置里能把「AI 生成」水印关掉。字没了，别人是不是就看不出这是 AI 图了？\n\n这个直觉只对了一小半：\n\n1. 那行字是法规要求加的标识，不是豆包的装饰。\n2. 文件里还有一层看不见的隐式标识，关水印关不掉。平台读到它，会替你把「AI 生成」标回去。\n3. 截一张图、转存一次，隐式标识就丢了；但平台还能靠检测，标出疑似 AI 的图。\n4. 关水印的那一刻，你在用户协议里接下了标识义务。自己留着用不用管，发出去就要在发布的时候声明。\n5. 图被截走以后，只有画面上那行字还跟着它。容易被当成真照片的图，留着水印。\n6. 用第三方工具把水印抹掉再当原图发，不行：法规禁止任何人恶意删除、篡改、伪造、隐匿标识。\n\n能不能被认出，不由你控制。你能控制的，是发出去的时候自己说清楚。",
+  "terms": ["法规要求加的标识", "隐式标识", "标识义务", "发布的时候", "疑似 AI", "恶意删除、篡改、伪造、隐匿标识"],
+  "covers_from": "chain.json 的 nodes：每个认知节点都要落在某张卡上（pages[].covers）"
+ },
+ "pages": [
+  {
+   "id": "X1", "role": "cover", "covers": [],
+   "need": {"reader_before": "刷到一组卡片，第一张决定点不点开", "after_seeing": "关了水印，就认不出了吗？", "need_type": "情绪", "must_see": "「水印」两个大字和一盏关着的灯"},
+   "elements": [
+    {"key": "display", "role": "text", "content": "水印", "source": ["chain:core_question"]},
+    {"key": "front", "role": "text", "content": "印", "emphasis": "焦点", "source": ["cover-need.json:poster.front"], "note": "「印」代表关不掉的那一半（隐式标识），同推文封面 D"},
+    {"key": "subject", "role": "subject", "content": "关着的灯", "source": ["cover-need.json:poster.subject"]},
+    {"key": "subline", "role": "text", "content": "关了水印，就认不出？", "source": ["cover-need.json:poster.subline"]}
+   ],
+   "form": {"styles": {"poster": {"display": "水印", "front": "印", "subline": "关了水印，就认不出？", "subject": {"image": "assets/lamp-chrome.svg", "is": "off", "made_by": "code"}}}}
+  },
+  {
+   "id": "X2", "fid": "F02", "covers": ["N1"], "type": "quote",
+   "data": {
+    "title": "那行「AI 生成」，\n是法规要求加的",
+    "lines": ["AI 生成的图片，要在适当位置加上显著的提示。", "文字高度不低于图片最短边的 5%。"],
+    "from": "《人工智能生成合成内容标识办法》；GB 45438-2025",
+    "focus": 0,
+    "answer": "那豆包为什么敢给你[一个开关]？"
+   }
+  },
+  {"id": "X3", "fid": "F04", "covers": ["N2", "N3"], "spec": "F04"},
+  {"id": "X4", "fid": "F06", "covers": ["N5"], "spec": "F06"},
+  {"id": "X5", "fid": "F08", "covers": ["N4", "N6"], "spec": "F08"},
+  {
+   "id": "X6", "fid": "F09", "covers": ["N7"], "type": "flow",
+   "data": {
+    "title": "给你无水印之前，\n服务商先做两件事",
+    "steps": [{"t": "你要一张无水印图"}, {"t": "协议写明你的义务"}, {"t": "这次请求留存日志"}, {"t": "拿到无水印图", "end": true}],
+    "answer": "从这一刻起，[标注]是你的事"
+   }
+  },
+  {
+   "id": "X7", "fid": "F10", "covers": ["N9"], "type": "compare",
+   "data": {
+    "title": "什么时候\n需要你来声明？",
+    "rows": [{"k": "做成壁纸、自己存着看", "v": "不用管"}, {"k": "发到平台给别人看", "v": "发布时声明", "ok": true}],
+    "focus": 1,
+    "answer": "义务跟着[发出去给别人看]走"
+   }
+  },
+  {"id": "X8", "fid": "F11", "covers": ["N10"], "spec": "F11"},
+  {
+   "id": "X9", "fid": "F13", "covers": ["N8"], "type": "checklist",
+   "data": {
+    "title": "发图前，\n问自己三件事",
+    "items": [
+     {"q": "要不要关水印？", "a": "自己留着用随意；容易被当成真照片的图，留着"},
+     {"q": "关了水印，要发出去？", "a": "发布时用平台的 AI 内容声明功能标出来"},
+     {"q": "用工具把水印抹掉，当原图发？", "a": "不行。法规禁止任何人恶意删除、隐匿标识"}
+    ],
+    "focus": 2
+   }
+  }
+ ]
+}

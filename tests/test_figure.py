@@ -137,3 +137,31 @@ def test_cover_scene():
             assert Image.open(Path(d) / v["feed"]).size == (1800, 766)
             assert Image.open(Path(d) / v["share"]).size == (766, 766)
             assert Image.open(Path(d) / v["upload"]).size == (2566, 766)          # 3.35:1 横拼
+
+
+def test_scene_templates_unified():
+    """场景模板：每个场景一份 templates/<场景>.json，字段一致；已上线的都有出图入口。"""
+    import sys as _s
+    _s.path.insert(0, str(ROOT / "scripts"))
+    import scene
+    names = {T["scene"] for T in scene.all_scenes()}
+    assert {"wechat", "cover", "xiaolvshu", "video"} <= names
+    for T in scene.all_scenes():
+        assert not scene.check(T), scene.check(T)
+        if T["status"] == "online":
+            assert (ROOT / T["entry"]).exists()
+    x = scene.load("xiaolvshu")["canvas"]["card"]
+    assert (x["w"], x["h"]) == (1080, 1440)
+
+
+def test_xiaolvshu_scene():
+    """小绿书：水印篇 9 张卡出得来、自检通过（张数、认知节点全覆盖、文案字数和叫法、穿插、字号、焦点）；尺寸 3:4；样式只用变量。"""
+    css = (ROOT / "styles/xiaolvshu.css").read_text(encoding="utf-8")
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", css)
+    with tempfile.TemporaryDirectory() as d:
+        r = run("node", str(S / "render_xiaolvshu.js"), "examples/watermark/xiaolvshu-need.json", d)
+        assert r.returncode == 0 and "✗" not in r.stdout, r.stdout + r.stderr
+        meta = json.loads((Path(d) / "xiaolvshu.json").read_text(encoding="utf-8"))
+        assert len(meta["images"]) == 9 and meta["title"] and meta["text"]
+        for f in meta["images"]:
+            assert Image.open(Path(d) / f).size == (2160, 2880)

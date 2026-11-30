@@ -1,0 +1,15 @@
+{
+ "scene": "wechat",
+ "version": "wechat-fig-v1",
+ "label": "推文配图",
+ "status": "online",
+ "_about": "公众号正文里的配图。宽固定、高随内容；字号从「图在手机上显示多宽」倒推。颜色不在这里（themes/*.json）。",
+ "entry": "scripts/render.js",
+ "dpr": 2,
+ "surface": "ink",
+ "canvas": {"main": {"label": "正文配图", "w": 1080, "h": null, "view_pt": 343}},
+ "read_pt": {"title": 26, "lead": 19, "body": 16, "note": 13.5, "sign": 10},
+ "min_pt": 13,
+ "pad_ratio": {"x": 0.085, "y": 0.1},
+ "layout": "宽固定 1080，高随内容；一图一个观点、一个焦点；不加页眉、角标、页脚，只留一条署名"
+}

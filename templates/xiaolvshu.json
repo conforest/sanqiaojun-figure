@@ -1,0 +1,91 @@
+{
+ "scene": "xiaolvshu",
+ "version": "xiaolvshu-v0.1",
+ "label": "小绿书（公众号图片消息）",
+ "status": "online",
+ "entry": "scripts/render_xiaolvshu.js",
+ "_about": "一组 3:4 竖卡，读者左右滑着看，看卡的时候卡片铺满屏幕宽。字号从「卡片在手机上显示多宽」倒推。颜色不在这里（themes/*.json）。改数字要升版本。",
+ "dpr": 2,
+ "surface": "paper",
+ "canvas": {
+  "card": {
+   "label": "3:4 卡片（滑着看，铺满屏宽）",
+   "w": 1080,
+   "h": 1440,
+   "view_pt": 375
+  },
+  "thumb": {
+   "label": "首图在信息流里的缩略显示（按约一半屏宽估计，待实测）",
+   "w": 1080,
+   "h": 1440,
+   "view_pt": 180
+  }
+ },
+ "read_pt": {
+  "title": 30,
+  "lead": 20,
+  "body": 17,
+  "note": 14,
+  "sign": 10
+ },
+ "min_pt": 13,
+ "thumb_min_pt": 9,
+ "pad_ratio": {
+  "x": 0.085,
+  "y": 0.085
+ },
+ "pages": {
+  "min": 3,
+  "max": 9,
+  "_about": "平台一组最多 20 张；我们限 9 张：一张卡一个判断，超过 9 张读者滑不完"
+ },
+ "copy": {
+  "title_max": 20,
+  "text_max": 1000,
+  "text_aim": [
+   200,
+   600
+  ],
+  "_about": "标题和正文字数上限按平台估计，发之前在后台核一次"
+ },
+ "fit": {
+  "scale_min": 0.82,
+  "scale_max": 1.3,
+  "_about": "一组卡用同一个缩放，字号整组一致：先算每张卡的图最多能放多大（不超过 scale_max），取最小的那张；放不下就缩，最多缩到 scale_min，缩完字还要不小于 min_pt，不然拆卡或删字"
+ },
+ "layout": {
+  "cover": "图文穿插海报（同封面 D 的规则）：两个大字左上、右下错开；主体从顶上吊下来，挂在左下、两字之间：灯罩压住上面那个字的底边（主体挡字），焦点字的左边压回灯罩的右沿（字压主体）；灯泡不许被挡",
+  "card": "上：这张卡的判断（标题）；中：一张图，竖向居中；下：一句结论；底：署名。不加页码和角标",
+  "poster": {
+   "_about": "单位 u = 卡片高 / 100。位置按字算，不手摆",
+   "glyph_u": 46,
+   "first": {
+    "left": 3,
+    "top": 6
+   },
+   "last": {
+    "right": -4,
+    "top": 50
+   },
+   "subject": {
+    "_about": "cx = 主体中线在画布宽的百分比；rim = 灯罩下沿的高（u）；height = 主体高（u）；吊线自动接到画布顶",
+    "cx_pct": 38.5,
+    "rim": 64,
+    "height": 50,
+    "rim_at": 0.711
+   },
+   "ring": {
+    "d": 36
+   },
+   "subline": {
+    "left": 6,
+    "bottom": 5
+   }
+  }
+ },
+ "poster_check": {
+  "glyph_min": 0.7,
+  "subject_min": 0.85,
+  "touch": 0.97
+ }
+}

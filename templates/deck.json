@@ -1,0 +1,15 @@
+{
+ "scene": "deck",
+ "version": "deck-ext",
+ "label": "课件（course-html-ppt 渲染，这里只登记）",
+ "status": "external",
+ "_about": "课件由 course-html-ppt 出图，和这里共用主题文件（颜色、字体），排版不共用。",
+ "entry": null,
+ "dpr": 1,
+ "surface": "ink",
+ "canvas": {"slide": {"label": "16:9 横屏", "w": 1920, "h": 1080, "view_pt": 1280}},
+ "read_pt": {},
+ "min_pt": 18,
+ "pad_ratio": {"x": 0.06, "y": 0.08},
+ "layout": "见 course-html-ppt"
+}

@@ -1,0 +1,17 @@
+/* 小绿书场景样式：只用变量。颜色来自主题（tokens_css.py），尺寸来自 templates/xiaolvshu.json（scene.py 算出）。
+   卡片画布固定 3:4；图的版式沿用 post.css，这里只管卡片的骨架和首图海报。 */
+
+/* 内页卡：标题 / 图（竖向居中，放不下整体缩小）/ 结论 / 署名 */
+body.x-card{height:var(--H);display:flex;flex-direction:column;padding:var(--pad-y) var(--pad-x) calc(var(--pad-y) * .8)}
+.x-card .x-fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.x-card .x-fit{width:100%;transform-origin:50% 50%}
+.x-card .x-fit>.p-fig,.x-card .x-fit>.p-list,.x-card .x-fit>.p-card{margin-top:0}
+.x-card .p-answer{margin-top:var(--sp-m)}
+.x-card .p-sign{margin-top:var(--sp-l)}
+/* 卡片之间靠同一条骨架连成一组：左上一道短橙线，和首图的细线同一个语言 */
+.x-card .p-title:before{content:"";display:block;width:calc(var(--fs-title) * 1.2);height:6px;border-radius:3px;background:var(--hot);margin-bottom:var(--sp-m)}
+
+/* 首图：图文穿插海报（类名同封面 D，穿插检查共用 scripts/poster.js） */
+body.x-cover{width:var(--W);height:var(--H)}
+.x-cover .x-sub{position:absolute;font-size:var(--fs-lead);font-weight:800;letter-spacing:.14em;line-height:1.5;color:var(--m-text);background:var(--page);padding:calc(var(--u) * .6) calc(var(--u) * 1.6);border-radius:calc(var(--u) * .8);white-space:nowrap}
+.x-cover .x-sub b{color:var(--hot);margin-left:.3em}
