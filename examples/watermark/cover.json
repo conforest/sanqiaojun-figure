@@ -1,0 +1,31 @@
+{
+ "_source": "wechat-post-skill/examples/watermark/post-text.md：封面字、招牌比喻、比喻图例。标签都是正文原话，出图时加 --text <正文> 会逐个核对",
+ "cover_text": "关了水印，就认不出？",
+ "focus": "认不出？",
+ "eyebrow": "三桥君 · AI 落地记录",
+ "metaphor": {
+  "off": {
+   "name": "灯",
+   "state": "关了",
+   "means": "画面上那行“AI 生成”"
+  },
+  "on": {
+   "name": "电表",
+   "state": "还在走",
+   "means": "文件里的隐式标识",
+   "readout": "AIGC"
+  }
+ },
+ "layers": {
+  "off": {
+   "name": "显式标识",
+   "state": "关了",
+   "mark": "AI 生成"
+  },
+  "on": {
+   "name": "隐式标识",
+   "state": "还在",
+   "readout": "AIGC"
+  }
+ }
+}
