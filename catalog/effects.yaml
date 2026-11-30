@@ -8,6 +8,12 @@ default: 信息图
 #   1. 一篇一套配色：effects.json 顶层写 theme（从配色库挑），封面、文中配图、小绿书都用它；节点不能另写配色
 #   2. 文中以信息图为主；海报式只给情绪类、记忆类节点（开头定情绪、结尾留记忆），一篇最多 2 张
 article: {one_theme: true, poster_need_types: [情绪, 记忆], poster_max: 2}
+# 自动选（scripts/auto_style.py，2026-11-30 本人：「该选什么作图、什么配色，都让规则自动判断、执行，持续迭代」）
+auto:
+  version: auto-v0.1
+  palette_score: {per_word_cap: 3, title_bonus: 2}   # 家族得分 = Σ 每个「适合的选题」词在正文出现次数（封顶 3）+ 标题里出现再加 2
+  tones: {wechat: light, cover: light, xiaolvshu: dark}   # 推文、封面长读用浅；小绿书在信息流里抢眼用深
+  poster: {opening: 情绪, closing: 记忆}   # 推文选中的图里：第一张是情绪类 → 海报式；最后一张是记忆类 → 海报式；其余信息图
 effects:
   信息图:
     desc: 推文配图原来的样子：流程、对照、界面、架构、数字，按类型选组件

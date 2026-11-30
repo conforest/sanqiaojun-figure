@@ -1,0 +1,102 @@
+{
+ "_about": "自动生成（auto-v0.1，2026-11-30）：配色家族、各场景明暗、每个配图节点的效果都由规则算出，理由写在 why。没写的节点用默认效果「信息图」。",
+ "scene": "wechat",
+ "figure_chain": "figure_chain.json",
+ "palette": {
+  "family": "推文橙",
+  "wechat": "light",
+  "cover": "light",
+  "xiaolvshu": "dark",
+  "why": "自动：推文橙 得分 19（AI×5、豆包×5、开关×3、设置×3、工具×2、教程×1）；第二名 孔版双色（9 分）；推文、封面用浅，小绿书用深"
+ },
+ "nodes": {
+  "F11": {
+   "effect": "海报式",
+   "why": "自动：推文最后一张配图，是记忆类，用海报式留记忆",
+   "poster": {
+    "kicker": "图被截走后",
+    "glyphs": [
+     {
+      "ch": "字",
+      "left": -4,
+      "top": 8,
+      "size": 48
+     }
+    ],
+    "subjects": [
+     {
+      "image": "assets/phone.svg",
+      "left": 38,
+      "top": 8,
+      "w": 24,
+      "rotate": 6
+     }
+    ],
+    "tags": [
+     {
+      "text": "AI 生成",
+      "left": 50,
+      "top": 36,
+      "rotate": 6,
+      "focus": true
+     },
+     {
+      "text": "AIGC",
+      "left": 6,
+      "top": 55,
+      "rotate": -3,
+      "ghost": true
+     }
+    ],
+    "deco": [
+     {
+      "rules": 7,
+      "right": 0,
+      "top": 72
+     }
+    ],
+    "caption": {
+     "left": 7,
+     "bottom": 6,
+     "w": 70,
+     "title": "截走的图上，\n只剩画面上那行字",
+     "lines": [
+      "帖子里的声明不跟着截图走；",
+      "文件里的隐式标识一截图就丢。",
+      "只有画面上那行字，一直跟着画面走。"
+     ]
+    }
+   },
+   "out": "F11.png"
+  }
+ },
+ "_score": [
+  {
+   "family": "推文橙",
+   "score": 19
+  },
+  {
+   "family": "孔版双色",
+   "score": 9
+  },
+  {
+   "family": "黑底琥珀",
+   "score": 3
+  },
+  {
+   "family": "克莱因蓝",
+   "score": 3
+  },
+  {
+   "family": "Flexoki 钢笔蓝",
+   "score": 2
+  }
+ ],
+ "_picked": [
+  "F03",
+  "F04",
+  "F06",
+  "F08",
+  "F11"
+ ]
+}

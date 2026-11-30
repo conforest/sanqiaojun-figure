@@ -225,3 +225,12 @@ def test_ipmark_trace():
         r = run("node", str(S / "render_xiaolvshu.js"), "examples/watermark/xiaolvshu-need.json", d)
         assert r.returncode == 0, r.stdout
         assert Image.open(Path(d) / "X3.png").text.get("Author") == T["meta"]["Author"]
+
+
+def test_auto_style():
+    """自动选（auto-v0.1）：水印篇算出来的配色家族、明暗、海报式节点，和本人手动定稿一致。"""
+    sys.path.insert(0, str(S)); import auto_style
+    r = auto_style.plan(ROOT / "examples/watermark")
+    final = json.loads((ROOT / "examples/watermark/effects.json").read_text(encoding="utf-8"))
+    assert auto_style.diff(r, final) == [], auto_style.diff(r, final)
+    assert r["palette"]["why"].startswith("自动")

@@ -3,7 +3,7 @@ name: "sanqiaojun-figure"
 description: "三桥君配图：把文章需要图的地方，按场景模板画成手机上看得清的图——推文配图（流程图、架构图、思维导图、界面图、对照表）、推文封面、小绿书卡片组；先写配图需求，自检后出图。与课件 course-html-ppt 共用橙色视觉基因，排版按场景各自定。"
 license: "Proprietary - All Rights Reserved"
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   author: "sanqiaojun"
   alias: "conforest"
   copyright_holder: "三桥君"
@@ -59,6 +59,9 @@ node scripts/render_cover.js cover-need.json out/ --text 正文.md --title "选�
 ```
 node scripts/render_xiaolvshu.js xiaolvshu-need.json out/
 ```
+
+## 全自动（2026-11-30）
+只给文章目录，一条命令：`python3 scripts/auto_style.py run <文章目录> <输出目录>`。规则自动选配色家族、各场景明暗、每个配图节点的效果（理由写在 effects.auto.json），然后出封面、推文配图、海报式、小绿书并自检。见 docs/figure-chain-engine.md 五½。
 
 ## 作图效果（2026-11-30）
 每个配图节点有默认效果「信息图」（推文配图原来的样子，不变），也可以逐个节点换成别的效果，比如「海报式」（和小绿书同一套：巨型字 + 去色实物 + 一处强调色）。目录 `catalog/effects.yaml`，这篇换哪些写在 `effects.json`：

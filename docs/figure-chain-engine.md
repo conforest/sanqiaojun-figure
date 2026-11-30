@@ -159,6 +159,18 @@
 - **IP 水印融进画面。** 配色库主题出的推文配图去掉底部「三桥君 · AI 落地记录」署名行，换成背景大字（很淡、出血裁掉一部分；正放、倒置、斜放、镜面、竖排几种摆法按节点轮换），文件里写入作者信息用来溯源；海报式同样。配置在 `templates/wechat.json` 的 `ip_mark`，代码 `scripts/ipmark.js`、`styles/ipmark.css`。旧的 orange、teal 主题仍是署名行。
 - 水印篇整篇（推文、封面白卡纸，小绿书黑卡纸）：[examples/watermark/unified/whole.png](../examples/watermark/unified/whole.png)。
 
+**自动选（auto-v0.1，本人 2026-11-30：「该选什么作图、什么配色，都让规则自动判断、执行，持续迭代」）**
+```
+python3 scripts/auto_style.py run <文章目录> <输出目录>    # 自动选 → 出封面、推文配图、海报式、小绿书，全部自检
+python3 scripts/auto_style.py plan <文章目录> -o effects.auto.json   # 只看自动选了什么、为什么
+python3 scripts/auto_style.py record effects.auto.json effects.json   # 定稿和自动不一样时记成案例，以后按案例调规则
+```
+- 配色家族：各家族「适合的选题」词在正文里出现的次数（每词封顶 3）+ 标题加分，取最高。水印篇：推文橙 19 分（AI、豆包、开关、设置……），第二名孔版双色 9 分。
+- 明暗：推文、封面浅，小绿书深。
+- 效果：推文选中的配图里，第一张是情绪类、最后一张是记忆类的改海报式，其余信息图。
+- 新加的配色家族、作图效果写进 themes/、catalog/ 就自动进候选。规则数字在 `effects.yaml` 的 `auto` 段，改了要升版本、跑回归（tests 里有水印篇「自动 = 定稿」的回归）。
+- 还没自动的：海报式的版面（大字、主体、位置）。现在有现成版面就沿用，没有就报「待排版」——下一步做。
+
 - 加一种效果 = 在 `effects.yaml` 加一条 + 一个出图入口。
 
 ## 六、推文场景规则（wechat）
