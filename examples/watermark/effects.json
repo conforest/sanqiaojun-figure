@@ -1,9 +1,14 @@
 {
- "_about": "这篇推文的作图设置（2026-11-30）。一篇一套配色（theme），封面、文中配图、小绿书都用它；没写的配图节点用默认效果「信息图」（catalog/effects.yaml）。改这里不动配图链、不动正文。",
+ "_about": "这篇的作图设置（2026-11-30）。一篇一个配色家族（palette），各场景可以各挑明暗，强调色不变；没写的配图节点用默认效果「信息图」（catalog/effects.yaml）。改这里不动配图链、不动正文。",
  "scene": "wechat",
  "figure_chain": "figure_chain.json",
- "theme": "riso",
- "theme_why": "讲规则和风险，孔版双色像一张告示，群青压得住、荧光橙只点一处",
+ "palette": {
+  "family": "推文橙",
+  "wechat": "light",
+  "cover": "light",
+  "xiaolvshu": "dark",
+  "why": "推文和封面用白卡纸，长读不刺眼、嵌在公众号白底里自然；小绿书用黑卡纸，在信息流里更跳。同一个推文橙，整体还是一套"
+ },
  "nodes": {
   "F11": {
    "effect": "海报式",

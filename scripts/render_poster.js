@@ -15,13 +15,14 @@ async function main() {
   if (!CV) throw new Error(`场景 ${C.scene} 没有 ${E.canvas} 画布，先在 templates/${C.scene}.json 里加`);
   const sizes = py(path.join(HERE, 'scene.py'), C.scene, E.canvas, '--effect', '海报式'), minPx = +sizes.match(/--min-px:(\d+)px/)[1];
   const css = f => fs.readFileSync(path.join(ROOT, 'styles', f), 'utf8'), errs = [];
+  const res = JSON.parse(py(path.join(HERE, 'palette.py'), 'resolve', JSON.stringify(C.palette || C.theme), C.scene)), theme = res.name; errs.push(...res.errs);
   const plan = execFileSync('python3', [path.join(HERE, 'effects.py'), 'plan', cfgFile], { encoding: 'utf8' }).split('\n').filter(l => l.startsWith('✗'));
   errs.push(...plan.map(l => l.slice(2)));
   const nodes = Object.entries(C.nodes).filter(([k, o]) => o.effect === '海报式' && (!only || k === only));
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch();
   for (const [fid, o] of nodes) {
-    const colors = py(path.join(HERE, 'tokens_css.py'), C.theme, T.surface === 'ink' ? 'paper' : T.surface);
+    const colors = py(path.join(HERE, 'tokens_css.py'), theme, T.surface === 'ink' ? 'paper' : T.surface);
     const page = { id: fid, kicker: o.poster.kicker, data: o.poster };
     const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(page, 0, 0, E.ip_mark, base)}</body></html>`;
     const p = await b.newPage({ viewport: { width: CV.w, height: CV.h }, deviceScaleFactor: T.dpr });
@@ -35,7 +36,7 @@ async function main() {
     if (qa.focus !== 1) errs.push(`${fid} 强调色应只有 1 处，现在 ${qa.focus} 处`);
     const vis = await visibility(p); errs.push(...judge(vis, E.check, fid, false), ...await captionClash(p, fid));
     const f = path.join(outDir, o.out || fid + '.png'); await p.screenshot({ path: f }); await p.close();
-    console.log(`${fid} 海报式 · ${C.theme} → ${f}  (${CV.w * T.dpr}×${CV.h * T.dpr})，大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
+    console.log(`${fid} 海报式 · ${theme} → ${f}  (${CV.w * T.dpr}×${CV.h * T.dpr})，大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
   }
   await b.close();
   errs.forEach(e => console.log('✗ ' + e));

@@ -51,7 +51,8 @@ python3 scripts/palette.py list                                        # 配色�
 | orange-card 黑卡纸 + 推文橙 | AI 工具实测、上手 | 推文原来的橙（去渐变、去发光），接得上以前的推文 |
 | orange-paper 白卡纸 + 推文橙 | 教程、实测、步骤 | 黑卡纸的反色，推文第一版的浅底黑橙改成印刷版；同一个橙，一明一暗 |
 
-- 需求单写 `"theme": {"name": "riso", "why": "为什么这篇用它"}`；不写就按标题和正文里的词，从各套的 `palette.fits` 里推荐一套，并打印理由。命令行 `--theme` 优先。
+- **配色家族（本人 2026-11-30：「推文用浅色，小绿书用黑色，整体看还是一套」）**：同一个强调色的明、暗两套算一个家族，比如推文橙 = 白卡纸 `orange-paper` + 黑卡纸 `orange-card`，Flexoki 铜橙 = 纸 + 墨。一篇只用一个家族；各场景各挑明暗（默认推文、封面用浅，小绿书用深），**明暗可以换，强调色不能换**。写在这篇的 `effects.json`：`"palette": {"family": "推文橙", "wechat": "light", "cover": "light", "xiaolvshu": "dark", "why": "…"}`；小绿书需求单写 `"theme": {"from": "effects.json"}` 就跟着走。`render.js`、`render_cover.js` 的 `--theme` 也可以直接给 effects.json。只有一档的配色（孔版双色、墨绿杏橙……）全篇同一个。
+- 也可以不走家族，需求单直接写 `"theme": {"name": "riso", "why": "为什么这篇用它"}`；不写就按标题和正文里的词，从各套的 `palette.fits` 里推荐一套，并打印理由。命令行 `--theme` 优先。
 - Flexoki 三套取自 Steph Ango 的 Flexoki 色板（MIT）：学它的做法（纸底不纯白、墨底不纯黑、每个色压低饱和度），一张图只取纸、墨、一个强调色，不全套搬。
 - **加一套新配色** = 加一份 `themes/<名字>.json`，带 `palette: {fits, mood}`。
 

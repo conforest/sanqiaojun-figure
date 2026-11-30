@@ -17,12 +17,19 @@ def plan(path):
     path = pathlib.Path(path); C = json.loads(path.read_text(encoding="utf-8")); base = path.parent
     chain = json.loads((base / C["figure_chain"]).read_text(encoding="utf-8"))["nodes"]
     over, rows, errs, A = C.get("nodes", {}), [], [], CAT.get("article", {})
-    theme = C.get("theme")
+    # 配色：顶层 palette（家族 + 各场景明暗）或 theme（一套主题，全篇一样）
+    spec = C.get("palette") or C.get("theme"); theme = None
     if A.get("one_theme"):
-        if not theme: errs.append("effects.json 顶层要写 theme：一篇一套配色，封面、配图、小绿书都用它")
+        if not spec: errs.append("effects.json 顶层要写 palette（配色家族 + 各场景明暗）或 theme：一篇一个配色家族，封面、配图、小绿书都从里面取")
         else:
-            errs += palette.check(theme)
-            if not C.get("theme_why"): errs.append("顶层 theme 没写为什么这篇用它（theme_why）")
+            theme, e = palette.resolve(spec, C["scene"]); errs += e
+            if isinstance(spec, dict):
+                for sc in ("wechat", "cover", "xiaolvshu"):
+                    t, e2 = palette.resolve(spec, sc); errs += [x for x in e2 if x not in errs]
+                    if t: errs += [x for x in palette.check(t) if x not in errs]
+            elif theme: errs += palette.check(theme)
+            why = spec.get("why") if isinstance(spec, dict) else C.get("theme_why")
+            if not why: errs.append("配色没写为什么这篇用它（palette.why 或 theme_why）")
         for k, o in over.items():
             if o.get("theme") and o["theme"] != theme: errs.append(f"{k} 另写了配色 {o['theme']}，一篇只用一套（{theme}）")
     posters = [k for k, o in over.items() if o.get("effect") == "海报式"]
@@ -53,7 +60,8 @@ if __name__ == "__main__":
         for k, E in CAT["effects"].items(): print(f"{k:<6} {E['entry']:<26} {E['desc']}")
     elif a[0] == "plan":
         rows, errs = plan(a[1])
-        print("配色：" + str(json.loads(pathlib.Path(a[1]).read_text(encoding="utf-8")).get("theme")))
+        C = json.loads(pathlib.Path(a[1]).read_text(encoding="utf-8")); spec = C.get("palette") or C.get("theme")
+        print("配色：" + (spec if isinstance(spec, str) else f"{spec['family']}（" + "，".join(f"{n} 用 {palette.resolve(spec, k)[0]}" for k, n in (("wechat", "推文"), ("cover", "封面"), ("xiaolvshu", "小绿书"))) + "）") if spec else "配色：没写")
         for r in rows: print(f"{r['fid']}  {r['effect']:<4}  {r['entry']:<26} {r['how']}")
         for e in errs: print("✗ " + e)
         print(f"作图效果自检 {len(errs)} 项不过" if errs else "作图效果自检通过")

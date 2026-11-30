@@ -3,6 +3,10 @@
 python3 scripts/palette.py list                  列出配色库和各自适合的选题
 python3 scripts/palette.py pick NAME TEXT        NAME 不空就用它；空就按 TEXT（标题 + 正文）和各套的 fits 关键词推荐一套
 python3 scripts/palette.py check NAME            配色规则自检，输出 JSON 错误列表
+python3 scripts/palette.py resolve SPEC SCENE    SPEC 是主题名，或 {"family": 家族, "<场景>": "light|dark"} 的 JSON；输出这个场景用哪套主题
+
+配色家族（2026-11-30）：同一个强调色的明、暗两套算一个家族（比如推文橙：白卡纸 orange-paper / 黑卡纸 orange-card）。
+一篇只用一个家族；各场景可以各自挑明或暗（比如推文用明、小绿书用暗），但强调色不能换。
 
 配色规则（2026-11-30 定）：版式规范固定，配色每次按选题挑；不管挑哪套，都要守这几条——
   1. 每套只有纸（底）、墨（字）、一个强调色；辅助色只能是墨的浅一级，不能是第二种彩色
@@ -52,6 +56,22 @@ def check(name):
                 e.append(f"配色 {name}（{sk}）的 {k}={s[k]} 是第二种彩色，只能用墨的浅一级")
     return e
 
+def families():
+    out = {}
+    for t in library(): out.setdefault(t["palette"]["family"], {})[t["palette"]["tone"]] = t["name"]
+    return out
+
+
+def resolve(spec, scene):
+    """spec：主题名，或 {"family", "<场景>": tone, "default": tone}。返回 (主题名, 错误列表)"""
+    if isinstance(spec, str): return spec, []
+    F = families(); fam = spec.get("family")
+    if fam not in F: return None, [f"配色家族「{fam}」不在配色库里：{'、'.join(F)}"]
+    tone = spec.get(scene) or spec.get("default") or next(iter(F[fam]))
+    if tone not in F[fam]: return None, [f"配色家族「{fam}」没有{'浅色' if tone == 'light' else '深色'}（{tone}），只有 {'、'.join(F[fam])}"]
+    return F[fam][tone], []
+
+
 def pick(name, text):
     if name:
         return {"name": name, "why": "指定"}
@@ -65,6 +85,16 @@ def pick(name, text):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "list":
-        for t in library(): print(f"{t['name']:<14} {t['label']}\n{'':<14} 适合：{'、'.join(t['palette']['fits'])}；{t['palette']['mood']}")
+        for fam, tones in families().items():
+            print(f"{fam}：" + " / ".join(f"{'浅' if k == 'light' else '深'} {v}" for k, v in tones.items()))
+            for v in tones.values():
+                t = load(v); print(f"    {v:<14} 适合：{'、'.join(t['palette']['fits'])}；{t['palette']['mood']}")
     elif a[0] == "pick": print(json.dumps(pick(a[1] if len(a) > 1 else "", a[2] if len(a) > 2 else ""), ensure_ascii=False))
     elif a[0] == "check": print(json.dumps(check(a[1]), ensure_ascii=False))
+    elif a[0] == "resolve":
+        spec = a[1]
+        if spec.startswith("{"): spec = json.loads(spec)
+        elif spec.endswith(".json"):   # 这篇的作图设置 effects.json：取它的 palette / theme
+            E = json.loads(pathlib.Path(spec).read_text(encoding="utf-8")); spec = E.get("palette") or E.get("theme")
+        name, errs = resolve(spec, a[2])
+        print(json.dumps({"name": name, "errs": errs}, ensure_ascii=False))

@@ -63,6 +63,9 @@ async function main() {
   const a = process.argv.slice(2), cli = opt(a, '--theme', null);
   const [needFile, outDir] = a, base = path.dirname(path.resolve(needFile)), N = JSON.parse(fs.readFileSync(needFile, 'utf8'));
   // 配色：命令行 --theme 优先，其次需求单 theme.name，都没写就按选题从配色库里推荐一套（scripts/palette.py）
+  // theme.from：跟这篇的作图设置（effects.json）走同一个配色家族，取小绿书那一档明暗
+  let fromName = '';
+  if (N.theme?.from) { const E = JSON.parse(fs.readFileSync(path.join(base, N.theme.from), 'utf8')), r = JSON.parse(py(path.join(HERE, 'palette.py'), 'resolve', JSON.stringify(E.palette || E.theme), 'xiaolvshu')); fromName = r.name || ''; if (r.errs.length) throw new Error(r.errs.join('；')); N.theme.why = N.theme.why || `跟 ${N.theme.from} 同一个配色家族：${(E.palette && E.palette.why) || E.theme_why || ''}`; N.theme.name = fromName; }
   const pick = JSON.parse(py(path.join(HERE, 'palette.py'), 'pick', cli || N.theme?.name || '', N.copy.title + '\n' + N.copy.text));
   const theme = pick.name; console.log(`配色：${theme}（${cli ? '命令行指定' : N.theme?.name ? '需求单指定：' + (N.theme.why || '没写理由') : '按选题推荐：' + pick.why}）`);
   const palErrs = JSON.parse(py(path.join(HERE, 'palette.py'), 'check', theme));

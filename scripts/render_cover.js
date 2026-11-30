@@ -96,7 +96,9 @@ function sizeVars(T, kind) {
 const { visibility, judge } = require('./poster');
 
 async function main() {
-  const a = process.argv.slice(2), theme = opt(a, '--theme', 'orange'), only = opt(a, '--variant', null), textFile = opt(a, '--text', null), artTitle = opt(a, '--title', '');
+  const a = process.argv.slice(2), th0 = opt(a, '--theme', 'orange'), only = opt(a, '--variant', null), textFile = opt(a, '--text', null), artTitle = opt(a, '--title', '');
+  // --theme 可以直接给这篇的 effects.json：按配色家族取封面那一档明暗
+  const theme = th0.endsWith('.json') ? JSON.parse(execFileSync('python3', [path.join(HERE, 'palette.py'), 'resolve', th0, 'cover']).toString()).name : th0;
   const [specFile, outDir] = a, N = JSON.parse(fs.readFileSync(specFile, 'utf8')), c = fromNeed(N), T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'cover.json'), 'utf8'));
   const errs = checkNeed(N);
   for (const n of N.nodes) { const P = n.form.styles?.poster; if (P && n.slot === 'feed' && ([...P.display].length < 2 || [...P.display].length > 8)) errs.push(`${n.fid} 海报大字 ${[...P.display].length} 个，应 2 到 8 个（短、准、狠）`); }

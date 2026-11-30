@@ -4,7 +4,9 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const HERE = __dirname, ROOT = path.join(HERE, '..');
 const { L, esc, hot } = require('./layouts');
 async function main() {
-  const argv = process.argv.slice(2), ti = argv.indexOf('--theme'), theme = ti >= 0 ? argv.splice(ti, 2)[1] : 'orange';
+  const argv = process.argv.slice(2), ti = argv.indexOf('--theme'), th0 = ti >= 0 ? argv.splice(ti, 2)[1] : 'orange';
+  // --theme 可以直接给这篇的 effects.json：按配色家族取推文那一档明暗
+  const theme = th0.endsWith('.json') ? JSON.parse(execFileSync('python3', [path.join(HERE, 'palette.py'), 'resolve', th0, 'wechat']).toString()).name : th0;
   const [specFile, outDir] = argv; let specs = JSON.parse(fs.readFileSync(specFile, 'utf8'));
   // 也能直接吃 image-skill 的 images.json：{images:[{id,type,data,status}]}
   if (specs.images) specs = specs.images.filter(i => i.data && i.mode === 'auto').map(i => ({ id: i.id, type: i.type, data: i.data, surface: i.surface, look: i.look }));
