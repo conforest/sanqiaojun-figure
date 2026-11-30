@@ -56,35 +56,24 @@ const VIS = {
 };
 
 // D 图文穿插：大字两层（主体后面一层黑字、主体前面一层只显示焦点字），中间夹主体图
-function poster(P, kind, base, T) {
-  // 版式全部按 --u（画布高 / 100）算，参数在 templates/cover.json 的 poster 里
-  const G = T.poster[kind], C = T.canvas[kind], Wu = C.w / C.h * 100, feed = kind === 'feed';
-  const chars = [...P.display], n = chars.length, fi = Math.max(0, chars.indexOf(P.front));
-  const adv = G.glyph * (1 + G.tracking);                           // 每个字占的宽（紧排：tracking 为负）
-  const x0 = Wu - G.right - G.glyph - adv * (n - 1);                // 字组靠右，左边留给信息栏
-  const gx = i => x0 + adv * i;
+function poster(P, kind, base) {
+  const chars = [...P.display], n = chars.length, feed = kind === 'feed';
+  const fs = feed ? 84 : 80;                                       // 字高占画布高的百分比（--u = 画布高 / 100）
+  const pos = i => feed ? (n === 1 ? 'left:50%;transform:translateX(-50%)' : i === 0 ? 'left:1%' : 'right:1%') : 'right:-6%';
   const inFront = P.in_front !== false;   // false：焦点字整个放在主体后面（1:1 小图，主体要露全）
-  const glyphs = cls => `<div class="gl ${cls}" style="font-size:calc(var(--u) * ${G.glyph})">${chars.map((ch, i) => `<span class="${ch === P.front ? 'hot' + ((cls === 'front') === inFront ? ' focus' : '') : ''}" style="left:calc(var(--u) * ${gx(i).toFixed(2)});top:calc(var(--u) * ${G.top})">${esc(ch)}</span>`).join('')}</div>`;
-  // 主体骑在焦点字的左缝上：主体右边 G.cover（占主体宽的比例）伸进焦点字底下，左边压住前一个字
-  const sw = G.subject_h * 600 / 900, seam = gx(fi) + G.glyph * G.ink, sx = seam + G.cover * sw - sw;
+  const glyphs = cls => `<div class="gl ${cls}" style="font-size:calc(var(--u) * ${fs})">${chars.map((ch, i) => `<span class="${ch === P.front ? 'hot' + ((cls === 'front') === inFront ? ' focus' : '') : ''}" style="${pos(i)};top:calc(var(--u) * ${feed ? 2 : 10})">${esc(ch)}</span>`).join('')}</div>`;
   const src = 'data:image/svg+xml;base64,' + fs_.readFileSync(path.join(base, P.subject.image)).toString('base64');
-  const subj = `<img class="subj" src="${src}" style="left:calc(var(--u) * ${sx.toFixed(2)});top:calc(var(--u) * ${G.subject_top});transform:none;height:calc(var(--u) * ${G.subject_h})">`;
-  const cx = sx + sw / 2, cy = G.subject_top + G.subject_h * G.ring_cy, r = G.ring_r;   // 圆环套住灯罩
-  const U = v => `calc(var(--u) * ${(+v).toFixed(2)})`;
-  const rules = (x, y, w, side = 'left') => `<div class="rules" style="${side}:${U(x)};top:${U(y)}">${`<i style="width:${U(w)}"></i>`.repeat(3)}</div>`;
-  let deco = `<i class="ring" style="left:${U(cx - r)};top:${U(cy - r)};width:${U(2 * r)};height:${U(2 * r)}"></i>`;
-  let sub = '';
-  if (feed) {
-    const L = G.left;                                                  // 信息栏左边距
-    deco += `<i class="dot" style="left:${U(L)};top:${U(G.top + 6)}"></i>` + rules(L, G.top + 12, 12) + rules(0, 100 - G.bottom - 4, 6, 'right');
-    if (P.subline) sub = `<div class="sub" style="left:${U(L)};bottom:${U(G.bottom)}">${P.subline.split(/(?<=[，,])/).map(l => esc(l.replace(/[，,]$/, ''))).join('<b class="br">·</b><br>')}</div>`;
-  } else deco += `<i class="dot" style="left:${U(8)};top:${U(8)}"></i>`;
+  const subj = `<img class="subj" src="${src}" style="${feed ? 'left:60%;' : 'left:38%;'}height:${feed ? 92 : 96}%">`;
+  const deco = feed
+    ? `<i class="ring" style="left:calc(60% - var(--u) * 46);top:calc(var(--u) * 20);width:calc(var(--u) * 92);height:calc(var(--u) * 92)"></i><i class="dot" style="left:calc(var(--u) * 6);top:calc(var(--u) * 8)"></i><div class="rules" style="left:0;top:calc(var(--u) * 46)">${'<i style="width:calc(var(--u) * 14)"></i>'.repeat(3)}</div><div class="rules" style="right:0;top:calc(var(--u) * 10)">${'<i style="width:calc(var(--u) * 10)"></i>'.repeat(3)}</div>`
+    : `<i class="ring" style="left:calc(var(--u) * 4);top:calc(var(--u) * 26);width:calc(var(--u) * 64);height:calc(var(--u) * 64)"></i><i class="dot" style="left:calc(var(--u) * 8);top:calc(var(--u) * 8)"></i>`;
+  const sub = feed && P.subline ? `<div class="sub" style="left:calc(var(--u) * 6);bottom:calc(var(--u) * 5)">${P.subline.split(/[，,]/).map(esc).join('<b>·</b>')}</div>` : '';
   const grain = `<svg class="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity=".25"/></svg>`;
   return deco + glyphs('back') + subj + (inFront ? glyphs('front') : '') + sub + grain;
 }
 
 function page(T, c, v, kind, vars) {
-  if (T.variants[v].visual === 'poster') return `<html><head><meta charset="utf-8"><style>${vars}</style></head><body class="c-${kind} c-poster"><div class="c-wrap">${poster(c.styles[kind].poster, kind, c.base, T)}</div></body></html>`;
+  if (T.variants[v].visual === 'poster') return `<html><head><meta charset="utf-8"><style>${vars}</style></head><body class="c-${kind} c-poster"><div class="c-wrap">${poster(c.styles[kind].poster, kind, c.base)}</div></body></html>`;
   const V = T.variants[v], C = T.canvas[kind], ls = lines(c.cover_text, T.text.lines_max);
   const titleFocus = V.visual === 'question' ? c.focus : null;       // 一张图一个焦点：有符号时焦点给符号，标题不上渐变
   const title = `<div class="c-title">${ls.map(l => hot(l, titleFocus)).join('\n')}</div>`;
@@ -102,6 +91,28 @@ function sizeVars(T, kind) {
   const v = { '--W': `${C.w}px`, '--H': `${C.h}px`, '--u': `${C.h / 100}px`, '--pad-x': `${Math.round(C.w * T.pad_ratio.x)}px`, '--pad-y': `${Math.round(C.h * T.pad_ratio.y)}px` };
   for (const [n, pt] of Object.entries(T.read_pt)) v[`--fs-${n}`] = `${Math.round(pt / k * r)}px`;
   return { css: ':root{' + Object.entries(v).map(([a, b]) => `${a}:${b}`).join(';') + '}', minPx: Math.round(T.min_pt / k) };
+}
+
+// 穿插检查（2026-11-30）：字和主体都要认得出。把要量的东西涂黑、挡它的东西涂白，数黑像素，算露出比例
+const darkCount = buf => +execFileSync('python3', ['-c', 'import sys,io;from PIL import Image;im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("L");print(sum(im.histogram()[:60]))'], { input: buf }).toString();
+async function visibility(p) {
+  // 量图专用的临时样式（黑 = 要量的东西，白 = 挡它的东西），只在这里用，不进成图
+  const shot = async css => { await p.evaluate(c => { const t = document.createElement('style'); t.dataset.vis = 1; t.textContent = c; document.head.appendChild(t); }, css); const b = await p.screenshot(); await p.evaluate(() => document.querySelectorAll('style[data-vis]').forEach(e => e.remove())); return darkCount(b); };
+  const base = 'body{background:#fff!important}.c-poster .c-wrap *{visibility:hidden!important}';
+  const show = (sel, color) => `.c-poster .c-wrap ${sel}{visibility:visible!important;${color === 'subj-black' ? 'filter:brightness(0)!important' : color === 'subj-white' ? 'filter:brightness(0) invert(1)!important' : `color:${color}!important`}}`;
+  const n = await p.evaluate(() => document.querySelectorAll('.gl.back span').length);
+  const front = await p.evaluate(() => [...document.querySelectorAll('.gl.front span')].map(e => e.classList.contains('hot')));
+  const out = { glyphs: [], subject: 1 };
+  for (let i = 1; i <= n; i++) {
+    const me = show(`.gl.back span:nth-child(${i})`, '#000');
+    const alone = await shot(base + me);
+    const cover = show('.subj', 'subj-white') + (front[i - 1] ? show(`.gl.front span:nth-child(${i})`, '#000') : '');
+    out.glyphs.push(alone ? (await shot(base + me + cover)) / alone : 1);
+  }
+  const subj = show('.subj', 'subj-black'), fronts = front.map((f, k) => f ? show(`.gl.front span:nth-child(${k + 1})`, '#fff') : '').join('');
+  const a = await shot(base + subj);
+  out.subject = a ? (await shot(base + subj + fronts)) / a : 1;
+  return out;
 }
 
 async function main() {
@@ -138,6 +149,12 @@ async function main() {
       if (qa.small.length) errs.push(`${v}-${kind} 字太小（手机上 < ${T.min_pt}pt）：${qa.small.join(' / ')}`);
       if (qa.out.length) errs.push(`${v}-${kind} 有东西出了画布：${[...new Set(qa.out)].join(' ')}`);
       if (qa.focus !== 1) errs.push(`${v}-${kind} 焦点应只有 1 个，现在 ${qa.focus} 个`);
+      if (T.variants[v].visual === 'poster') {
+        const vis = await visibility(p), R = T.poster_check;
+        vis.glyphs.forEach((r, i) => { if (r < R.glyph_min) errs.push(`${v}-${kind} 第 ${i + 1} 个大字只露出 ${Math.round(r * 100)}%，至少 ${R.glyph_min * 100}%`); });
+        if (vis.subject < R.subject_min) errs.push(`${v}-${kind} 主体只露出 ${Math.round(vis.subject * 100)}%，至少 ${R.subject_min * 100}%`);
+        console.log(`  穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
+      }
       const f = path.join(outDir, `${v}-${kind === 'feed' ? '235' : '1x1'}.png`);
       await p.screenshot({ path: f }); await p.close(); files[kind] = f;
       console.log(`${v} ${kind} → ${f}  (${C.w * T.dpr}×${C.h * T.dpr})`);
