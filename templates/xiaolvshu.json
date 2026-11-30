@@ -112,7 +112,23 @@
  ],
  "ip_mark": {
   "text": "SANQIAOJUN",
-  "_about": "IP 不做落款：右边距里一道竖排拼音，很淡（opacity .16），每张卡同一个位置，是版面的一部分。首图不放"
+  "latin": true,
+  "vertical": true,
+  "size_w": 0.26,
+  "at": {
+   "right": -0.035,
+   "top": 0.03
+  },
+  "opacity": {
+   "light": 0.05,
+   "dark": 0.035
+  },
+  "check": {
+   "op_max": 0.08,
+   "op_min": 0.025,
+   "shown_min": 0.5
+  },
+  "_about": "IP 水印 · 背景大字：版面里最大、最淡的一层，出血裁掉一部分；第一眼看不出，细看认得出。只在配色库主题里用（推文旧的橙、teal 主题仍是底部署名行）"
  },
  "density": {
   "cover_min": 0.75,

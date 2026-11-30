@@ -78,7 +78,7 @@ python3 scripts/palette.py list                                        # 配色�
 4. **撑满画布。** 行高拉开，让内容从眉题一直排到收尾句；不许用上下留空把内容挤到中间。自检：内容覆盖 ≥ 75% 画布高，任何一段空白 ≤ 15%。
 5. **一张卡一处橙色。** 焦点在版式里就给版式里的那个元素；版式里没有焦点时，才给收尾句里的一个词。
 6. **每张卡同一副骨架**：眉题行（这页讲什么 + 页码，下面一道黑线）/ 标题 / 版式 / 收尾句（上面一道黑线）。整组靠这副骨架连成一套，不靠署名。
-7. **IP 融进版面。** 不再有落款。右边距里一道竖排拼音 `SANQIAOJUN`，很淡（opacity .16），每张同一位置，是版面的一部分，不引人注意；首图不放。文字和透明度在模板 `ip_mark`。
+7. **IP 融进版面（v0.3 改成背景大字）。** 不再有落款。IP 名是版面里最大、最淡的一层：压在所有内容后面、出血裁掉一部分，第一眼看不出，细看认得出（像课件里的大页码）。小绿书是竖排拼音 `SANQIAOJUN` 贴右边出血，推文配图是「三桥君」压在底边出血。透明度按明暗分开（暗底更显眼，所以更淡），配置在模板 `ip_mark`，出图时自检：透明度 0.025 到 0.08、露出 ≥ 50%。
 8. **首图不变**：图文穿插海报，规则同封面 D（本人认可）。
 
 对比图：v0.1 → v0.2 [before-after.png](../examples/watermark/xiaolvshu/before-after.png)；配色对比 [palettes.png](../examples/watermark/xiaolvshu/palettes.png)、[palettes-flexoki.png](../examples/watermark/xiaolvshu/palettes-flexoki.png)。

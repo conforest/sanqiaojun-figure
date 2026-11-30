@@ -2,7 +2,7 @@
 // 只出 effects.json 里 effect = 海报式 的节点；其余节点照旧走默认效果（render.js）。
 // 画布和手机上的显示大小取场景模板（templates/<scene>.json 的 poster 画布），字号、检查标准取 catalog/effects.yaml，颜色只来自配色库。
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
-const { visibility, judge, captionClash } = require('./poster'), { posterCard } = require('./poster_card');
+const { visibility, judge, captionClash } = require('./poster'), ipmark = require('./ipmark'), { posterCard } = require('./poster_card');
 const HERE = __dirname, ROOT = path.join(HERE, '..');
 const py = (...a) => execFileSync('python3', a).toString();
 const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
@@ -24,7 +24,7 @@ async function main() {
   for (const [fid, o] of nodes) {
     const colors = py(path.join(HERE, 'tokens_css.py'), theme, T.surface === 'ink' ? 'paper' : T.surface);
     const page = { id: fid, kicker: o.poster.kicker, data: o.poster };
-    const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(page, 0, 0, E.ip_mark, base)}</body></html>`;
+    const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(page, 0, 0, ipmark.html(T.ip_mark, CV.w, ipmark.toneOf(ROOT, theme)), base)}</body></html>`;
     const p = await b.newPage({ viewport: { width: CV.w, height: CV.h }, deviceScaleFactor: T.dpr });
     await p.setContent(html); await p.evaluate(() => document.fonts.ready);
     const qa = await p.evaluate(({ minPx, exempt }) => {
@@ -34,7 +34,7 @@ async function main() {
     }, { minPx, exempt: E.min_exempt });
     if (qa.small.length) errs.push(`${fid} 字太小（手机上 < ${T.min_pt}pt）：${qa.small.join(' / ')}`);
     if (qa.focus !== 1) errs.push(`${fid} 强调色应只有 1 处，现在 ${qa.focus} 处`);
-    const vis = await visibility(p); errs.push(...judge(vis, E.check, fid, false), ...await captionClash(p, fid));
+    const vis = await visibility(p); errs.push(...judge(vis, E.check, fid, false), ...await captionClash(p, fid), ...await ipmark.check(p, T.ip_mark, fid));
     const f = path.join(outDir, o.out || fid + '.png'); await p.screenshot({ path: f }); await p.close();
     console.log(`${fid} 海报式 · ${theme} → ${f}  (${CV.w * T.dpr}×${CV.h * T.dpr})，大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
   }

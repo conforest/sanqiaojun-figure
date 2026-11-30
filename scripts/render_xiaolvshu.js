@@ -2,7 +2,7 @@
 // 场景模板 templates/xiaolvshu.json 定画布、显示大小、字号和版式；颜色只来自 themes/*.json；图的版式和推文配图共用 scripts/layouts.js。
 // 输入是小绿书需求单（一张卡一个判断，图从配图链取，文案从认知链压缩）。产出：X1.png…（3:4 卡片）、xiaolvshu.json（标题、正文、图片顺序）、preview.png（手机上滑着看的样子）。
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
-const { R, card, esc } = require('./card_recipes'), { visibility, judge, captionClash } = require('./poster'), { posterCard, grain } = require('./poster_card');
+const { R, card, esc } = require('./card_recipes'), { visibility, judge, captionClash } = require('./poster'), { posterCard, grain } = require('./poster_card'), ipmark = require('./ipmark');
 const HERE = __dirname, ROOT = path.join(HERE, '..');
 const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
 const norm = s => String(s).replace(/[\s“”"「」『』·]/g, '');
@@ -78,7 +78,7 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch(), files = [];
   const htmlOf = pg => pg.recipe === 'poster'
-    ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(pg, N.pages.indexOf(pg), N.pages.length, T.ip_mark?.text, base)}</body></html>`
+    ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(pg, N.pages.indexOf(pg), N.pages.length, ipmark.html(T.ip_mark, C.w, ipmark.toneOf(ROOT, theme)), base)}</body></html>`
     : pg.role === 'cover'
     ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover">${cover(pg, T, base)}</body></html>`
     : `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('xiaolvshu.css')}</style></head><body class="${T.surface} x-card">${card(pg, N.pages.indexOf(pg), N.pages.length, T.ip_mark?.text)}</body></html>`;
@@ -114,7 +114,7 @@ async function main() {
     if (qa.out.length) errs.push(`${pg.id} 有东西出了卡片：${[...new Set(qa.out)].join(' ')}`);
     if (qa.focus !== 1) errs.push(`${pg.id} 焦点（橙色）应只有 1 处，现在 ${qa.focus} 处`);
     if (isPoster) {
-      const vis = await visibility(p); errs.push(...judge(vis, T.poster_check, pg.id, false), ...await captionClash(p, pg.id));
+      const vis = await visibility(p); errs.push(...judge(vis, T.poster_check, pg.id, false), ...await captionClash(p, pg.id), ...await ipmark.check(p, T.ip_mark, pg.id));
       console.log(`  ${pg.id} 穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
     }
     if (isCover) {
