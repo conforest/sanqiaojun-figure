@@ -108,7 +108,16 @@
      "support": [
       "S1"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "ui",
+      "elems": [
+       "右下角「AI 生成」"
+      ],
+      "see": false,
+      "takeaway": "图片右下角有一行「AI 生成」",
+      "focus": "右下角「AI 生成」"
+     }
     },
     {
      "id": "b2",
@@ -119,14 +128,20 @@
       "S5",
       "S9"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     },
     {
      "id": "b3",
      "closes": "g3",
      "text": "把问题挑明：法规要求的东西，豆包为什么敢给你一个开关？答案在一层你看不见的地方",
      "support": [],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     }
    ],
    "bridge": {
@@ -156,14 +171,28 @@
      "support": [
       "E1"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "ui",
+      "elems": [
+       "拍摄时间",
+       "地点",
+       "机型"
+      ],
+      "see": true,
+      "takeaway": "画面上没有字，信息却跟着文件走",
+      "focus": "拍摄时间"
+     }
     },
     {
      "id": "b2",
      "closes": "g2",
      "text": "AI 图的文件里，也有这样一块地方",
      "support": [],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     }
    ],
    "bridge": {
@@ -194,7 +223,23 @@
       "S5"
      ],
      "new_judgment": false,
-     "figure": "arch"
+     "figure": "arch",
+     "shape": {
+      "kind": "layer",
+      "elems": [
+       "画面上:「AI 生成」",
+       "文件元数据:是否 AI 生成",
+       "文件元数据:哪家服务商",
+       "文件元数据:内容编号"
+      ],
+      "see": false,
+      "takeaway": "一张 AI 图带着两层标识，字段名里写着 AIGC",
+      "focus": "文件元数据:是否 AI 生成",
+      "terms": [
+       "显式标识",
+       "隐式标识"
+      ]
+     }
     },
     {
      "id": "b2",
@@ -204,7 +249,24 @@
       "S2",
       "S11"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "compare",
+      "elems": [
+       "画面上的字",
+       "文件里的这层"
+      ],
+      "rels": [
+       "关掉开关后"
+      ],
+      "vals": [
+       "没了",
+       "不受影响"
+      ],
+      "see": false,
+      "takeaway": "开关只管画面上的字",
+      "focus": "文件里的这层"
+     }
     }
    ],
    "bridge": {
@@ -234,14 +296,26 @@
       "S6",
       "S7"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "ui",
+      "elems": [
+       "作品含 AI 生成内容"
+      ],
+      "see": true,
+      "takeaway": "平台读到标识，就在内容旁边提示",
+      "focus": "作品含 AI 生成内容"
+     }
     },
     {
      "id": "b2",
      "closes": "g2",
      "text": "对平台来说，你关掉的那行字，只是换了个位置又回来了",
      "support": [],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     }
    ],
    "bridge": {
@@ -268,7 +342,25 @@
      "closes": "g1",
      "text": "截图等于对着屏幕重新拍一张：新文件只有画面，原来文件里的东西一样都没带过来",
      "support": [],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "compare",
+      "elems": [
+       "原来文件",
+       "截图的新文件"
+      ],
+      "rels": [
+       "画面",
+       "文件里的东西"
+      ],
+      "vals": [
+       "都有",
+       "只有画面"
+      ],
+      "see": false,
+      "takeaway": "截图只带走画面",
+      "focus": "截图的新文件"
+     }
     },
     {
      "id": "b2",
@@ -278,7 +370,26 @@
       "S10",
       "S11"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "compare",
+      "elems": [
+       "原样复制",
+       "转存 JPG",
+       "截图"
+      ],
+      "rels": [
+       "AIGC 标签还在吗"
+      ],
+      "vals": [
+       "还在",
+       "没了",
+       "没了"
+      ],
+      "see": true,
+      "takeaway": "标识跟着文件走，不跟着画面走",
+      "focus": "截图"
+     }
     }
    ],
    "bridge": {
@@ -308,14 +419,26 @@
       "S6",
       "S7"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "ui",
+      "elems": [
+       "疑似使用了 AI 生成技术，请谨慎甄别"
+      ],
+      "see": true,
+      "takeaway": "没有标签，平台也会检测提示",
+      "focus": "疑似使用了 AI 生成技术，请谨慎甄别"
+     }
     },
     {
      "id": "b2",
      "closes": "g2",
      "text": "检测会漏，也会误判。认不认得出来，取决于平台，不取决于你",
      "support": [],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     }
    ],
    "bridge": {
@@ -339,7 +462,10 @@
      "support": [
       "S8"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     }
    ],
    "bridge": {
@@ -368,7 +494,20 @@
      "support": [
       "S6"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "flow",
+      "elems": [
+       "发公众号、小红书、抖音",
+       "勾选平台的 AI 内容声明或在正文里写明"
+      ],
+      "rels": [
+       "壁纸、自己存着看→不用管"
+      ],
+      "see": false,
+      "takeaway": "发出去才要声明",
+      "focus": "勾选平台的 AI 内容声明或在正文里写明"
+     }
     },
     {
      "id": "b2",
@@ -377,7 +516,10 @@
      "support": [
       "S6"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     }
    ],
    "bridge": {
@@ -406,14 +548,46 @@
      "support": [
       "I1"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "compare",
+      "elems": [
+       "帖子里的声明",
+       "文件里的标签",
+       "画面上那行字"
+      ],
+      "rels": [
+       "图被截走后"
+      ],
+      "vals": [
+       "不会跟着走",
+       "随截图丢了",
+       "还在"
+      ],
+      "see": false,
+      "takeaway": "截走的图上，只剩画面上那行字",
+      "focus": "画面上那行字"
+     }
     },
     {
      "id": "b2",
      "closes": "g2",
      "text": "所以像真实照片的人像、新闻现场这类容易被当真的图，留着水印；其他图关了也行，发的时候声明",
      "support": [],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "flow",
+      "elems": [
+       "容易被当真的图吗"
+      ],
+      "rels": [
+       "像真实照片的人像、新闻现场→留着水印",
+       "其他图→关了也行，发的时候声明"
+      ],
+      "see": false,
+      "takeaway": "容易被当真的图，水印留着",
+      "focus": "容易被当真的图吗"
+     }
     }
    ],
    "bridge": {
@@ -442,7 +616,10 @@
      "support": [
       "S12"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     },
     {
      "id": "b2",
@@ -451,7 +628,10 @@
      "support": [
       "I1"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "none"
+     }
     }
    ],
    "close": "回扣标题：别人看不看得出，不由那个开关决定；能一直替你说明这是 AI 图的，只有你留下的那行字，或者你自己的声明。Writing Stop"
@@ -473,7 +653,19 @@
       "S8",
       "O01"
      ],
-     "new_judgment": false
+     "new_judgment": false,
+     "shape": {
+      "kind": "flow",
+      "elems": [
+       "用户要无水印内容",
+       "协议里写明用户的标识义务",
+       "请求留存日志至少六个月",
+       "服务商才能给"
+      ],
+      "see": false,
+      "takeaway": "开关可以给，义务先写进协议",
+      "focus": "协议里写明用户的标识义务"
+     }
     }
    ],
    "bridge": {

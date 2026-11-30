@@ -61,3 +61,14 @@ def test_plan_marks_stuck_and_slot():
         assert i["stuck"] and i["slot"] == f"figures/{i['id']}.png"
     r = run(sys.executable, str(S / "plan_images.py"), "slots", "examples/watermark/images.json")
     assert r.returncode == 0 and r.stdout.count("<!-- 配图：") == len(doc["images"])
+
+
+def test_plan_is_stable_and_need_based():
+    outs = []
+    for _ in range(2):
+        with tempfile.TemporaryDirectory() as d:
+            r = run(sys.executable, str(S / "plan_images.py"), "plan", "examples/watermark/outline.json", "examples/watermark/techniques.json", "-o", f"{d}/p.json")
+            assert r.returncode == 0, r.stderr
+            outs.append(json.loads(Path(f"{d}/p.json").read_text(encoding="utf-8"))["images"])
+    assert outs[0] == outs[1]
+    assert all(i["need"]["need"] >= 3 and i["brief"]["takeaway"] for i in outs[0])

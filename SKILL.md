@@ -3,7 +3,7 @@ name: "sanqiaojun-figure"
 description: "三桥君推文配图：把文章大纲里需要图的段落，画成手机上看得清的流程图、架构图、思维导图、界面图、对照表，自检后按原话位置插进正文。与课件 course-html-ppt 共用橙色视觉基因，排版规则单独为推文定。"
 license: "Proprietary - All Rights Reserved"
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   author: "sanqiaojun"
   alias: "conforest"
   copyright_holder: "三桥君"
@@ -20,6 +20,9 @@ metadata:
 ## 什么时候用
 - 写公众号文章时，要给某几段配图。
 - 已有大纲（outline.json）和写作手法分配（techniques.json），或者直接手写一份配图清单（images.json）。
+
+## 配哪几张：按读者需要算（2026-11-30）
+规则见 [docs/figure-need.md](docs/figure-need.md)。认知链大纲给每一拍标 `shape`（信息形状），`plan_images.py plan` 按图需度（形状分 + 缺口分 + 眼见分）选图，张数由内容决定，同一份大纲每次结果一样；每张图输出一份配图需求单（brief），任何配图 skill 都按它出图。
 
 ## 和写作并行（2026-11-29）
 配图在认知链大纲定稿时就定了：哪一拍配图、解决读者哪个卡点、画什么、出到哪个文件。之后写作和出图同时开工，最后集成。

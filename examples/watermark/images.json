@@ -1,15 +1,47 @@
 {
- "target": 5,
+ "rule": "docs/figure-need.md",
+ "count": 4,
  "images": [
   {
    "id": "img1",
    "node": "J_hidden",
    "beat": "b1",
    "type": "ui",
-   "from_technique": "H04",
    "mode": "auto",
    "stuck": "画面以外还能有什么信息？",
    "slot": "figures/img1.png",
+   "need": {
+    "load": 5,
+    "S": 1,
+    "G": 2,
+    "E": 1,
+    "need": 4,
+    "level": "必配",
+    "gap_type": "M"
+   },
+   "brief": {
+    "takeaway": "画面上没有字，信息却跟着文件走",
+    "shape": {
+     "kind": "ui",
+     "elems": [
+      "拍摄时间",
+      "地点",
+      "机型"
+     ],
+     "focus": "拍摄时间"
+    },
+    "terms": [],
+    "evidence": [
+     "E1"
+    ],
+    "after": "打开手机相册任意一张照片的「详细信息」：拍摄时间、地点、机型都在，画面上一个字没有，但它跟着文件走",
+    "avoid": [
+     "品牌 logo 和名称",
+     "制作备注",
+     "系统层叫法",
+     "真人昵称头像（打码）"
+    ]
+   },
    "beat_text": "打开手机相册任意一张照片的「详细信息」：拍摄时间、地点、机型都在，画面上一个字没有，但它跟着文件走",
    "support": [
     "E1"
@@ -74,42 +106,76 @@
      "画面上没有字，这些都记在文件里"
     ]
    },
-   "status": "已插入正文",
-   "caption": "",
-   "anchor": "你会看到拍摄时间",
-   "markdown": "![画面上没有字，文件里却记着这些](out-post/img1.png)"
+   "status": "待出图",
+   "caption": ""
   },
   {
    "id": "img2",
    "node": "J_implicit",
    "beat": "b1",
    "type": "arch",
-   "from_technique": "大纲指定",
    "mode": "auto",
    "stuck": "里面具体写了什么？",
    "slot": "figures/img2.png",
+   "need": {
+    "load": 6,
+    "S": 2,
+    "G": 2,
+    "E": 0,
+    "need": 4,
+    "level": "必配",
+    "gap_type": "M"
+   },
+   "brief": {
+    "takeaway": "一张 AI 图带着两层标识，字段名里写着 AIGC",
+    "shape": {
+     "kind": "layer",
+     "elems": [
+      "画面上:「AI 生成」",
+      "文件元数据:是否 AI 生成",
+      "文件元数据:哪家服务商",
+      "文件元数据:内容编号"
+     ],
+     "focus": "文件元数据:是否 AI 生成"
+    },
+    "terms": [
+     "显式标识",
+     "隐式标识"
+    ],
+    "evidence": [
+     "S4",
+     "S5"
+    ],
+    "after": "办法第5条要求在元数据里加隐式标识；国标规定字段带「AIGC」，写着是否 AI 生成、哪家服务商、内容编号",
+    "avoid": [
+     "品牌 logo 和名称",
+     "制作备注",
+     "系统层叫法",
+     "真人昵称头像（打码）"
+    ]
+   },
    "beat_text": "办法第5条要求在元数据里加隐式标识；国标规定字段带「AIGC」，写着是否 AI 生成、哪家服务商、内容编号",
    "support": [
     "S4",
     "S5"
    ],
    "data": {
-    "title": "一张 AI 图，\n藏着两层标识",
+    "title": "一张 AI 图，\n带着两层标记",
     "cites": [
      "S4",
      "S5"
     ],
     "layers": [
      {
-      "name": "画面上",
+      "name": "画面上 · 灯",
       "mods": [
-       "「AI 生成」角标"
+       "「AI 生成」那行字"
       ]
      },
      {
-      "name": "文件元数据",
+      "name": "文件里 · 电表",
       "mods": [
-       "是否 AI 生成",
+       "是不是 AI 生成",
        "哪家服务商",
        "内容编号"
       ]
@@ -119,76 +185,58 @@
     "answer": "字段名里写着 [AIGC]",
     "arrows": false
    },
-   "status": "已插入正文",
-   "caption": "来源：《人工智能生成合成内容标识办法》第 5 条；GB 45438-2025",
-   "anchor": "国家标准规定了它的写法",
-   "markdown": "![一张 AI 图，藏着两层标识](out-post/img2.png)"
+   "status": "待出图",
+   "caption": "来源：《人工智能生成合成内容标识办法》第 5 条；GB 45438-2025"
   },
   {
    "id": "img3",
-   "node": "J_platform",
-   "beat": "b1",
-   "type": "ui",
-   "from_technique": "H11",
-   "mode": "auto",
-   "stuck": "平台真的会读吗？",
-   "slot": "figures/img3.png",
-   "beat_text": "办法第6条要求传播平台核验这层信息并在内容旁提示；抖音读到就标「作品含 AI 生成内容」",
-   "support": [
-    "S6",
-    "S7"
-   ],
-   "data": {
-    "title": "标签没了，\n平台也还能认",
-    "cites": [
-     "S6",
-     "S7"
-    ],
-    "app": {
-     "author": "山野拾光",
-     "title": "周末去了趟海边，这光线绝了",
-     "text": "傍晚六点多，太阳刚落到山后面，整片海都是橘色的。",
-     "tags": [
-      "海边日落",
-      "周末去哪儿"
-     ],
-     "labels": [
-      {
-       "text": "作品含 AI 生成内容",
-       "mark": 1
-      },
-      {
-       "text": "疑似使用了 AI 生成技术，请谨慎甄别",
-       "mark": 2
-      }
-     ],
-     "meta": "11-28 广东",
-     "stats": [
-      "1.2万",
-      "3421",
-      "586"
-     ],
-     "photos": 4
-    },
-    "notes": [
-     "读到文件里的 AIGC 标识时，平台加的提示",
-     "没标识、但检测出像 AI 时加的提示"
-    ]
-   },
-   "status": "已插入正文",
-   "caption": "来源：《标识办法》第 6 条；新华网 2025-09-09",
-   "anchor": "抖音的做法是",
-   "markdown": "![标签没了，平台也还能认](out-post/img3.png)"
-  },
-  {
-   "id": "img4",
    "node": "J_lost",
    "beat": "b2",
    "type": "compare",
-   "from_technique": "H07",
    "mode": "auto",
    "stuck": "有证据吗？",
-   "slot": "figures/img4.png",
+   "slot": "figures/img3.png",
+   "need": {
+    "load": 6,
+    "S": 2,
+    "G": 1,
+    "E": 1,
+    "need": 4,
+    "level": "必配",
+    "gap_type": "J"
+   },
+   "brief": {
+    "takeaway": "标识跟着文件走，不跟着画面走",
+    "shape": {
+     "kind": "compare",
+     "elems": [
+      "原样复制",
+      "转存 JPG",
+      "截图"
+     ],
+     "rels": [
+      "AIGC 标签还在吗"
+     ],
+     "vals": [
+      "还在",
+      "没了",
+      "没了"
+     ],
+     "focus": "截图"
+    },
+    "terms": [],
+    "evidence": [
+     "S10",
+     "S11"
+    ],
+    "after": "模拟实验：按国标格式写入 AIGC 标签，原样复制还在，转存 JPG 和截图后都没了。注明是模拟，有豆包原图后替换",
+    "avoid": [
+     "品牌 logo 和名称",
+     "制作备注",
+     "系统层叫法",
+     "真人昵称头像（打码）"
+    ]
+   },
    "beat_text": "模拟实验：按国标格式写入 AIGC 标签，原样复制还在，转存 JPG 和截图后都没了。注明是模拟，有豆包原图后替换",
    "support": [
     "S10",
@@ -218,51 +266,361 @@
     "focus": 2,
     "answer": "标识跟着[文件]走，\n不跟着画面走"
    },
-   "status": "已插入正文",
-   "caption": "",
-   "anchor": "我们做过一个模拟",
-   "markdown": "![截一张图，那层信息还在吗？](out-post/img4.png)"
+   "status": "待出图",
+   "caption": ""
   },
   {
-   "id": "img5",
-   "node": "J_cond",
+   "id": "img4",
+   "node": "J_follow",
    "beat": "b1",
-   "type": "flow",
-   "from_technique": "H18",
+   "type": "compare",
    "mode": "auto",
-   "stuck": "法规要求的标识，凭什么能关？关的条件是什么？",
-   "slot": "figures/img5.png",
-   "beat_text": "办法第9条：用户要无水印内容，服务商得先在用户协议里写明用户的标识义务和责任，并把这次请求留存日志至少六个月",
+   "stuck": "离开帖子是什么意思？",
+   "slot": "figures/img4.png",
+   "need": {
+    "load": 6,
+    "S": 2,
+    "G": 2,
+    "E": 0,
+    "need": 4,
+    "level": "必配",
+    "gap_type": "M"
+   },
+   "brief": {
+    "takeaway": "截走的图上，只剩画面上那行字",
+    "shape": {
+     "kind": "compare",
+     "elems": [
+      "帖子里的声明",
+      "文件里的标签",
+      "画面上那行字"
+     ],
+     "rels": [
+      "图被截走后"
+     ],
+     "vals": [
+      "不会跟着走",
+      "随截图丢了",
+      "还在"
+     ],
+     "focus": "画面上那行字"
+    },
+    "terms": [],
+    "evidence": [
+     "I1"
+    ],
+    "after": "别人截走你的图发到别处：帖子里的声明不会跟着走，文件里的标签也随截图丢了，只有画面上那行字还在",
+    "avoid": [
+     "品牌 logo 和名称",
+     "制作备注",
+     "系统层叫法",
+     "真人昵称头像（打码）"
+    ]
+   },
+   "beat_text": "别人截走你的图发到别处：帖子里的声明不会跟着走，文件里的标签也随截图丢了，只有画面上那行字还在",
    "support": [
-    "S8",
-    "O01"
+    "I1"
    ],
    "data": {
-    "title": "给你无水印之前，\n服务商先做两件事",
-    "cites": [
-     "S8"
-    ],
-    "steps": [
+    "title": "截走的图上，\n只剩画面上那行字",
+    "sub": "图被截走后",
+    "rows": [
      {
-      "t": "你要一张无水印图"
+      "k": "帖子里的声明",
+      "v": "不会跟着走"
      },
      {
-      "t": "协议写明你的义务"
+      "k": "文件里的标签",
+      "v": "随截图丢了"
      },
      {
-      "t": "这次请求留存日志"
-     },
-     {
-      "t": "拿到无水印图",
-      "end": true
+      "k": "画面上那行字",
+      "v": "还在"
      }
     ],
-    "answer": "日志[至少留六个月]"
+    "focus": 2
    },
-   "status": "已插入正文",
-   "caption": "来源：《标识办法》第 9 条",
-   "anchor": "《标识办法》第 9 条写得很清楚",
-   "markdown": "![给你无水印之前，服务商先做两件事](out-post/img5.png)"
+   "status": "待出图",
+   "caption": ""
   }
+ ],
+ "score": [
+  {
+   "node": "J_legal",
+   "beat": "b1",
+   "kind": "ui",
+   "load": 3,
+   "S": 0,
+   "G": 2,
+   "E": 0,
+   "need": 2,
+   "level": "",
+   "gap": "哪行字？在哪里？",
+   "chosen": false
+  },
+  {
+   "node": "J_legal",
+   "beat": "b2",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 1,
+   "E": 0,
+   "need": 1,
+   "level": "",
+   "gap": "凭什么说是法规要求的？",
+   "chosen": false
+  },
+  {
+   "node": "J_legal",
+   "beat": "b3",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 0,
+   "E": 0,
+   "need": 0,
+   "level": "",
+   "gap": "既然法规要求，豆包怎么能让我关？",
+   "chosen": false
+  },
+  {
+   "node": "J_hidden",
+   "beat": "b1",
+   "kind": "ui",
+   "load": 5,
+   "S": 1,
+   "G": 2,
+   "E": 1,
+   "need": 4,
+   "level": "必配",
+   "gap": "画面以外还能有什么信息？",
+   "chosen": true
+  },
+  {
+   "node": "J_hidden",
+   "beat": "b2",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 0,
+   "E": 0,
+   "need": 0,
+   "level": "",
+   "gap": "这跟 AI 图有什么关系？",
+   "chosen": false
+  },
+  {
+   "node": "J_implicit",
+   "beat": "b1",
+   "kind": "layer",
+   "load": 6,
+   "S": 2,
+   "G": 2,
+   "E": 0,
+   "need": 4,
+   "level": "必配",
+   "gap": "里面具体写了什么？",
+   "chosen": true
+  },
+  {
+   "node": "J_implicit",
+   "beat": "b2",
+   "kind": "compare",
+   "load": 4,
+   "S": 1,
+   "G": 1,
+   "E": 0,
+   "need": 2,
+   "level": "",
+   "gap": "凭什么说关水印关不掉它？",
+   "chosen": false
+  },
+  {
+   "node": "J_platform",
+   "beat": "b1",
+   "kind": "ui",
+   "load": 3,
+   "S": 0,
+   "G": 1,
+   "E": 1,
+   "need": 2,
+   "level": "",
+   "gap": "平台真的会读吗？",
+   "chosen": false
+  },
+  {
+   "node": "J_platform",
+   "beat": "b2",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 0,
+   "E": 0,
+   "need": 0,
+   "level": "",
+   "gap": "那关水印还有什么用？",
+   "chosen": false
+  },
+  {
+   "node": "J_lost",
+   "beat": "b1",
+   "kind": "compare",
+   "load": 6,
+   "S": 2,
+   "G": 2,
+   "E": 0,
+   "need": 4,
+   "level": "必配",
+   "gap": "为什么截图就没了？",
+   "chosen": false
+  },
+  {
+   "node": "J_lost",
+   "beat": "b2",
+   "kind": "compare",
+   "load": 6,
+   "S": 2,
+   "G": 1,
+   "E": 1,
+   "need": 4,
+   "level": "必配",
+   "gap": "有证据吗？",
+   "chosen": true
+  },
+  {
+   "node": "J_detect",
+   "beat": "b1",
+   "kind": "ui",
+   "load": 3,
+   "S": 0,
+   "G": 1,
+   "E": 1,
+   "need": 2,
+   "level": "",
+   "gap": "没有标签，平台凭什么认？",
+   "chosen": false
+  },
+  {
+   "node": "J_detect",
+   "beat": "b2",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 0,
+   "E": 0,
+   "need": 0,
+   "level": "",
+   "gap": "那到底能不能被认出来？",
+   "chosen": false
+  },
+  {
+   "node": "J_cond",
+   "beat": "b1",
+   "kind": "flow",
+   "load": 4,
+   "S": 1,
+   "G": 1,
+   "E": 0,
+   "need": 2,
+   "level": "",
+   "gap": "法规要求的标识，凭什么能关？关的条件是什么？",
+   "chosen": false
+  },
+  {
+   "node": "J_duty",
+   "beat": "b2",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 2,
+   "E": 0,
+   "need": 2,
+   "level": "",
+   "gap": "点一下开关怎么就成了义务？",
+   "chosen": false
+  },
+  {
+   "node": "J_declare",
+   "beat": "b1",
+   "kind": "flow",
+   "load": 3,
+   "S": 0,
+   "G": 2,
+   "E": 0,
+   "need": 2,
+   "level": "",
+   "gap": "什么时候要声明？在哪声明？",
+   "chosen": false
+  },
+  {
+   "node": "J_declare",
+   "beat": "b2",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 1,
+   "E": 0,
+   "need": 1,
+   "level": "",
+   "gap": "依据是什么？",
+   "chosen": false
+  },
+  {
+   "node": "J_follow",
+   "beat": "b1",
+   "kind": "compare",
+   "load": 6,
+   "S": 2,
+   "G": 2,
+   "E": 0,
+   "need": 4,
+   "level": "必配",
+   "gap": "离开帖子是什么意思？",
+   "chosen": true
+  },
+  {
+   "node": "J_follow",
+   "beat": "b2",
+   "kind": "flow",
+   "load": 3,
+   "S": 0,
+   "G": 0,
+   "E": 0,
+   "need": 0,
+   "level": "",
+   "gap": "那我该怎么选？",
+   "chosen": false
+  },
+  {
+   "node": "J_ban",
+   "beat": "b1",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 1,
+   "E": 0,
+   "need": 1,
+   "level": "",
+   "gap": "凭什么不能用工具抹？我又没开豆包的开关",
+   "chosen": false
+  },
+  {
+   "node": "J_ban",
+   "beat": "b2",
+   "kind": "none",
+   "load": 0,
+   "S": 0,
+   "G": 2,
+   "E": 0,
+   "need": 2,
+   "level": "",
+   "gap": "什么算违规？",
+   "chosen": false
+  }
+ ],
+ "log": [
+  "J_lost.b1 同节点已有 b2，不再配",
+  "第 6–9 个节点之间没有图，但没有候选，不补"
  ]
 }
