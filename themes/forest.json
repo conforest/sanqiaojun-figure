@@ -1,0 +1,89 @@
+{
+ "name": "forest",
+ "label": "墨绿底 · 杏橙（暗底，橙色变暖变淡）",
+ "version": "0.1.0",
+ "_about": "小绿书配色备选（2026-11-30）。颜色只在这里；去 AI 味：不用纯黑纯白、不用荧光渐变，焦点色只给一处。",
+ "color": {
+  "accent": {
+   "hot": "#E9A253",
+   "gradient": "linear-gradient(110deg,#E9A253,#E9A253)",
+   "soft": "rgba(233,162,83,.3)",
+   "ring": "rgba(233,162,83,.55)",
+   "glow": "rgba(233,162,83,.25)",
+   "tint": "#3A4A40"
+  },
+  "on_accent": "#1E1B18",
+  "page": {
+   "ink": "#1E2822",
+   "paper": "#1E2822"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#ECE5D3",
+    "--m-sub": "#A6A794",
+    "--m-acc": "#A6A794",
+    "--m-bad": "#A6A794",
+    "--m-dim": "rgba(236,229,211,.4)",
+    "--m-fill": "#26322B",
+    "--m-fill2": "#26322B",
+    "--m-chipbg": "rgba(236,229,211,.06)",
+    "--m-rule": "rgba(236,229,211,.14)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(236,229,211,.4)",
+    "--m-line": "rgba(236,229,211,.14)",
+    "--m-inv": "#26322B"
+   },
+   "paper": {
+    "--m-text": "#ECE5D3",
+    "--m-sub": "#A6A794",
+    "--m-acc": "#A6A794",
+    "--m-bad": "#A6A794",
+    "--m-dim": "rgba(236,229,211,.4)",
+    "--m-fill": "#26322B",
+    "--m-fill2": "#26322B",
+    "--m-chipbg": "rgba(236,229,211,.06)",
+    "--m-rule": "rgba(236,229,211,.14)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(236,229,211,.4)",
+    "--m-line": "rgba(236,229,211,.14)",
+    "--m-inv": "#26322B"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ }
+}
