@@ -1,0 +1,102 @@
+{
+ "name": "forest-lime-light",
+ "label": "墨绿青柠 · 浅（米纸、墨绿字、深青柠）",
+ "version": "0.1.0",
+ "_about": "2026-11-30：forest-lime 的另一档，配成一明一暗。强调色同色相，浅底压深、深底提亮。颜色只在这里。",
+ "color": {
+  "accent": {
+   "hot": "#6F8A12",
+   "gradient": "linear-gradient(110deg,#6F8A12,#6F8A12)",
+   "soft": "rgba(111,138,18,.3)",
+   "ring": "rgba(111,138,18,.55)",
+   "glow": "rgba(111,138,18,.25)",
+   "tint": "#E4EBC8"
+  },
+  "on_accent": "#EEEBDD",
+  "page": {
+   "ink": "#EEEBDD",
+   "paper": "#EEEBDD"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#11301F",
+    "--m-sub": "#5B6B5F",
+    "--m-acc": "#5B6B5F",
+    "--m-bad": "#5B6B5F",
+    "--m-dim": "rgba(17,48,31,.4)",
+    "--m-fill": "#F6F4EA",
+    "--m-fill2": "#F6F4EA",
+    "--m-chipbg": "rgba(17,48,31,.06)",
+    "--m-rule": "rgba(17,48,31,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(17,48,31,.4)",
+    "--m-line": "rgba(17,48,31,.16)",
+    "--m-inv": "#F6F4EA"
+   },
+   "paper": {
+    "--m-text": "#11301F",
+    "--m-sub": "#5B6B5F",
+    "--m-acc": "#5B6B5F",
+    "--m-bad": "#5B6B5F",
+    "--m-dim": "rgba(17,48,31,.4)",
+    "--m-fill": "#F6F4EA",
+    "--m-fill2": "#F6F4EA",
+    "--m-chipbg": "rgba(17,48,31,.06)",
+    "--m-rule": "rgba(17,48,31,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(17,48,31,.4)",
+    "--m-line": "rgba(17,48,31,.16)",
+    "--m-inv": "#F6F4EA"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "效率",
+   "习惯",
+   "节奏",
+   "成长",
+   "反内卷",
+   "焦虑"
+  ],
+  "mood": "深林绿压住情绪，青柠一点提神；适合劝人停下来想一想（浅底版）",
+  "family": "墨绿青柠",
+  "tone": "light"
+ }
+}

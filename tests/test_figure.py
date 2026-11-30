@@ -179,6 +179,7 @@ def test_palette_library():
     assert palette.check("orange")
     fam = palette.families()
     assert fam["推文橙"] == {"light": "orange-paper", "dark": "orange-card"}
+    assert all(set(v) == {"light", "dark"} for v in fam.values()), fam   # 每个家族都一明一暗
     spec = {"family": "推文橙", "wechat": "light", "xiaolvshu": "dark"}
     assert palette.resolve(spec, "wechat")[0] == "orange-paper" and palette.resolve(spec, "xiaolvshu")[0] == "orange-card"
 
@@ -210,8 +211,8 @@ def test_effects_one_article():
         assert any("海报式只给" in e for e in errs) and any("一篇只用一套" in e for e in errs)
         none = json.loads(json.dumps(src)); none.pop("palette")
         assert any("顶层要写 palette" in e for e in plan(none))
-        dark = json.loads(json.dumps(src)); dark["palette"] = {"family": "孔版双色", "xiaolvshu": "dark", "why": "x"}
-        assert any("没有深色" in e for e in plan(dark))
+        dark = json.loads(json.dumps(src)); dark["palette"] = {"family": "没有这个家族", "xiaolvshu": "dark", "why": "x"}
+        assert any("不在配色库里" in e for e in plan(dark))
     css = (ROOT / "styles/post-print.css").read_text(encoding="utf-8")
     assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", css)
 

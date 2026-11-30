@@ -38,21 +38,22 @@ python3 scripts/palette.py list                                        # 配色�
 6. 同一组里大字不重复、主体不重复（自检查）。位置都写在需求单 `data` 里，单位 u = 卡片高 / 100。
 
 ### 配色库（`python3 scripts/palette.py list`）
-| 配色 | 适合的选题 | 感觉 |
-| --- | --- | --- |
-| riso 孔版双色（群青墨 + 荧光橙） | 规则、法规、风险、避坑 | 一张印出来的告示 |
-| forest 墨绿 + 杏橙 | 深度、复盘、方法、认知 | 暗底安静耐看 |
-| ink-amber 黑底 + 琥珀橙 | 发布、新品、模型、评测 | 电影感，信息流里最跳 |
-| klein 骨白纸 + 克莱因蓝 | 产品、设计、体验 | 不用橙，干净克制 |
-| persimmon 骨白纸 + 柿橙 | 生活、效率、习惯 | 油墨橙，变化最小 |
-| flexoki-paper 暖纸 + 铜橙 | 教程、入门、清单 | 好读的说明书 |
-| flexoki-black 墨底 + 铜橙 | 代码、开发、Agent | 夜里的编辑器 |
-| flexoki-blue 米纸 + 钢笔蓝 | 工具、数据、研究 | 最安静、最理性 |
-| orange-card 黑卡纸 + 推文橙 | AI 工具实测、上手 | 推文原来的橙（去渐变、去发光），接得上以前的推文 |
-| orange-paper 白卡纸 + 推文橙 | 教程、实测、步骤 | 黑卡纸的反色，推文第一版的浅底黑橙改成印刷版；同一个橙，一明一暗 |
-| blue-red 蓝底白字 + 红线 | 设计、趋势、观点 | 满版克莱因蓝，最像杂志海报（取自本人给的参考海报） |
-| forest-lime 墨绿 + 米白 + 青柠 | 效率、节奏、反内卷 | 深林绿压住情绪，青柠一点提神 |
-| burgundy-gold 酒红 + 米白 + 古金 | 时间、价值、长期 | 有分量，讲价值、讲长期 |
+每个家族都是一明一暗两档（2026-11-30 补齐，本人：推文用浅、小绿书用深，整篇还是一家）。总表：[palette-pairs.png](../examples/watermark/unified/palette-pairs.png)。
+| 家族 | 浅 | 深 | 适合的选题 |
+| --- | --- | --- | --- |
+| 推文橙 | orange-paper 白卡纸 | orange-card 黑卡纸 | AI 工具实测、教程 |
+| 孔版双色 | riso 纸 + 群青墨 | riso-dark 群青满版 | 规则、法规、风险、避坑 |
+| 墨绿杏橙 | forest-light | forest | 深度、复盘、方法 |
+| 黑底琥珀 | ink-amber-light | ink-amber | 发布、新品、评测 |
+| 克莱因蓝 | klein | klein-dark | 产品、设计、体验 |
+| 柿橙 | persimmon | persimmon-dark | 生活、效率、习惯 |
+| Flexoki 铜橙 | flexoki-paper | flexoki-black | 教程、代码、Agent |
+| Flexoki 钢笔蓝 | flexoki-blue | flexoki-blue-dark | 工具、数据、研究 |
+| 蓝底红线 | blue-red-light | blue-red | 设计、趋势、观点 |
+| 墨绿青柠 | forest-lime-light | forest-lime | 效率、节奏、反内卷 |
+| 酒红古金 | burgundy-gold-light | burgundy-gold | 时间、价值、长期 |
+
+蓝底红线、墨绿青柠、酒红古金取自本人给的参考海报；Flexoki 取自 Steph Ango 的 Flexoki 色板（MIT）。
 
 - **配色家族（本人 2026-11-30：「推文用浅色，小绿书用黑色，整体看还是一套」）**：同一个强调色的明、暗两套算一个家族，比如推文橙 = 白卡纸 `orange-paper` + 黑卡纸 `orange-card`，Flexoki 铜橙 = 纸 + 墨。一篇只用一个家族；各场景各挑明暗（默认推文、封面用浅，小绿书用深），**明暗可以换，强调色不能换**。写在这篇的 `effects.json`：`"palette": {"family": "推文橙", "wechat": "light", "cover": "light", "xiaolvshu": "dark", "why": "…"}`；小绿书需求单写 `"theme": {"from": "effects.json"}` 就跟着走。`render.js`、`render_cover.js` 的 `--theme` 也可以直接给 effects.json。只有一档的配色（孔版双色、墨绿杏橙……）全篇同一个。
 - 也可以不走家族，需求单直接写 `"theme": {"name": "riso", "why": "为什么这篇用它"}`；不写就按标题和正文里的词，从各套的 `palette.fits` 里推荐一套，并打印理由。命令行 `--theme` 优先。
@@ -64,6 +65,8 @@ python3 scripts/palette.py list                                        # 配色�
 2. 底和字都不用纯白、纯黑。
 3. 不用渐变。
 4. 强调色全卡只出现一处（出图时逐张查）。
+5. 强调色和底色对比度 ≥ 2.2，字和底色 ≥ 7。
+6. 同一个家族明暗两档的强调色色相差 ≤ 10°：浅底压深、深底提亮可以，换颜色不行。
 不在配色库里的主题（推文用的 orange、teal）不能拿来出小绿书。
 
 ## 四、v0.2 的版式规则（信息版式，保留给以后信息密的选题用）

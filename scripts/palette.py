@@ -13,6 +13,8 @@ python3 scripts/palette.py resolve SPEC SCENE    SPEC 是主题名，或 {"famil
   2. 底和字都不用纯白、纯黑
   3. 不用渐变
   4. 强调色全图只出现一处（这条在 render_xiaolvshu.js 按卡片查）
+  5. 强调色和底色对比度 ≥ 2.2（大字、标签读得清），字和底色 ≥ 7
+  6. 同一个家族的明暗两档，强调色色相差 ≤ 10°（浅底压深、深底提亮可以，换颜色不行）
 """
 import json, re, sys, pathlib
 TH = pathlib.Path(__file__).resolve().parent.parent / "themes"
@@ -38,6 +40,17 @@ def sat(c):
     r, g, b = (v / 255 for v in c); mx, mn = max(r, g, b), min(r, g, b)
     return 0 if mx == 0 else (mx - mn) / mx
 
+def lum(h):
+    f = lambda c: c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4
+    r, g, b = (v / 255 for v in rgb(h)); return .2126 * f(r) + .7152 * f(g) + .0722 * f(b)
+
+def contrast(a, b):
+    x, y = sorted([lum(a), lum(b)]); return (y + .05) / (x + .05)
+
+def hue(h):
+    import colorsys
+    return colorsys.rgb_to_hls(*(v / 255 for v in rgb(h)))[0] * 360
+
 def check(name):
     t, e = load(name), []
     if "palette" not in t: e.append(f"配色 {name} 不在配色库里（themes/{name}.json 没有 palette 字段）")
@@ -54,6 +67,15 @@ def check(name):
             c = rgb(s[k])
             if c and s[k].lower() != hot.lower() and sat(c) > .35 and abs(sat(c) - sat(txt)) > .2:
                 e.append(f"配色 {name}（{sk}）的 {k}={s[k]} 是第二种彩色，只能用墨的浅一级")
+    bg, txt = C["page"]["paper"], C["surfaces"]["paper"]["--m-text"]
+    if contrast(hot, bg) < 2.2: e.append(f"配色 {name} 的强调色 {hot} 和底色 {bg} 对比度只有 {contrast(hot, bg):.2f}，至少 2.2")
+    if contrast(txt, bg) < 7: e.append(f"配色 {name} 的字色和底色对比度只有 {contrast(txt, bg):.2f}，至少 7")
+    P = t.get("palette")
+    if P:
+        for o in library():
+            if o["name"] != name and o["palette"]["family"] == P["family"]:
+                oh = o["color"]["accent"]["hot"]; d = abs(hue(hot) - hue(oh)); d = min(d, 360 - d)
+                if d > 10: e.append(f"配色 {name} 和同家族的 {o['name']} 强调色色相差 {d:.0f}°，最多 10°（同一个家族只能换明暗，不能换颜色）")
     return e
 
 def families():
@@ -76,8 +98,8 @@ def pick(name, text):
     if name:
         return {"name": name, "why": "指定"}
     best, score = None, -1
-    for t in library():
-        s = sum(text.count(k) for k in t["palette"]["fits"])
+    for t in library():   # 同分时浅色在前（一个家族明暗两档 fits 一样）
+        s = sum(text.count(k) for k in t["palette"]["fits"]) + (.1 if t["palette"].get("tone") == "light" else 0)
         if s > score: best, score = t, s
     hit = [k for k in best["palette"]["fits"] if k in text]
     return {"name": best["name"], "why": f"选题里出现「{'、'.join(hit[:4])}」，{best['palette']['mood']}" if hit else f"没有明显的选题词，用 {best['name']}"}
