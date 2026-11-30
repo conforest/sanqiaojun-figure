@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """场景模板：一个场景一份 templates/<场景>.json，写画布、手机上的显示大小、字号（pt）、版式。
 python3 scene.py            列出全部场景
-python3 scene.py <场景> [画布]  输出这个画布的尺寸 CSS 变量（字号 px 从显示大小倒推）"""
+python3 scene.py <场景> [画布]  输出这个画布的尺寸 CSS 变量（字号 px 从显示大小倒推）
+python3 scene.py <场景> <画布> --effect 海报式   字号用作图效果自己的 pt 表（catalog/effects.yaml），画布和显示大小用场景的"""
 import json, sys
 from pathlib import Path
 
@@ -48,6 +49,13 @@ if __name__ == "__main__":
             cs = " / ".join(f"{c['w']}×{c['h'] or '自适应'} 显示约 {c['view_pt']}pt" for c in T["canvas"].values())
             print(f"{T['scene']:<10} {T['status']:<8} {T['version']:<16} {T['label']}：{cs}")
             for e in check(T): print("  ✗", e)
+    elif "--effect" in a:
+        i = a.index("--effect"); eff = a[i + 1]; del a[i:i + 2]
+        import yaml
+        E = yaml.safe_load((ROOT / "catalog" / "effects.yaml").read_text(encoding="utf-8"))["effects"][eff]
+        T = load(a[0]); T = dict(T, read_pt=E["read_pt"])
+        v, *_ = sizes(T, a[1] if len(a) > 1 else E.get("canvas"))
+        print(":root{" + ";".join(f"{k}:{x}" for k, x in v.items()) + "}")
     else:
         v, *_ = sizes(load(a[0]), a[1] if len(a) > 1 else None)
         print(":root{" + ";".join(f"{k}:{x}" for k, x in v.items()) + "}")

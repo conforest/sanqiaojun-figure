@@ -1,0 +1,23 @@
+# 作图效果目录（2026-11-30）：同一个配图节点，可以用不同的作图效果出图。
+# 每个配图节点默认用「信息图」：按类型走 renderers.yaml（推文配图原来的样子，不变）。
+# 想换效果，在这篇的 effects.json 里给那个节点写 effect，不改配图链、不改正文。
+# 加一种效果 = 在这里加一条 + 一个出图入口。效果管「怎么画」，场景模板（templates/*.json）管画布和手机上的显示大小。
+version: effects-v0.1
+default: 信息图
+effects:
+  信息图:
+    desc: 推文配图原来的样子：流程、对照、界面、架构、数字，按类型选组件
+    skill: sanqiaojun-figure
+    entry: scripts/render.js
+    by_form: true            # 组件按节点的 form 从 renderers.yaml 取
+  海报式:
+    desc: 一个巨型字 + 一个去色实物主体穿插 + 一处强调色 + 底部一段原话说明；像一张海报
+    skill: sanqiaojun-figure
+    entry: scripts/render_poster.js
+    needs: [poster]          # 节点要写 poster 块：大字、主体、标签、说明（位置单位 u = 画布高 / 100）
+    palette: true            # 配色只能从配色库挑（scripts/palette.py），theme 必写
+    canvas: poster           # 用场景模板里名叫 poster 的画布
+    read_pt: {mid: 17, lead: 16, body: 14, meta: 9}
+    min_exempt: [".x-pmeta", ".x-ip"]
+    check: {glyph_min: 0.7, subject_min: 0.85, touch: 0.97}
+    ip_mark: SANQIAOJUN

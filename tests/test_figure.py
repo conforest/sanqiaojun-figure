@@ -177,3 +177,16 @@ def test_palette_library():
         assert t["palette"]["fits"] and t["palette"]["mood"]
     assert palette.pick("", "这条法规要求加标识，关掉有风险")["name"] == "riso"
     assert palette.check("orange")
+
+
+def test_effects():
+    """作图效果：默认「信息图」不变，只有 effects.json 里写了的节点换效果；海报式出得来、自检通过；推文画布 1080×1350。"""
+    sys.path.insert(0, str(S)); import effects
+    rows, errs = effects.plan(ROOT / "examples/watermark/effects.json")
+    assert not errs, errs
+    eff = {r["fid"]: r["effect"] for r in rows}
+    assert eff["F11"] == "海报式" and all(v == "信息图" for k, v in eff.items() if k != "F11")
+    with tempfile.TemporaryDirectory() as d:
+        r = run("node", str(S / "render_poster.js"), "examples/watermark/effects.json", d)
+        assert r.returncode == 0 and "✗" not in r.stdout, r.stdout + r.stderr
+        assert Image.open(Path(d) / "F11.png").size == (2160, 2700)

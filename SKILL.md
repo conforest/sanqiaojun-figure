@@ -3,7 +3,7 @@ name: "sanqiaojun-figure"
 description: "三桥君配图：把文章需要图的地方，按场景模板画成手机上看得清的图——推文配图（流程图、架构图、思维导图、界面图、对照表）、推文封面、小绿书卡片组；先写配图需求，自检后出图。与课件 course-html-ppt 共用橙色视觉基因，排版按场景各自定。"
 license: "Proprietary - All Rights Reserved"
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   author: "sanqiaojun"
   alias: "conforest"
   copyright_holder: "三桥君"
@@ -59,6 +59,14 @@ node scripts/render_cover.js cover-need.json out/ --text 正文.md --title "选�
 ```
 node scripts/render_xiaolvshu.js xiaolvshu-need.json out/
 ```
+
+## 作图效果（2026-11-30）
+每个配图节点有默认效果「信息图」（推文配图原来的样子，不变），也可以逐个节点换成别的效果，比如「海报式」（和小绿书同一套：巨型字 + 去色实物 + 一处强调色）。目录 `catalog/effects.yaml`，这篇换哪些写在 `effects.json`：
+```
+python3 scripts/effects.py plan effects.json                 # 每个节点用什么效果，自检
+node scripts/render_poster.js effects.json <稿子目录>/figures/  # 出海报式的那几张，其余照旧 render.js
+```
+见 [docs/figure-chain-engine.md](docs/figure-chain-engine.md) 五½。
 
 ## 场景模板（2026-11-30）
 每个场景一份 `templates/<场景>.json`：画布、手机上的显示大小、字号、版式。现有推文配图、推文封面、小绿书，短视频和课件只登记。`python3 scripts/scene.py` 列出全部。加新场景 = 加一份模板和一个出图入口，需求、检查、主题都不动。见 [docs/scenes.md](docs/scenes.md)。

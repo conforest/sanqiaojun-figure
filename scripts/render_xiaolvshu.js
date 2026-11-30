@@ -2,12 +2,11 @@
 // 场景模板 templates/xiaolvshu.json 定画布、显示大小、字号和版式；颜色只来自 themes/*.json；图的版式和推文配图共用 scripts/layouts.js。
 // 输入是小绿书需求单（一张卡一个判断，图从配图链取，文案从认知链压缩）。产出：X1.png…（3:4 卡片）、xiaolvshu.json（标题、正文、图片顺序）、preview.png（手机上滑着看的样子）。
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
-const { R, card, esc } = require('./card_recipes'), { visibility, judge } = require('./poster');
+const { R, card, esc } = require('./card_recipes'), { visibility, judge, captionClash } = require('./poster'), { posterCard, grain } = require('./poster_card');
 const HERE = __dirname, ROOT = path.join(HERE, '..');
 const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
 const norm = s => String(s).replace(/[\s“”"「」『』·]/g, '');
 const py = (...a) => execFileSync('python3', a).toString();
-const grain = `<svg class="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity=".25"/></svg>`;
 
 // 需求自检：张数、首图、每个认知节点都落在卡上、配图节点存在、文案字数和叫法
 function checkNeed(N, T, base) {
@@ -58,20 +57,6 @@ function cover(page, T, base) {
     + `<div class="rules" style="right:0;top:${u(G.first.top + 8)}">${`<i style="width:${u(9)}"></i>`.repeat(3)}</div>`;
   const parts = P.subline.split(/[，,]/), sub = `<div class="x-sub" style="left:${u(G.subline.left)};bottom:${u(G.subline.bottom)}">${parts.map((s, i) => esc(s) + (i < parts.length - 1 ? '<b>·</b>' : '')).join('<br>')}</div>`;
   return `<div class="c-wrap">${deco}${glyphs('back')}${subj}${glyphs('front')}${sub}${grain}</div>`;
-}
-
-// 海报式内页（recipe: poster）：和首图同一套语言——巨型字、一个去色主体、穿插、细线、颗粒。位置都写在需求单里（单位 u = 卡片高 / 100）
-function posterCard(page, i, total, ip, base) {
-  const d = page.data, u = v => `calc(var(--u) * ${v})`, pos = o => ['left', 'right', 'top', 'bottom'].filter(k => o[k] !== undefined).map(k => `${k}:${u(o[k])}`).join(';');
-  const img = f => 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(base, f)).toString('base64');
-  let fset = false; const fx = () => (fset ? '' : (fset = true, ' focus'));
-  const glyphs = layer => `<div class="gl ${layer}">${d.glyphs.map(g => `<span class="${g.hot ? 'hot' : ''}${g.hot && (layer === 'front') === !!g.front && g.focus ? fx() : ''}${layer === 'front' && !g.front ? ' off' : ''}" style="${pos(g)};font-size:${u(g.size)};letter-spacing:${g.track || 0}em${layer === 'front' && g.clip ? `;clip-path:inset(${g.clip.map(v => v + '%').join(' ')})` : ''}">${esc(g.ch)}</span>`).join('')}</div>`;   // clip：前面一层只露出这个字的一部分（上 右 下 左，百分比）
-  const subj = s => `<img class="subj" src="${img(s.image)}" style="${pos(s)};width:${u(s.w)};height:auto;transform:rotate(${s.rotate || 0}deg)">`;
-  const tag = t => `<span class="x-tag${t.ghost ? ' ghost' : ''}${t.focus ? fx() : ''}" style="${pos(t)};transform:rotate(${t.rotate || 0}deg)">${esc(t.text)}</span>`;
-  const C = d.caption, cap = `<div class="x-cap" style="${pos(C)};width:${u(C.w)}"><b>${esc(C.title).replace(/\n/g, '<br>')}</b>${(C.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}</div>`;
-  const deco = (d.deco || []).map(x => x.ring ? `<i class="ring" style="${pos(x)};width:${u(x.ring)};height:${u(x.ring)}"></i>` : `<div class="rules" style="${pos(x)}">${`<i style="width:${u(x.rules)}"></i>`.repeat(3)}</div>`).join('');
-  return `<div class="c-wrap">${deco}${glyphs('back')}${(d.subjects || []).map(subj).join('')}${glyphs('front')}${(d.tags || []).map(tag).join('')}${cap}${grain}
-    <div class="x-pmeta">${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}${page.kicker ? ` · ${esc(page.kicker)}` : ''}</div>${ip ? `<div class="x-ip">${esc(ip)}</div>` : ''}</div>`;
 }
 
 async function main() {
@@ -126,7 +111,7 @@ async function main() {
     if (qa.out.length) errs.push(`${pg.id} 有东西出了卡片：${[...new Set(qa.out)].join(' ')}`);
     if (qa.focus !== 1) errs.push(`${pg.id} 焦点（橙色）应只有 1 处，现在 ${qa.focus} 处`);
     if (isPoster) {
-      const vis = await visibility(p); errs.push(...judge(vis, T.poster_check, pg.id, false));
+      const vis = await visibility(p); errs.push(...judge(vis, T.poster_check, pg.id, false), ...await captionClash(p, pg.id));
       console.log(`  ${pg.id} 穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
     }
     if (isCover) {

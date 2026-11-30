@@ -31,4 +31,15 @@ function judge(vis, R, label, twoWay) {
   if (vis.subject < R.subject_min) errs.push(`${label} 主体只露出 ${Math.round(vis.subject * 100)}%，至少 ${R.subject_min * 100}%`);
   return errs;
 }
-module.exports = { visibility, judge };
+// 说明压字检查（海报式）：底部说明（.x-cap）不能压在大字、标签上（主体图带阴影留白，不查），否则读不清
+async function captionClash(p, label) {
+  const hits = await p.evaluate(() => {
+    const cap = document.querySelector('.x-cap'); if (!cap) return [];
+    const c = cap.getBoundingClientRect(), hit = r => r.width && !(r.right <= c.left || r.left >= c.right || r.bottom <= c.top || r.top >= c.bottom);
+    const glyphBox = e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), fs = parseFloat(getComputedStyle(e).fontSize); return new DOMRect(r.left, r.top + fs * .08, r.width, r.height - fs * .2); };   // 字形比字框略矮
+    return [...[...document.querySelectorAll('.gl.back span')].filter(e => hit(glyphBox(e))).map(e => '大字「' + e.textContent + '」'),
+      ...[...document.querySelectorAll('.x-tag')].filter(e => hit(e.getBoundingClientRect())).map(e => e.classList.contains('subj') ? '主体' : '标签「' + e.textContent + '」')];
+  });
+  return hits.map(h => `${label} 底部说明压在${h}上`);
+}
+module.exports = { visibility, judge, captionClash };

@@ -1,0 +1,67 @@
+{
+ "_about": "这篇推文每个配图节点用什么作图效果（2026-11-30）。没写的节点用默认效果「信息图」（catalog/effects.yaml）。改这里不动配图链、不动正文。",
+ "scene": "wechat",
+ "figure_chain": "figure_chain.json",
+ "nodes": {
+  "F11": {
+   "effect": "海报式",
+   "theme": "riso",
+   "why": "收尾那张要让人记住「只有水印跟着图走」，海报式比对照表更好记；讲规则，用孔版双色",
+   "out": "F11.png",
+   "poster": {
+    "kicker": "图被截走后",
+    "glyphs": [
+     {
+      "ch": "字",
+      "left": -4,
+      "top": 8,
+      "size": 48
+     }
+    ],
+    "subjects": [
+     {
+      "image": "assets/phone.svg",
+      "left": 38,
+      "top": 8,
+      "w": 24,
+      "rotate": 6
+     }
+    ],
+    "tags": [
+     {
+      "text": "AI 生成",
+      "left": 50,
+      "top": 36,
+      "rotate": 6,
+      "focus": true
+     },
+     {
+      "text": "AIGC",
+      "left": 6,
+      "top": 55,
+      "rotate": -3,
+      "ghost": true
+     }
+    ],
+    "deco": [
+     {
+      "rules": 7,
+      "right": 0,
+      "top": 72
+     }
+    ],
+    "caption": {
+     "left": 7,
+     "bottom": 6,
+     "w": 70,
+     "title": "截走的图上，\n只剩画面上那行字",
+     "lines": [
+      "帖子里的声明不跟着截图走；",
+      "文件里的隐式标识一截图就丢。",
+      "只有画面上那行字，一直跟着画面走。"
+     ]
+    }
+   }
+  }
+ }
+}

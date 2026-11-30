@@ -141,6 +141,19 @@
 
 配图需求单只写要读者看到什么，不绑定作图工具。用哪个 skill 出图，写在场景配置里（按需求类型或建议形式路由，比如图表类走 sanqiaojun-figure，场景插画走别的 skill）。一个 skill 画不了、或者要换风格，改配置即可，配图链和正文都不动。
 
+### 作图效果（2026-11-30）
+同一个配图节点可以用不同的**作图效果**出图。目录在 `catalog/effects.yaml`：
+| 效果 | 入口 | 样子 |
+| --- | --- | --- |
+| 信息图（默认） | `scripts/render.js` | 推文配图原来的样子，按节点的 form 从 `renderers.yaml` 选组件（流程、对照、界面……） |
+| 海报式 | `scripts/render_poster.js` | 一个巨型字 + 一个去色实物主体穿插 + 一处强调色 + 底部一段原话说明 |
+
+- **默认不变。** 没写的节点一律用「信息图」，推文配图、封面原来通过的效果都不动。
+- **逐个节点换。** 在这篇的 `effects.json` 里给节点写 `effect`、`theme`（从配色库挑）、`why`（为什么换），海报式再写 `poster` 块（大字、主体、标签、说明，位置单位 u = 画布高 / 100）。样例：[examples/watermark/effects.json](../examples/watermark/effects.json)，F11 从对照表换成海报式，对比 [effects-out/compare.png](../examples/watermark/effects-out/compare.png)。
+- **效果管怎么画，场景管画布。** 海报式在推文里用 `templates/wechat.json` 的 `poster` 画布（1080×1350），在小绿书里用 1080×1440 卡片；字号表和检查标准写在效果里，按场景的显示宽度换算。
+- **自检**：`python3 scripts/effects.py plan effects.json` 查效果在目录里、海报式写了 poster 块和理由、配色在配色库里且守配色规则；出图时再查字号、强调色只有一处、穿插露出比例、底部说明不压字。
+- 加一种效果 = 在 `effects.yaml` 加一条 + 一个出图入口。
+
 ## 六、推文场景规则（wechat）
 
 沿用 wechat-v1 的结构，打分对象从「拍」换成「配图节点」，所以要升到 **wechat-v2**，用回归测试列出样例文章新旧差异给本人确认：

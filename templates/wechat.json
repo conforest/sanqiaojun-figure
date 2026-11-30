@@ -7,9 +7,31 @@
  "entry": "scripts/render.js",
  "dpr": 2,
  "surface": "ink",
- "canvas": {"main": {"label": "正文配图", "w": 1080, "h": null, "view_pt": 343}},
- "read_pt": {"title": 26, "lead": 19, "body": 16, "note": 13.5, "sign": 10},
+ "canvas": {
+  "main": {
+   "label": "正文配图",
+   "w": 1080,
+   "h": null,
+   "view_pt": 343
+  },
+  "poster": {
+   "label": "海报式配图（作图效果「海报式」用）",
+   "w": 1080,
+   "h": 1350,
+   "view_pt": 343
+  }
+ },
+ "read_pt": {
+  "title": 26,
+  "lead": 19,
+  "body": 16,
+  "note": 13.5,
+  "sign": 10
+ },
  "min_pt": 13,
- "pad_ratio": {"x": 0.085, "y": 0.1},
+ "pad_ratio": {
+  "x": 0.085,
+  "y": 0.1
+ },
  "layout": "宽固定 1080，高随内容；一图一个观点、一个焦点；不加页眉、角标、页脚，只留一条署名"
 }

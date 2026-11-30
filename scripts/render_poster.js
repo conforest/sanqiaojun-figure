@@ -1,0 +1,45 @@
+// 作图效果「海报式」出图：node scripts/render_poster.js <文章目录>/effects.json outDir [--only F11]
+// 只出 effects.json 里 effect = 海报式 的节点；其余节点照旧走默认效果（render.js）。
+// 画布和手机上的显示大小取场景模板（templates/<scene>.json 的 poster 画布），字号、检查标准取 catalog/effects.yaml，颜色只来自配色库。
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
+const { visibility, judge, captionClash } = require('./poster'), { posterCard } = require('./poster_card');
+const HERE = __dirname, ROOT = path.join(HERE, '..');
+const py = (...a) => execFileSync('python3', a).toString();
+const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
+
+async function main() {
+  const a = process.argv.slice(2), only = opt(a, '--only', null), [cfgFile, outDir] = a;
+  const base = path.dirname(path.resolve(cfgFile)), C = JSON.parse(fs.readFileSync(cfgFile, 'utf8'));
+  const E = JSON.parse(py('-c', `import yaml,json,sys;print(json.dumps(yaml.safe_load(open(sys.argv[1]))["effects"]["海报式"],ensure_ascii=False))`, path.join(ROOT, 'catalog', 'effects.yaml')));
+  const T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', C.scene + '.json'), 'utf8')), CV = T.canvas[E.canvas];
+  if (!CV) throw new Error(`场景 ${C.scene} 没有 ${E.canvas} 画布，先在 templates/${C.scene}.json 里加`);
+  const sizes = py(path.join(HERE, 'scene.py'), C.scene, E.canvas, '--effect', '海报式'), minPx = +sizes.match(/--min-px:(\d+)px/)[1];
+  const css = f => fs.readFileSync(path.join(ROOT, 'styles', f), 'utf8'), errs = [];
+  const plan = execFileSync('python3', [path.join(HERE, 'effects.py'), 'plan', cfgFile], { encoding: 'utf8' }).split('\n').filter(l => l.startsWith('✗'));
+  errs.push(...plan.map(l => l.slice(2)));
+  const nodes = Object.entries(C.nodes).filter(([k, o]) => o.effect === '海报式' && (!only || k === only));
+  fs.mkdirSync(outDir, { recursive: true });
+  const b = await chromium.launch();
+  for (const [fid, o] of nodes) {
+    const colors = py(path.join(HERE, 'tokens_css.py'), o.theme, T.surface === 'ink' ? 'paper' : T.surface);
+    const page = { id: fid, kicker: o.poster.kicker, data: o.poster };
+    const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(page, 0, 0, E.ip_mark, base)}</body></html>`;
+    const p = await b.newPage({ viewport: { width: CV.w, height: CV.h }, deviceScaleFactor: T.dpr });
+    await p.setContent(html); await p.evaluate(() => document.fonts.ready);
+    const qa = await p.evaluate(({ minPx, exempt }) => {
+      const texty = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+      const all = [...document.querySelectorAll('body *')], skip = e => exempt.some(x => e.closest(x));
+      return { small: all.filter(e => !skip(e) && texty(e) && parseFloat(getComputedStyle(e).fontSize) < minPx - .5).map(e => e.textContent.trim().slice(0, 12)), focus: document.querySelectorAll('.focus').length };
+    }, { minPx, exempt: E.min_exempt });
+    if (qa.small.length) errs.push(`${fid} 字太小（手机上 < ${T.min_pt}pt）：${qa.small.join(' / ')}`);
+    if (qa.focus !== 1) errs.push(`${fid} 强调色应只有 1 处，现在 ${qa.focus} 处`);
+    const vis = await visibility(p); errs.push(...judge(vis, E.check, fid, false), ...await captionClash(p, fid));
+    const f = path.join(outDir, o.out || fid + '.png'); await p.screenshot({ path: f }); await p.close();
+    console.log(`${fid} 海报式 · ${o.theme} → ${f}  (${CV.w * T.dpr}×${CV.h * T.dpr})，大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
+  }
+  await b.close();
+  errs.forEach(e => console.log('✗ ' + e));
+  console.log(errs.length ? `海报式自检 ${errs.length} 项不过` : '海报式自检通过');
+  if (errs.length) process.exitCode = 1;
+}
+main();
