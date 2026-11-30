@@ -111,3 +111,14 @@ def test_figure_chain_engine_watermark():
     ms = {m for f in a["nodes"] for m in f["source"].get("misconceptions", [])}
     assert ms == {m["id"] for m in chain["misconceptions"]}
     assert {f["chain_node"] for f in a["nodes"]} == {n["id"] for n in chain["nodes"]}
+
+
+def test_wechat_v2_frozen_picks():
+    """推文规则 v2：从配图链里挑图的结果钉住。改规则就升版本、对比差异、本人确认。"""
+    import sys as _s, yaml
+    _s.path.insert(0, str(ROOT / "scripts"))
+    import scene_pick
+    d = ROOT / "examples/watermark"
+    fc, chain, outline = (json.load(open(d / x)) for x in ("figure_chain.json", "chain.json", "outline.json"))
+    sc = yaml.safe_load(open(ROOT / "scenes/wechat-v2.yaml"))
+    assert scene_pick.pick(fc, chain, outline, sc)["picked"] == ["F03", "F04", "F06", "F08", "F11"]

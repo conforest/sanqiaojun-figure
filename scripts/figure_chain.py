@@ -188,6 +188,10 @@ def build(chain, outline, notes):
         for i, e in enumerate(els):
             if e["role"] not in ROLES:
                 errs.append(f"{k}#{i}: 角色「{e['role']}」不认识")
+            if e["role"] in ("subject", "data") and "：" in e["content"]:
+                errs.append(f"{k}#{i}「{e['content']}」: 一个元素只放一件事，对象和取值拆成主体 + 数据（数据用 of 指向主体）")
+            if "of" in e and not (isinstance(e["of"], int) and 0 <= e["of"] < len(els) and els[e["of"]]["role"] == "subject"):
+                errs.append(f"{k}#{i}: of 要指向一个主体元素")
             if e["role"] in ("icon", "annotation"):
                 if not isinstance(e.get("on"), int) or not 0 <= e["on"] < len(els):
                     errs.append(f"{k}#{i}: 图标、标注要用 on 指向它标的那个元素")
@@ -233,6 +237,7 @@ def build(chain, outline, notes):
             elif sup["type"] == "待核实":
                 warns.append(f"K3: {f['fid']} 用到待核实信源 {s}")
     fc = {"version": VERSION, "fingerprint": fingerprint(chain, outline), "nodes": nodes,
+          "probe_needs": {p["id"]: p["needs"] for p in chain["probes"]},
           "check": {"errors": errs, "warnings": warns}}
     return fc
 
@@ -259,6 +264,8 @@ def storyboard(fc, md):
               "| 元素 | 内容 | 出处 | 焦点 |", "| --- | --- | --- | --- |"]
         for e in f["elements"]:
             s = "、".join(e.get("source", [])) if e.get("source") else "标在「" + f["elements"][e["on"]]["content"] + "」上"
+            if "of" in e:
+                e = dict(e, content=f["elements"][e["of"]]["content"] + " → " + e["content"])
             L.append(f"| {ROLE_ZH[e['role']]} | {e['content']} | {s} | {'●' if e.get('emphasis') == '焦点' else ''} |")
         L.append("")
     ck = fc["check"]

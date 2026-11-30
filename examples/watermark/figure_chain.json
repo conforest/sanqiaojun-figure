@@ -265,17 +265,33 @@
    "elements": [
     {
      "role": "subject",
-     "content": "画面：显式标识「AI 生成」",
+     "content": "画面",
      "source": [
-      "S3"
+      "beat:J_implicit.b2"
      ]
     },
     {
+     "role": "data",
+     "content": "显式标识「AI 生成」",
+     "source": [
+      "S3"
+     ],
+     "of": 0
+    },
+    {
      "role": "subject",
-     "content": "文件元数据：隐式标识",
+     "content": "文件元数据",
+     "source": [
+      "S4"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "隐式标识",
      "source": [
       "S4"
      ],
+     "of": 2,
      "emphasis": "焦点"
     },
     {
@@ -301,7 +317,7 @@
      ]
     }
    ],
-   "load": 5,
+   "load": 7,
    "avoid": [
     "品牌 logo 和名称",
     "制作备注",
@@ -432,25 +448,49 @@
      ]
     },
     {
-     "role": "data",
-     "content": "原样复制：仍在",
+     "role": "subject",
+     "content": "原样复制",
      "source": [
       "S10"
      ]
     },
     {
      "role": "data",
-     "content": "转存 JPG：丢失",
-     "source": [
-      "S10"
-     ]
-    },
-    {
-     "role": "data",
-     "content": "截图：丢失",
+     "content": "仍在",
      "source": [
       "S10"
      ],
+     "of": 1
+    },
+    {
+     "role": "subject",
+     "content": "转存 JPG",
+     "source": [
+      "S10"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "丢失",
+     "source": [
+      "S10"
+     ],
+     "of": 3
+    },
+    {
+     "role": "subject",
+     "content": "截图",
+     "source": [
+      "S10"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "丢失",
+     "source": [
+      "S10"
+     ],
+     "of": 5,
      "emphasis": "焦点"
     },
     {
@@ -466,7 +506,7 @@
      "on": 1
     }
    ],
-   "load": 5,
+   "load": 8,
    "avoid": [
     "品牌 logo 和名称",
     "制作备注",
@@ -580,31 +620,63 @@
    "elements": [
     {
      "role": "subject",
-     "content": "看图的人：多数看不出",
+     "content": "看图的人",
      "source": [
       "P1"
      ]
     },
     {
+     "role": "data",
+     "content": "多数看不出",
+     "source": [
+      "P1"
+     ],
+     "of": 0
+    },
+    {
      "role": "subject",
-     "content": "平台读到隐式标识：标回「AI 生成」",
+     "content": "平台读到隐式标识",
      "source": [
       "P1"
      ]
     },
     {
+     "role": "data",
+     "content": "标回「AI 生成」",
+     "source": [
+      "P1"
+     ],
+     "of": 2
+    },
+    {
      "role": "subject",
-     "content": "截图转存后：标识会丢",
+     "content": "截图转存后",
      "source": [
       "P1"
      ]
     },
     {
+     "role": "data",
+     "content": "标识会丢",
+     "source": [
+      "P1"
+     ],
+     "of": 4
+    },
+    {
      "role": "subject",
-     "content": "平台检测：标出疑似 AI",
+     "content": "平台检测",
      "source": [
       "P1"
      ]
+    },
+    {
+     "role": "data",
+     "content": "标出疑似 AI",
+     "source": [
+      "P1"
+     ],
+     "of": 6
     },
     {
      "role": "text",
@@ -615,7 +687,7 @@
      "emphasis": "焦点"
     }
    ],
-   "load": 5,
+   "load": 9,
    "avoid": [
     "品牌 logo 和名称",
     "制作备注",
@@ -822,28 +894,52 @@
    "elements": [
     {
      "role": "subject",
-     "content": "帖子里的声明：只留在你的帖子里",
+     "content": "帖子里的声明",
      "source": [
       "P5"
      ]
     },
     {
-     "role": "subject",
-     "content": "文件里的隐式标识：随截图丢了",
-     "source": [
-      "P5"
-     ]
-    },
-    {
-     "role": "subject",
-     "content": "画面上的水印：跟着图走",
+     "role": "data",
+     "content": "只留在你的帖子里",
      "source": [
       "P5"
      ],
+     "of": 0
+    },
+    {
+     "role": "subject",
+     "content": "文件里的隐式标识",
+     "source": [
+      "P5"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "随截图丢了",
+     "source": [
+      "P5"
+     ],
+     "of": 2
+    },
+    {
+     "role": "subject",
+     "content": "画面上的水印",
+     "source": [
+      "P5"
+     ]
+    },
+    {
+     "role": "data",
+     "content": "跟着图走",
+     "source": [
+      "P5"
+     ],
+     "of": 4,
      "emphasis": "焦点"
     }
    ],
-   "load": 3,
+   "load": 6,
    "avoid": [
     "品牌 logo 和名称",
     "制作备注",
@@ -990,6 +1086,31 @@
    "fid": "F13"
   }
  ],
+ "probe_needs": {
+  "P1": [
+   "N3",
+   "N4",
+   "N5",
+   "N6"
+  ],
+  "P2": [
+   "N7",
+   "N9",
+   "N10"
+  ],
+  "P3": [
+   "N7",
+   "N9"
+  ],
+  "P4": [
+   "N8"
+  ],
+  "P5": [
+   "N5",
+   "N9",
+   "N10"
+  ]
+ },
  "check": {
   "errors": [],
   "warnings": [
