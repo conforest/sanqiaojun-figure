@@ -3,7 +3,7 @@ name: "sanqiaojun-figure"
 description: "三桥君推文配图：把文章大纲里需要图的段落，画成手机上看得清的流程图、架构图、思维导图、界面图、对照表，自检后按原话位置插进正文。与课件 course-html-ppt 共用橙色视觉基因，排版规则单独为推文定。"
 license: "Proprietary - All Rights Reserved"
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
   author: "sanqiaojun"
   alias: "conforest"
   copyright_holder: "三桥君"
@@ -21,7 +21,23 @@ metadata:
 - 写公众号文章时，要给某几段配图。
 - 已有大纲（outline.json）和写作手法分配（techniques.json），或者直接手写一份配图清单（images.json）。
 
-## 一条命令链
+## 配哪几张：按读者需要算（2026-11-30）
+规则见 [docs/figure-need.md](docs/figure-need.md)。认知链大纲给每一拍标 `shape`（信息形状），`plan_images.py plan` 按图需度（形状分 + 缺口分 + 眼见分）选图，张数由内容决定，同一份大纲每次结果一样；每张图输出一份配图需求单（brief），任何配图 skill 都按它出图。
+
+## 和写作并行（2026-11-29）
+配图在认知链大纲定稿时就定了：哪一拍配图、解决读者哪个卡点、画什么、出到哪个文件。之后写作和出图同时开工，最后集成。
+```
+认知链大纲 outline.json
+  └─ plan_images.py plan   → images.json（每张图带 stuck 卡点、slot 文件路径）→ 填 data、caption → plan_images.py check
+       ├─ 写作：plan_images.py slots images.json 打印配图位注释，照抄进稿子那一拍之后
+       │        <!-- 配图：说明 | figures/img1.png | 图注 -->
+       └─ 出图：node scripts/render.js images.json <稿子目录>/figures/
+  └─ 集成：wechat-post 的 scripts/integrate.py post-text.md images.json
+           核对配图位 ↔ 计划、图已出好、图注、图文关键词对得上，再出公众号版和预览台（配图位换成真图）
+```
+两边只通过 images.json 的 slot 对接，谁先做完都行。集成报「这一节没说到的词」时，多半是图和正文叫法不一样：改图的 data 重出，或回写作改字。
+
+## 一条命令链（旧：先成文、再按原话插图）
 ```
 python3 scripts/plan_images.py plan outline.json techniques.json -o images.json   # 选哪几拍配什么图
 #  → 填每张图的 data（字段见 image_types.yaml）、anchor（正文里这一拍的原话片段）、caption（出处图注）

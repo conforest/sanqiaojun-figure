@@ -1,0 +1,15 @@
+# 作图能力目录：每种图片类型交给哪个作图 skill。可以按类型切换、换风格就换 skill。
+# ready: false 表示目前没有 skill 能画，配图链照样保留这个节点，场景筛选时标「暂不能出图」。
+version: renderers-v0.1
+renderers:
+  流程:     {skill: sanqiaojun-figure, component: flow, ready: true}
+  层级:     {skill: sanqiaojun-figure, component: arch, ready: true}
+  对照:     {skill: sanqiaojun-figure, component: compare, ready: true}
+  界面:     {skill: sanqiaojun-figure, component: ui, ready: true}
+  数字:     {skill: sanqiaojun-figure, component: number, ready: true}
+  实验结果: {skill: sanqiaojun-figure, component: compare, ready: true}
+  原文高亮: {skill: null, ready: false}
+  场景插画: {skill: null, ready: false}
+  金句卡:   {skill: null, ready: false}
+  清单:     {skill: null, ready: false}
+  表情包:   {skill: null, ready: false}

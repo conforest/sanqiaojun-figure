@@ -1,0 +1,119 @@
+{
+  "topic": "豆包 App 可以在设置里关闭「AI 生成」水印，11月21日起在微博、小红书被大量转发；网上也有很多第三方去水印教程",
+  "core_question": "关掉豆包的 AI 水印，别人就看不出这张图是 AI 生成的了吗？",
+  "reader": {
+    "profile": "用豆包做头像、海报、朋友圈配图、小红书封面的 AI 小白",
+    "job": "生成了一张图，要决定关不关水印、发到平台时怎么做、能不能用第三方工具去水印",
+    "concepts": ["豆包", "水印", "AI 生成", "设置", "开关", "截图", "转存", "图片", "照片", "平台", "发布", "审核", "法律规定", "用户协议", "第三方工具"]
+  },
+  "misconceptions": [
+    {"id": "M1", "text": "那行「AI 生成」是豆包自己加的，关不关是个人喜好", "origin": "start", "status": "open"},
+    {"id": "M2", "text": "水印是 AI 图唯一的标记", "origin": "start", "status": "open"},
+    {"id": "M3", "text": "关不掉的话，用第三方工具把水印抹掉再发就行", "origin": "start", "status": "open"},
+    {"id": "M4", "text": "一张图就是画面本身，没有别的东西", "origin": "start", "status": "open"},
+    {"id": "M5", "text": "截图、转存不会改变图里的任何东西", "origin": "start", "status": "open"},
+    {"id": "M6", "text": "只要别人看不出来，就没事", "origin": "start", "status": "open"},
+    {"id": "M7", "text": "关水印只是一个开关，不附带任何条件", "origin": "start", "status": "open"},
+    {"id": "M8", "text": "「别人」就是看图的人", "origin": "start", "status": "open"},
+    {"id": "M9", "text": "既然法规要求加标识，豆包让我关水印就是在帮我违法", "origin": "N1", "status": "open"},
+    {"id": "M10", "text": "反正文件里有标签，平台总会替我标出来，我什么都不用管", "origin": "N3", "status": "open"},
+    {"id": "M11", "text": "截一张图再发，就没人能认出来了", "origin": "N5", "status": "open"},
+    {"id": "M12", "text": "我不用豆包的开关，自己用工具抹，就没签那份协议，义务不算我的", "origin": "N7", "status": "open"},
+    {"id": "M13", "text": "那 AI 图不管拿来干什么都必须标", "origin": "N7", "status": "open"}
+  ],
+  "probes": [
+    {"id": "P1", "type": "core", "question": "关掉豆包水印后，别人还能看出这是 AI 图吗？", "answer": "看图的人多数看不出；但文件里还有法定的隐式标识，平台读到会标回「AI 生成」；截图转存后标识会丢，平台仍可能靠检测标出疑似 AI。能不能被认出，不由你控制", "needs": ["N3", "N4", "N5", "N6"], "origin": "start"},
+    {"id": "P2", "type": "act", "question": "要不要在设置里关掉水印？", "answer": "自己留着用无所谓；要发出去，关了就得自己声明；容易被当成真照片的图，留着水印，因为只有水印会跟着图被转走", "needs": ["N7", "N9", "N10"], "origin": "start"},
+    {"id": "P3", "type": "act", "question": "关了水印的图发小红书当封面，该怎么做？", "answer": "发布时用平台的 AI 内容声明功能标出来，因为关水印时你已经接下了标注义务，平台读不读得到标签都不改变这一点", "needs": ["N7", "N9"], "origin": "start"},
+    {"id": "P4", "type": "act", "question": "用第三方工具把水印抹掉，当原图发，行不行？", "answer": "不行。法规禁止任何人恶意删除、隐匿 AI 标识，用不用豆包的开关都一样，抹掉当原图发正踩在这条线上", "needs": ["N8"], "origin": "start"},
+    {"id": "P5", "type": "variant", "question": "你在小红书发图时声明了 AI 生成，有人截走这张图发到别处当真照片，会怎样？", "answer": "你的声明只留在你的帖子里，截走的图上什么都没有；隐式标识也随截图丢了。只有画面上的水印会跟着图走", "needs": ["N5", "N9", "N10"], "origin": "N9"}
+  ],
+  "backward_log": [
+    {"step": 1, "q": "要答对 P1，读者必须先相信什么？", "a": "看图的人看不出，但平台能从文件里读出 AI 标签", "result": "N4（依赖 N3）"},
+    {"step": 2, "q": "要相信平台能读出标签，必须先相信什么？", "a": "AI 图文件里有一个写着「AI 生成」的隐藏标签，关水印关不掉", "result": "N3"},
+    {"step": 3, "q": "N3 用到的「隐藏信息」读者有吗？", "a": "没有。小白以为图就是画面。要先知道图片文件里带着看不见的信息", "result": "N2（closure）"},
+    {"step": 4, "q": "N3 说「法规要求」，读者知道那行字是法规要求的吗？", "a": "不知道，以为是豆包的装饰", "result": "N1"},
+    {"step": 5, "q": "P1 还说「截图会丢、丢了还能检测」，各需要什么？", "a": "截图会生成只剩画面的新文件；平台有不依赖标签的检测", "result": "N5、N6"},
+    {"step": 6, "q": "要答对 P2、P3（发的时候怎么做），必须先相信什么？", "a": "关水印的同时，你在协议里接下了自己标注的义务", "result": "N7"},
+    {"step": 7, "q": "知道有义务，就知道发小红书要怎么做吗？", "a": "还缺：义务在发出去给别人看时才产生，发的时候用平台声明", "result": "N9"},
+    {"step": 8, "q": "要答对 P4，必须先相信什么？", "a": "法规禁止任何人删除、隐匿标识，不只是豆包用户", "result": "N8"},
+    {"step": 9, "q": "N1 能直接从起点出发吗？", "a": "能，只用到「水印」「法律规定」", "result": "倒推结束"}
+  ],
+  "nodes": [
+    {"id": "N1", "action": "纠正前提", "judgment": "画面上那行「AI 生成」是法规要求加的标识，不是豆包的装饰", "new_step": "这行字是法规要求加的标识", "uses": ["水印", "法律规定"], "introduces": ["法定标识"], "breaks": ["M1"], "origin": "backward"},
+    {"id": "N2", "action": "补概念", "judgment": "一个图片文件除了画面，还带着人眼看不见的信息", "new_step": "图片文件里有画面以外、看不见的信息", "uses": ["图片"], "introduces": ["隐藏信息"], "breaks": ["M4"], "origin": "closure"},
+    {"id": "N3", "action": "揭示隐藏部分", "judgment": "法规要求 AI 图在这些看不见的信息里也写上「AI 生成」，所以关掉水印后它还在", "new_step": "AI 图的隐藏信息里也写着「AI 生成」，关水印关不掉", "uses": ["法定标识", "隐藏信息"], "introduces": ["隐式标识"], "breaks": ["M2"], "origin": "backward"},
+    {"id": "N4", "action": "换视角", "judgment": "「别人」不只是看图的人，还有平台；平台读到隐式标识，会替你把「AI 生成」标回去", "new_step": "平台读到隐式标识，会替你把「AI 生成」标回去", "uses": ["平台", "隐式标识"], "introduces": ["平台读标识"], "breaks": ["M8"], "origin": "backward"},
+    {"id": "N5", "action": "反转", "judgment": "截图或转存会生成一个只剩画面的新文件，隐式标识就丢了", "new_step": "截图或转存后，隐式标识就丢了", "uses": ["截图", "转存", "隐式标识"], "introduces": ["标识会丢"], "breaks": ["M5", "M10"], "origin": "backward"},
+    {"id": "N6", "action": "再反转", "judgment": "隐式标识丢了，平台还能靠检测把疑似 AI 的图标出来", "new_step": "没有标签，平台还能靠检测认出疑似 AI 图", "uses": ["标识会丢", "平台", "审核"], "introduces": ["平台检测"], "breaks": ["M11"], "origin": "backward"},
+    {"id": "N7", "action": "重新定义问题", "judgment": "关掉水印的那一刻，你在用户协议里接下了自己标注的义务，认不认得出都不改变这一点", "new_step": "关水印等于在协议里接下自己标注的义务", "uses": ["用户协议", "开关", "法定标识"], "introduces": ["标注义务"], "breaks": ["M6", "M7", "M9", "M10"], "origin": "backward"},
+    {"id": "N8", "action": "堵住朴素方案", "judgment": "法规禁止任何人恶意删除或隐匿 AI 标识，用工具抹掉水印当原图发，正踩在这条线上", "new_step": "法规禁止任何人抹掉或藏起 AI 标识", "uses": ["法律规定", "法定标识", "第三方工具"], "introduces": ["禁止删除标识"], "breaks": ["M3", "M12"], "origin": "backward"},
+    {"id": "N9", "action": "划定边界", "judgment": "标注义务跟着「发出去给别人看」走：发布时用平台的声明功能标出来，自己留着用不用管", "new_step": "要发出去给别人看，才需要你来声明", "uses": ["标注义务", "发布", "平台"], "introduces": ["发布时声明"], "breaks": ["M13"], "origin": "backward"},
+    {"id": "N10", "action": "找出唯一不丢的标记", "judgment": "声明只留在你的帖子里，画面上的水印才会跟着图被截走转发，所以容易被当成真照片的图应该留着水印", "new_step": "只有画面上的水印会跟着图被截走转发", "uses": ["发布时声明", "标识会丢", "水印"], "introduces": ["水印跟着画面"], "breaks": [], "origin": "forward"}
+  ],
+  "sim_log": [
+    {"round": 1, "node": "N1", "reactions": [
+      {"text": "什么法规？什么时候开始的？", "kind": "justification", "to": "N1"},
+      {"text": "既然法规要求，豆包让我关水印就是在帮我违法吧？", "kind": "misconception", "to": "M9", "new": true},
+      {"text": "那豆包怎么能让我关？", "kind": "implication", "to": "N1"}
+    ]},
+    {"round": 1, "node": "N2", "reactions": [
+      {"text": "看不见的信息是什么？举个例子？", "kind": "meaning", "to": "N2"},
+      {"text": "那我拍的照片里是不是也有位置？", "kind": "park", "to": "PARK1"}
+    ]},
+    {"round": 1, "node": "N3", "reactions": [
+      {"text": "里面具体写了什么？", "kind": "meaning", "to": "N3"},
+      {"text": "反正文件里有标签，平台总会替我标，我什么都不用管", "kind": "misconception", "to": "M10", "new": true}
+    ]},
+    {"round": 1, "node": "N4", "reactions": [
+      {"text": "哪些平台真的会读？", "kind": "justification", "to": "N4"},
+      {"text": "那关水印不就白关了？", "kind": "implication", "to": "N4"}
+    ]},
+    {"round": 1, "node": "N5", "reactions": [
+      {"text": "为什么截图就没了？", "kind": "meaning", "to": "N5"},
+      {"text": "那我截一张图再发，就没人认得出了", "kind": "misconception", "to": "M11", "new": true}
+    ]},
+    {"round": 1, "node": "N6", "reactions": [
+      {"text": "检测准吗？", "kind": "justification", "to": "N6"},
+      {"text": "检测会漏，没被认出来就没事", "kind": "misconception", "to": "M6", "new": false}
+    ]},
+    {"round": 1, "node": "N7", "reactions": [
+      {"text": "义务写在哪？凭什么算我的？", "kind": "justification", "to": "N7"},
+      {"text": "那我不用豆包的开关，用工具自己抹，就没签协议", "kind": "misconception", "to": "M12", "new": true},
+      {"text": "那 AI 图不管干什么都得标？", "kind": "misconception", "to": "M13", "new": true}
+    ]},
+    {"round": 1, "node": "N8", "reactions": [
+      {"text": "什么算「恶意」？", "kind": "justification", "to": "N8"}
+    ]},
+    {"round": 1, "node": "N9", "reactions": [
+      {"text": "在哪里声明？", "kind": "meaning", "to": "N9"},
+      {"text": "那我发的时候声明了，就万事大吉了吧？图被别人截走转发呢？", "kind": "variant", "to": "P5", "new": true}
+    ]},
+    {"round": 2, "node": "N1", "reactions": [{"text": "豆包让我关是在帮我违法？", "kind": "misconception", "to": "M9", "new": false}]},
+    {"round": 2, "node": "N2", "reactions": [{"text": "照片里的位置信息？", "kind": "park", "to": "PARK1"}]},
+    {"round": 2, "node": "N3", "reactions": [{"text": "平台总会替我标", "kind": "misconception", "to": "M10", "new": false}]},
+    {"round": 2, "node": "N4", "reactions": [{"text": "哪些平台会读？", "kind": "justification", "to": "N4"}]},
+    {"round": 2, "node": "N5", "reactions": [{"text": "截图就没人认得出", "kind": "misconception", "to": "M11", "new": false}]},
+    {"round": 2, "node": "N6", "reactions": [{"text": "没被认出就没事", "kind": "misconception", "to": "M6", "new": false}]},
+    {"round": 2, "node": "N7", "reactions": [
+      {"text": "用工具抹就没签协议", "kind": "misconception", "to": "M12", "new": false},
+      {"text": "AI 图都得标？", "kind": "misconception", "to": "M13", "new": false}
+    ]},
+    {"round": 2, "node": "N8", "reactions": [{"text": "什么算恶意？", "kind": "justification", "to": "N8"}]},
+    {"round": 2, "node": "N9", "reactions": [{"text": "图被截走转发呢？", "kind": "variant", "to": "P5", "new": false}]},
+    {"round": 2, "node": "N10", "reactions": [
+      {"text": "什么样的图算「容易被当成真照片」？", "kind": "meaning", "to": "N10"},
+      {"text": "那以后所有图都留着水印？", "kind": "misconception", "to": "N10", "new": false},
+      {"text": "怎么分辨别人发的是不是 AI 图？", "kind": "park", "to": "PARK2"}
+    ]}
+  ],
+  "sim_fixed_point": {"round": 2},
+  "parked": [
+    {"id": "PARK1", "item": "手机照片里的位置等隐私信息", "reason": "换了任务（保护自己的隐私），不影响任何探针", "kind": "other_topic"},
+    {"id": "PARK2", "item": "怎么识别别人发的 AI 图", "reason": "读者从发图的人变成看图的人，是另一个读者任务", "kind": "other_topic"},
+    {"id": "PARK3", "item": "隐式标识里记录了服务商和内容编号，可以追溯出处", "reason": "目标不要求追溯；作为 N3 的 Beat 解释标签里写了什么", "kind": "beat"},
+    {"id": "PARK4", "item": "服务商要留存无水印请求的日志至少六个月", "reason": "只为 N7 提供依据，不产生新判断", "kind": "beat"},
+    {"id": "PARK5", "item": "免费用户和会员的水印差别", "reason": "与 Core Question 无关，且没有可靠出处", "kind": "not_needed"},
+    {"id": "PARK6", "item": "AI 图的版权归谁", "reason": "另一个选题", "kind": "other_topic"}
+  ]
+}

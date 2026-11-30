@@ -53,3 +53,72 @@ def test_insert_images_keeps_text():
     art = ROOT / "examples/watermark/article.with-images.md"
     lines = [l for l in art.read_text(encoding="utf-8").split("\n\n") if l.startswith("![")]
     assert len(lines) == 5
+
+
+def test_plan_marks_stuck_and_slot():
+    doc = json.loads((ROOT / "examples/watermark/images.json").read_text(encoding="utf-8"))
+    for i in doc["images"]:
+        assert i["stuck"] and i["slot"] == f"figures/{i['id']}.png"
+    r = run(sys.executable, str(S / "plan_images.py"), "slots", "examples/watermark/images.json")
+    assert r.returncode == 0 and r.stdout.count("<!-- 配图：") == len(doc["images"])
+
+
+def test_plan_is_stable_and_need_based():
+    outs = []
+    for _ in range(2):
+        with tempfile.TemporaryDirectory() as d:
+            r = run(sys.executable, str(S / "plan_images.py"), "plan", "examples/watermark/outline.json", "examples/watermark/techniques.json", "-o", f"{d}/p.json")
+            assert r.returncode == 0, r.stderr
+            outs.append(json.loads(Path(f"{d}/p.json").read_text(encoding="utf-8"))["images"])
+    assert outs[0] == outs[1]
+    assert all(i["need"]["need"] >= 3 and i["brief"]["takeaway"] for i in outs[0])
+
+
+# 回归：场景标准 wechat-v1 冻结时，两篇样例选出的图。改 scenes/wechat.yaml 或选图规则导致这里变化，
+# 要升版本号，并把新旧差异给本人看过再改这里。
+FROZEN = {
+    "wechat-v1": {
+        "examples/watermark/outline.json": ["J_hidden.b1", "J_implicit.b1", "J_lost.b2", "J_follow.b1"],
+        "examples/merchant-query/outline.json": ["N2.b1", "N5.b1", "N7.b1", "N10.b1", "N11.b1"],
+    }
+}
+
+
+def test_regression_frozen_picks():
+    sys.path.insert(0, str(S))
+    from plan_images import plan, load_scene, chain_hash
+    ver = load_scene()["version"]
+    assert ver in FROZEN, f"场景标准升到 {ver}，先在 FROZEN 里登记这一版的样例结果"
+    for f, want in FROZEN[ver].items():
+        o = json.loads((ROOT / f).read_text(encoding="utf-8"))
+        assert o["figure_chain"]["chain_hash"] == chain_hash(o, o["order"]), f"{f} 的配图链和认知链对不上"
+        got = [f"{i['node']}.{i['beat']}" for i in plan(o)["images"]]
+        assert got == want, f"{f}：冻结时 {want}，现在 {got}"
+
+
+def test_figure_chain_engine_watermark():
+    """配图链引擎：同一份读者模型 + 标注，两次结果一致；误解、探针全覆盖；无校验错误。"""
+    import sys as _s
+    _s.path.insert(0, str(ROOT / "scripts"))
+    import figure_chain as fce
+    d = ROOT / "examples/watermark"
+    chain, outline = json.load(open(d / "chain.json")), json.load(open(d / "outline.json"))
+    notes = json.load(open(d / "figure-notes.json"))
+    a, b = fce.build(chain, outline, notes), fce.build(chain, outline, notes)
+    assert a == b
+    assert a["check"]["errors"] == []
+    assert len(a["nodes"]) == 13
+    ms = {m for f in a["nodes"] for m in f["source"].get("misconceptions", [])}
+    assert ms == {m["id"] for m in chain["misconceptions"]}
+    assert {f["chain_node"] for f in a["nodes"]} == {n["id"] for n in chain["nodes"]}
+
+
+def test_wechat_v2_frozen_picks():
+    """推文规则 v2：从配图链里挑图的结果钉住。改规则就升版本、对比差异、本人确认。"""
+    import sys as _s, yaml
+    _s.path.insert(0, str(ROOT / "scripts"))
+    import scene_pick
+    d = ROOT / "examples/watermark"
+    fc, chain, outline = (json.load(open(d / x)) for x in ("figure_chain.json", "chain.json", "outline.json"))
+    sc = yaml.safe_load(open(ROOT / "scenes/wechat-v2.yaml"))
+    assert scene_pick.pick(fc, chain, outline, sc)["picked"] == ["F03", "F04", "F06", "F08", "F11"]

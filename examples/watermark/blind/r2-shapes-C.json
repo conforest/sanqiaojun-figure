@@ -1,0 +1,45 @@
+{
+ "J_legal": {
+  "b1": {"kind":"ui","elems":["右下角一行「AI 生成」"],"see":true,"takeaway":"碍眼的就是图片右下角那行「AI 生成」","focus":"右下角一行「AI 生成」"},
+  "b2": {"kind":"none"},
+  "b3": {"kind":"none"}
+ },
+ "J_hidden": {
+  "b1": {"kind":"layer","elems":["画面以外:拍摄时间","画面以外:地点","画面以外:机型"],"see":false,"takeaway":"画面上一个字没有，信息也能跟着文件走","focus":"画面以外:拍摄时间"},
+  "b2": {"kind":"none"}
+ },
+ "J_implicit": {
+  "b1": {"kind":"layer","elems":["元数据:隐式标识","隐式标识:是否 AI 生成","隐式标识:服务商","隐式标识:内容编号"],"see":false,"takeaway":"元数据里的隐式标识写着是否 AI 生成、哪家服务商、内容编号","focus":"隐式标识:是否 AI 生成"},
+  "b2": {"kind":"compare","elems":["画面上的字","文件里的这层"],"rels":["是否受开关影响"],"vals":["关掉了","不受影响"],"see":true,"takeaway":"开关只关掉画面上的字，文件里的这层还在","focus":"文件里的这层"}
+ },
+ "J_platform": {
+  "b1": {"kind":"ui","elems":["「作品含 AI 生成内容」"],"see":true,"takeaway":"平台读到隐式标识，会在内容旁标出来","focus":"「作品含 AI 生成内容」"},
+  "b2": {"kind":"none"}
+ },
+ "J_lost": {
+  "b1": {"kind":"flow","elems":["截图","对着屏幕重新拍一张","新文件只有画面"],"see":false,"takeaway":"截图生成的新文件只有画面，原文件里的东西都没带过来","focus":"新文件只有画面"},
+  "b2": {"kind":"compare","elems":["原样复制","转存 JPG","截图"],"rels":["AIGC 标签是否还在"],"vals":["还在","没了","没了"],"see":true,"takeaway":"只有原样复制能保住 AIGC 标签，转存和截图都会丢","focus":"截图"}
+ },
+ "J_detect": {
+  "b1": {"kind":"ui","elems":["「疑似使用了 AI 生成技术，请谨慎甄别」"],"see":true,"takeaway":"没有标签，平台也会靠检测标出疑似 AI 内容","focus":"「疑似使用了 AI 生成技术，请谨慎甄别」"},
+  "b2": {"kind":"none"}
+ },
+ "J_duty": {
+  "b2": {"kind":"flow","elems":["用户申请无显式标识内容","用户协议中明确用户的标识义务和责任","留存日志至少六个月"],"see":false,"takeaway":"点开无水印，就是签下一份有记录的标识义务","focus":"用户协议中明确用户的标识义务和责任"}
+ },
+ "J_declare": {
+  "b1": {"kind":"compare","elems":["壁纸、自己存着看的","发公众号、小红书、抖音"],"rels":["要不要声明","在哪声明"],"vals":["不用管","发布时勾选平台的 AI 内容声明，或在正文里写明"],"see":false,"takeaway":"只有发到平台的图才需要在发布时声明","focus":"发公众号、小红书、抖音"},
+  "b2": {"kind":"none"}
+ },
+ "J_follow": {
+  "b1": {"kind":"compare","elems":["帖子里的声明","文件里的标签","画面上那行字"],"rels":["图被截走发到别处后还在不在"],"vals":["不跟着走","随截图丢了","还在"],"see":false,"takeaway":"图离开帖子后，只有画面上那行字还在","focus":"画面上那行字"},
+  "b2": {"kind":"compare","elems":["容易被当真的图","其他图"],"rels":["水印怎么处理"],"vals":["留着水印","关了也行，发的时候声明"],"see":false,"takeaway":"容易被当真的图留水印，其他图关了就要声明","focus":"容易被当真的图"}
+ },
+ "J_ban": {
+  "b1": {"kind":"none"},
+  "b2": {"kind":"none"}
+ },
+ "J_cond": {
+  "b1": {"kind":"flow","elems":["用户要无水印内容","在用户协议里写明用户的标识义务和责任","留存日志至少六个月"],"see":false,"takeaway":"能关的条件是先把标识义务写进协议并留存日志","focus":"在用户协议里写明用户的标识义务和责任"}
+ }
+}
