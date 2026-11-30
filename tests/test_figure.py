@@ -132,7 +132,7 @@ def test_cover_scene():
         r = run("node", str(S / "render_cover.js"), "examples/watermark/cover-need.json", d)
         assert r.returncode == 0 and "✗" not in r.stdout, r.stdout + r.stderr
         meta = json.loads((Path(d) / "covers.json").read_text(encoding="utf-8"))
-        assert set(meta["variants"]) == {"type", "metaphor", "layers"}
+        assert set(meta["variants"]) == {"type", "metaphor", "layers", "poster"}
         for v in meta["variants"].values():
             assert Image.open(Path(d) / v["feed"]).size == (1800, 766)
             assert Image.open(Path(d) / v["share"]).size == (766, 766)
