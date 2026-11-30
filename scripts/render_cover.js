@@ -58,16 +58,16 @@ const VIS = {
 // D 图文穿插：大字两层（主体后面一层黑字、主体前面一层只显示焦点字），中间夹主体图
 function poster(P, kind, base) {
   const chars = [...P.display], n = chars.length, feed = kind === 'feed';
-  const fs = feed ? 84 : 80;                                       // 字高占画布高的百分比（--u = 画布高 / 100）
-  const pos = i => feed ? (n === 1 ? 'left:50%;transform:translateX(-50%)' : i === 0 ? 'left:1%' : 'right:1%') : 'right:-6%';
+  const fs = feed ? 80 : 80;                                       // 字高占画布高的百分比（--u = 画布高 / 100）
+  const pos = i => feed ? (n === 1 ? 'left:50%;transform:translateX(-50%)' : i === 0 ? 'left:24%' : 'right:1%') : 'right:-6%';
   const inFront = P.in_front !== false;   // false：焦点字整个放在主体后面（1:1 小图，主体要露全）
-  const glyphs = cls => `<div class="gl ${cls}" style="font-size:calc(var(--u) * ${fs})">${chars.map((ch, i) => `<span class="${ch === P.front ? 'hot' + ((cls === 'front') === inFront ? ' focus' : '') : ''}" style="${pos(i)};top:calc(var(--u) * ${feed ? 2 : 10})">${esc(ch)}</span>`).join('')}</div>`;
+  const glyphs = cls => `<div class="gl ${cls}" style="font-size:calc(var(--u) * ${fs})">${chars.map((ch, i) => `<span class="${ch === P.front ? 'hot' + ((cls === 'front') === inFront ? ' focus' : '') : ''}" style="${pos(i)};top:calc(var(--u) * ${feed ? 1 : 10})">${esc(ch)}</span>`).join('')}</div>`;
   const src = 'data:image/svg+xml;base64,' + fs_.readFileSync(path.join(base, P.subject.image)).toString('base64');
   const subj = `<img class="subj" src="${src}" style="${feed ? 'left:60%;' : 'left:38%;'}height:${feed ? 92 : 96}%">`;
   const deco = feed
-    ? `<i class="ring" style="left:calc(60% - var(--u) * 46);top:calc(var(--u) * 20);width:calc(var(--u) * 92);height:calc(var(--u) * 92)"></i><i class="dot" style="left:calc(var(--u) * 6);top:calc(var(--u) * 8)"></i><div class="rules" style="left:0;top:calc(var(--u) * 46)">${'<i style="width:calc(var(--u) * 14)"></i>'.repeat(3)}</div><div class="rules" style="right:0;top:calc(var(--u) * 10)">${'<i style="width:calc(var(--u) * 10)"></i>'.repeat(3)}</div>`
+    ? `<i class="ring" style="left:calc(60% - var(--u) * 46);top:calc(var(--u) * 20);width:calc(var(--u) * 92);height:calc(var(--u) * 92)"></i><i class="dot" style="left:calc(var(--u) * 6);top:calc(var(--u) * 8)"></i><div class="rules" style="left:0;top:calc(var(--u) * 30)">${'<i style="width:calc(var(--u) * 14)"></i>'.repeat(3)}</div><div class="rules" style="right:0;top:calc(var(--u) * 10)">${'<i style="width:calc(var(--u) * 10)"></i>'.repeat(3)}</div>`
     : `<i class="ring" style="left:calc(var(--u) * 4);top:calc(var(--u) * 26);width:calc(var(--u) * 64);height:calc(var(--u) * 64)"></i><i class="dot" style="left:calc(var(--u) * 8);top:calc(var(--u) * 8)"></i>`;
-  const sub = feed && P.subline ? `<div class="sub" style="left:calc(var(--u) * 6);bottom:calc(var(--u) * 5)">${P.subline.split(/[，,]/).map(esc).join('<b>·</b>')}</div>` : '';
+  const sub = feed && P.subline ? `<div class="sub" style="left:calc(var(--u) * 6);bottom:calc(var(--u) * 4)">${P.subline.split(/[，,]/).map(esc).join('<b>·</b>')}</div>` : '';
   const grain = `<svg class="grain" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity=".25"/></svg>`;
   return deco + glyphs('back') + subj + (inFront ? glyphs('front') : '') + sub + grain;
 }
@@ -119,6 +119,7 @@ async function main() {
   const a = process.argv.slice(2), theme = opt(a, '--theme', 'orange'), only = opt(a, '--variant', null), textFile = opt(a, '--text', null), artTitle = opt(a, '--title', '');
   const [specFile, outDir] = a, N = JSON.parse(fs.readFileSync(specFile, 'utf8')), c = fromNeed(N), T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'cover.json'), 'utf8'));
   const errs = checkNeed(N);
+  for (const n of N.nodes) { const P = n.form.styles?.poster; if (P && n.slot === 'feed' && ([...P.display].length < 2 || [...P.display].length > 8)) errs.push(`${n.fid} 海报大字 ${[...P.display].length} 个，应 2 到 8 个（短、准、狠）`); }
   if (c.share_text.length) errs.push('1:1 的需求里有文字元素：56pt 下读不出，标题已在卡片上');
   // 文字检查：封面字字数；所有上图的字都是正文原话（叫法一致，D9）
   if ([...c.cover_text].length > T.text.cover_text_max) errs.push(`封面字 ${[...c.cover_text].length} 字，超过 ${T.text.cover_text_max}`);
@@ -152,6 +153,8 @@ async function main() {
       if (T.variants[v].visual === 'poster') {
         const vis = await visibility(p), R = T.poster_check;
         vis.glyphs.forEach((r, i) => { if (r < R.glyph_min) errs.push(`${v}-${kind} 第 ${i + 1} 个大字只露出 ${Math.round(r * 100)}%，至少 ${R.glyph_min * 100}%`); });
+        const behind = vis.glyphs.some(r => r < R.touch), before = vis.subject < R.touch;   // 两向穿插：主体挡住某个字的一部分，某个字也压住主体的一部分
+        if (kind === 'feed' && !(behind && before)) errs.push(`${v}-${kind} 穿插要两向：${behind ? '' : '主体没有挡住任何字；'}${before ? '' : '没有字压在主体前面'}`);
         if (vis.subject < R.subject_min) errs.push(`${v}-${kind} 主体只露出 ${Math.round(vis.subject * 100)}%，至少 ${R.subject_min * 100}%`);
         console.log(`  穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
       }

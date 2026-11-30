@@ -16,7 +16,7 @@
   "share_text": "1:1 在手机上只有约 56pt 宽，字到这里只剩 5pt 左右，读不出，标题也已经写在卡片上；所以 1:1 只放符号"
  },
  "upload": "3.35:1 横拼：左 2.35:1、右 1:1，宽 = 900 + 383，高 383",
- "poster_check": {"_about": "穿插检查：穿插是手段，字和主体都要认得出", "glyph_min": 0.7, "subject_min": 0.85},
+ "poster_check": {"_about": "穿插检查：穿插是手段，字和主体都要认得出；2.35:1 要两向穿插（主体挡字、字压主体各至少一处，露出比例低于 touch 才算挡到）", "glyph_min": 0.7, "subject_min": 0.85, "touch": 0.97},
  "variants": {
   "type":     {"label": "A 一句话",   "visual": "question", "share": "lamp_meter"},
   "metaphor": {"label": "B 招牌比喻", "visual": "lamp_meter", "share": "lamp_meter"},
