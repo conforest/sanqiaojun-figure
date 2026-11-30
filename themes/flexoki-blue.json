@@ -1,0 +1,89 @@
+{
+ "name": "flexoki-blue",
+ "label": "Flexoki 纸 · 钢笔蓝（Paper + Blue 600）",
+ "version": "0.1.0",
+ "_about": "Flexoki 色板（Steph Ango，MIT）取值：纸底/墨底 + 单一强调色。颜色只在这里。",
+ "color": {
+  "accent": {
+   "hot": "#205EA6",
+   "gradient": "linear-gradient(110deg,#205EA6,#205EA6)",
+   "soft": "rgba(32,94,166,.3)",
+   "ring": "rgba(32,94,166,.55)",
+   "glow": "rgba(32,94,166,.25)",
+   "tint": "#E1ECEB"
+  },
+  "on_accent": "#FFFCF0",
+  "page": {
+   "ink": "#FFFCF0",
+   "paper": "#FFFCF0"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#100F0F",
+    "--m-sub": "#6F6E69",
+    "--m-acc": "#6F6E69",
+    "--m-bad": "#6F6E69",
+    "--m-dim": "rgba(16,15,15,.4)",
+    "--m-fill": "#F2F0E5",
+    "--m-fill2": "#F2F0E5",
+    "--m-chipbg": "rgba(16,15,15,.06)",
+    "--m-rule": "rgba(16,15,15,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(16,15,15,.4)",
+    "--m-line": "rgba(16,15,15,.16)",
+    "--m-inv": "#F2F0E5"
+   },
+   "paper": {
+    "--m-text": "#100F0F",
+    "--m-sub": "#6F6E69",
+    "--m-acc": "#6F6E69",
+    "--m-bad": "#6F6E69",
+    "--m-dim": "rgba(16,15,15,.4)",
+    "--m-fill": "#F2F0E5",
+    "--m-fill2": "#F2F0E5",
+    "--m-chipbg": "rgba(16,15,15,.06)",
+    "--m-rule": "rgba(16,15,15,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(16,15,15,.4)",
+    "--m-line": "rgba(16,15,15,.16)",
+    "--m-inv": "#F2F0E5"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ }
+}
