@@ -64,6 +64,7 @@ body.c-poster:before{display:none}
 .c-poster .dot{position:absolute;width:calc(var(--u) * 2.2);height:calc(var(--u) * 2.2);border-radius:50%;background:var(--hot)}
 .c-poster .rules{position:absolute;display:flex;flex-direction:column;gap:calc(var(--u) * 1.4)}
 .c-poster .rules i{display:block;height:1.5px;background:var(--hot)}
-.c-poster .sub{position:absolute;font-size:var(--fs-label);font-weight:800;letter-spacing:.16em;color:var(--m-text);white-space:nowrap;background:var(--page);padding:calc(var(--u) * 1) calc(var(--u) * 3);border-radius:calc(var(--u) * 1)}
-.c-poster .sub b{color:var(--hot);margin:0 .4em}
+.c-poster .sub{position:absolute;font-size:var(--fs-label);font-weight:800;letter-spacing:.12em;line-height:1.45;color:var(--m-text);white-space:nowrap}
+.c-poster .sub b{color:var(--hot);margin-left:.15em}
 .c-poster .grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none}
+.c-share.c-poster{--u:calc(var(--H) / 100)}   /* 海报方案按模板参数排版，不放大 */
