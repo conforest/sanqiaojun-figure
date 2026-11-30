@@ -1,0 +1,122 @@
+{
+  "topic": "AI 客服上线了交易查询能力，上线前组件测试都正常，上线后商户问「昨天那笔交易怎么还没到账」，AI 却回了一段到账规则的知识库答案",
+  "core_question": "功能测试都正常，为什么上线后商户还是查不到交易？",
+  "reader": {
+    "profile": "做 AI 客服或 AI 功能的产品经理，懂业务和测试，不熟悉 AI 系统内部怎么调用业务系统",
+    "job": "自己负责的 AI 功能出现「后台正常、用户用不了」时，要定位问题、选对修法、做验收，并在以后的同类功能上避开",
+    "concepts": ["AI 客服", "模型", "Prompt", "知识库", "测试", "上线", "接口", "登录", "账号", "商户", "交易", "退款", "验收", "用户"]
+  },
+  "misconceptions": [
+    {"id": "M1", "text": "看起来像 AI 不会查，问题就出在模型", "origin": "start", "status": "open"},
+    {"id": "M2", "text": "每个组件单独测试都通过，功能就算做完了", "origin": "start", "status": "open"},
+    {"id": "M3", "text": "AI 查东西就是「选中工具，工具返回结果」一步", "origin": "start", "status": "open"},
+    {"id": "M4", "text": "回答听起来没错，就不算 Bad Case", "origin": "start", "status": "open"},
+    {"id": "M5", "text": "调 Prompt、换更大的模型就能修好", "origin": "start", "status": "open"},
+    {"id": "M6", "text": "缺商户身份，那就让用户每次输一下商户号", "origin": "N4", "status": "open"},
+    {"id": "M7", "text": "身份放进会话上下文以后，就可以一直静默查", "origin": "N6", "status": "open"},
+    {"id": "M8", "text": "身份到位了，系统就总能给出一个答案", "origin": "N6", "status": "open"},
+    {"id": "M9", "text": "这是交易查询特有的坑，记住交易要传商户号就行", "origin": "N8", "status": "open"},
+    {"id": "M10", "text": "那以后出问题都不用怀疑模型了", "origin": "N1", "status": "open"}
+  ],
+  "probes": [
+    {"id": "P1", "type": "core", "question": "功能测试都正常，为什么上线后商户还是查不到交易？", "answer": "发给查询工具的请求里没有商户身份。各组件单独都正常，但身份没有贯穿查询链，所以工具能用，对这个用户却不可用", "needs": ["N2", "N3", "N5"], "origin": "start"},
+    {"id": "P2", "type": "act", "question": "AI 客服把交易查询答成了一般知识，你第一步做什么？", "answer": "先别调 Prompt。把一次查询拆成链，逐层确认理解、路由、工具，再看实际发给工具的请求里带了什么", "needs": ["N1", "N2", "N3"], "origin": "start"},
+    {"id": "P3", "type": "act", "question": "定位到缺商户身份后，怎么修？", "answer": "用户进入客服时由系统确认登录态和商户身份，写进会话的业务上下文，调用工具时带上；不让用户自己补", "needs": ["N4", "N6"], "origin": "start"},
+    {"id": "P4", "type": "act", "question": "研发说修好了，你怎么验收？", "answer": "不只测接口和工具调用，要端到端走一遍用户任务：登录、进客服、自然提问、带身份查询、回答是这个商户的真实状态", "needs": ["N7", "N8"], "origin": "start"},
+    {"id": "P5", "type": "transfer", "question": "退款查询出现同样症状（识别对、工具单测正常、调用时没带商户身份），最先做什么？", "answer": "检查商户身份有没有进入退款查询链，而不是加知识库、调 Prompt 或换模型", "needs": ["N9"], "origin": "start"},
+    {"id": "P6", "type": "variant", "question": "一个账号管三个商户，用户问「昨天那笔交易怎么还没到账」，能直接查吗？", "answer": "不能静默查。先判断能否唯一确定是哪个商户，确定不了就让用户澄清", "needs": ["N10"], "origin": "N6"},
+    {"id": "P7", "type": "variant", "question": "登录失效、接口超时、上下文里的身份和请求冲突时，AI 该怎么回答？", "answer": "不能拿一般经验当这个用户的真实状态。分别是重新认证、提示重试或降级、停止并转人工", "needs": ["N11"], "origin": "N6"},
+    {"id": "P8", "type": "transfer", "question": "另一个 AI 功能后台显示已上线、单测都正常，用户还是办不成，怎么查？", "answer": "按四层逐级查：模型有没有理解任务、工具有没有能力、身份参数权限状态这些上下文是否到位、用户任务闭环是否走通；后两层最容易漏", "needs": ["N12"], "origin": "start"}
+  ],
+  "backward_log": [
+    {"step": 1, "q": "要答对 P1，读者必须先相信什么？", "a": "断点在查询请求里没有商户身份", "result": "N3"},
+    {"step": 2, "q": "要相信断点在请求里，必须先相信什么？", "a": "一次查询是多步链，任何一步断都表现为查不到，所以能逐层找到断点", "result": "N2"},
+    {"step": 3, "q": "N2 用到「先拆再查」，读者会这样做吗？", "a": "不会，读者看到现象就去调模型。要先相信现象不等于位置", "result": "N1"},
+    {"step": 4, "q": "P1 还说「工具能用对用户不可用」，需要什么？", "a": "业务查询需要问题加身份加参数加权限，Demo 只验证了选工具", "result": "N5"},
+    {"step": 5, "q": "要答对 P3（怎么修），必须先相信什么？", "a": "调模型修不好，因为缺的是身份不是理解", "result": "N4"},
+    {"step": 6, "q": "知道缺身份，就知道该怎么补吗？", "a": "还缺：身份该由系统从登录态带进上下文", "result": "N6"},
+    {"step": 7, "q": "要答对 P4（验收），必须先相信什么？", "a": "修好的标志是回答变成这个用户的真实状态；验收要走完整个用户任务", "result": "N7、N8"},
+    {"step": 8, "q": "要答对 P5（退款迁移），必须先相信什么？", "a": "凡是依赖用户业务真值的查询，都要查身份是否贯穿", "result": "N9"},
+    {"step": 9, "q": "要答对 P8（换一个功能），必须先相信什么？", "a": "四层检查：模型、工具、上下文、任务闭环", "result": "N12"},
+    {"step": 10, "q": "N1 能直接从起点出发吗？", "a": "能，只用到 AI 客服、模型、Prompt", "result": "倒推结束"}
+  ],
+  "nodes": [
+    {"id": "N1", "action": "悬置第一判断", "judgment": "现象看起来像模型不会查，不代表问题就出在模型，所以先把过程拆开，不先调 Prompt", "new_step": "现象像什么，不等于问题在哪", "uses": ["AI 客服", "模型", "Prompt"], "introduces": ["先拆再查"], "breaks": ["M1"], "origin": "backward"},
+    {"id": "N2", "action": "拆解过程", "judgment": "一次查交易要连续完成：听懂问题、确定查谁、调用查询工具、拿到结果、组织回答，任何一步断掉，用户看到的都是「查不到」", "new_step": "一次查询是一条多步的链，哪一步断都表现为查不到", "uses": ["交易", "接口", "先拆再查"], "introduces": ["查询链路", "查询工具"], "breaks": ["M3"], "origin": "backward"},
+    {"id": "N3", "action": "定位断点", "judgment": "逐层查下来，理解、路由、工具都正常，断点在发给工具的请求里没有商户身份", "new_step": "断点是发给工具的请求里没有商户身份", "uses": ["查询链路", "查询工具", "商户"], "introduces": ["商户身份缺失"], "breaks": ["M10"], "origin": "backward"},
+    {"id": "N4", "action": "重新定义问题", "judgment": "问题不是 AI 会不会查，是 AI 不知道替谁查，所以调 Prompt、改意图识别、换模型都修不好", "new_step": "真问题是不知道替谁查，调模型修不好", "uses": ["商户身份缺失", "Prompt", "模型"], "introduces": ["问题重定义"], "breaks": ["M5"], "origin": "backward"},
+    {"id": "N5", "action": "解释为什么会漏", "judgment": "真实业务查询要「问题 + 身份 + 参数 + 权限」一起到位，Demo 只验证了能选中工具，所以工具能用不等于对这个用户可用", "new_step": "工具能用不等于对这个用户可用", "uses": ["查询工具", "商户身份缺失", "测试"], "introduces": ["业务上下文"], "breaks": ["M2"], "origin": "backward"},
+    {"id": "N6", "action": "否定朴素方案", "judgment": "身份应由系统在用户进入客服时从登录态确认，写进会话上下文，调用时带上，而不是让用户每次补", "new_step": "身份该由系统从登录态带进来，不该让用户补", "uses": ["业务上下文", "登录", "问题重定义"], "introduces": ["身份进上下文"], "breaks": ["M6"], "origin": "backward"},
+    {"id": "N7", "action": "对比前后", "judgment": "修好的标志不是回答更像真人，而是从「一般会怎样」变成「你现在怎样」", "new_step": "修好的标志是回答变成这个用户的真实状态", "uses": ["身份进上下文", "知识库"], "introduces": ["真实状态回答"], "breaks": ["M4"], "origin": "backward"},
+    {"id": "N8", "action": "改变验收对象", "judgment": "验收对象要从功能点变成用户任务链：从登录到拿到正确结果，端到端走一遍", "new_step": "验收要走完整个用户任务，不是测单个功能点", "uses": ["查询链路", "真实状态回答", "验收"], "introduces": ["任务链验收"], "breaks": ["M2"], "origin": "backward"},
+    {"id": "N9", "action": "迁移", "judgment": "任何依赖用户业务真值的查询（交易、退款、订单、账户），都要检查身份有没有贯穿调用链", "new_step": "凡是查用户自己的数据，都要查身份是否贯穿全链", "uses": ["身份进上下文", "退款", "查询链路"], "introduces": ["身份贯穿检查"], "breaks": ["M9"], "origin": "backward"},
+    {"id": "N10", "action": "划定边界", "judgment": "一个账号对应多个商户时身份有歧义，不能静默查，要先确定唯一主体，确定不了就让用户澄清", "new_step": "身份有歧义时不能静默查，要先让用户澄清", "uses": ["身份进上下文", "账号", "商户"], "introduces": ["歧义澄清"], "breaks": ["M7"], "origin": "forward"},
+    {"id": "N11", "action": "补齐异常路径", "judgment": "登录失效、接口超时、身份冲突时，要有明确的退出方式，不能拿一般经验当真实状态；可靠的 AI 知道什么时候不该继续回答", "new_step": "查不准时要退出，不能拿一般知识顶上", "uses": ["身份进上下文", "真实状态回答", "接口", "登录"], "introduces": ["退出路径"], "breaks": ["M8"], "origin": "forward"},
+    {"id": "N12", "action": "抽象成模型", "judgment": "AI 功能「后台正常、用户用不了」时，按模型理解、工具能力、业务上下文、任务闭环四层逐级查，后两层最容易漏", "new_step": "后台正常用户用不了，按四层逐级查", "uses": ["先拆再查", "查询工具", "业务上下文", "任务链验收"], "introduces": ["四层检查"], "breaks": [], "origin": "backward"}
+  ],
+  "sim_log": [
+    {"round": 1, "node": "N1", "reactions": [
+      {"text": "那到底先查哪？", "kind": "implication", "to": "N1"},
+      {"text": "那以后出问题都不用怀疑模型了？", "kind": "misconception", "to": "M10", "new": true}
+    ]},
+    {"round": 1, "node": "N2", "reactions": [
+      {"text": "「路由」「调用工具」具体是什么？", "kind": "meaning", "to": "N2"}
+    ]},
+    {"round": 1, "node": "N3", "reactions": [
+      {"text": "merchant_id 是什么？", "kind": "meaning", "to": "N3"},
+      {"text": "那测试的时候为什么没发现？", "kind": "implication", "to": "N3"}
+    ]},
+    {"round": 1, "node": "N4", "reactions": [
+      {"text": "缺商户身份？那让用户每次输一下商户号不就行了", "kind": "misconception", "to": "M6", "new": true}
+    ]},
+    {"round": 1, "node": "N5", "reactions": [
+      {"text": "为什么 Demo 里测不出来？", "kind": "justification", "to": "N5"},
+      {"text": "有了身份，是不是谁都能查任意商户？", "kind": "park", "to": "PARK1"}
+    ]},
+    {"round": 1, "node": "N6", "reactions": [
+      {"text": "身份放进上下文以后，就一直静默查", "kind": "misconception", "to": "M7", "new": true},
+      {"text": "一个账号管好几个商户呢？", "kind": "variant", "to": "P6", "new": true},
+      {"text": "有身份了，系统总能给出答案吧", "kind": "misconception", "to": "M8", "new": true},
+      {"text": "登录过期了、接口超时了呢？", "kind": "variant", "to": "P7", "new": true}
+    ]},
+    {"round": 1, "node": "N7", "reactions": [
+      {"text": "那测一下接口能返回、工具能调用，就算修好了吧", "kind": "misconception", "to": "M2", "new": false}
+    ]},
+    {"round": 1, "node": "N8", "reactions": [
+      {"text": "这是交易查询特有的坑，记住交易要传商户号就行", "kind": "misconception", "to": "M9", "new": true}
+    ]},
+    {"round": 1, "node": "N9", "reactions": [
+      {"text": "那用户问「费率怎么算」也要带身份吗？", "kind": "park", "to": "PARK2"}
+    ]},
+    {"round": 1, "node": "N12", "reactions": [
+      {"text": "四层的顺序必须固定吗？", "kind": "meaning", "to": "N12"},
+      {"text": "上线后怎么持续监控这四层？", "kind": "park", "to": "PARK3"}
+    ]},
+    {"round": 2, "node": "N1", "reactions": [{"text": "以后都不用怀疑模型？", "kind": "misconception", "to": "M10", "new": false}]},
+    {"round": 2, "node": "N2", "reactions": [{"text": "调用工具是什么？", "kind": "meaning", "to": "N2"}]},
+    {"round": 2, "node": "N3", "reactions": [{"text": "测试为什么没发现？", "kind": "implication", "to": "N3"}]},
+    {"round": 2, "node": "N4", "reactions": [{"text": "让用户输商户号", "kind": "misconception", "to": "M6", "new": false}]},
+    {"round": 2, "node": "N5", "reactions": [{"text": "谁都能查任意商户？", "kind": "park", "to": "PARK1"}]},
+    {"round": 2, "node": "N6", "reactions": [
+      {"text": "一直静默查", "kind": "misconception", "to": "M7", "new": false},
+      {"text": "多个商户", "kind": "variant", "to": "P6", "new": false},
+      {"text": "总能给答案", "kind": "misconception", "to": "M8", "new": false},
+      {"text": "登录过期、超时", "kind": "variant", "to": "P7", "new": false}
+    ]},
+    {"round": 2, "node": "N7", "reactions": [{"text": "测接口就算修好", "kind": "misconception", "to": "M2", "new": false}]},
+    {"round": 2, "node": "N8", "reactions": [{"text": "交易特有的坑", "kind": "misconception", "to": "M9", "new": false}]},
+    {"round": 2, "node": "N9", "reactions": [{"text": "费率规则也要带身份？", "kind": "park", "to": "PARK2"}]},
+    {"round": 2, "node": "N10", "reactions": [
+      {"text": "那每次都问用户选哪个商户？", "kind": "misconception", "to": "N10", "new": false},
+      {"text": "怎么判断能不能唯一确定？", "kind": "meaning", "to": "N10"}
+    ]},
+    {"round": 2, "node": "N11", "reactions": [{"text": "退出就是转人工吗？", "kind": "meaning", "to": "N11"}]},
+    {"round": 2, "node": "N12", "reactions": [{"text": "怎么持续监控？", "kind": "park", "to": "PARK3"}]}
+  ],
+  "sim_fixed_point": {"round": 2},
+  "parked": [
+    {"id": "PARK1", "item": "权限校验：有身份是否就能查任意商户（越权）", "reason": "安全与权限是另一个读者任务；只在 N5 里作为「问题 + 身份 + 参数 + 权限」的一项提及", "kind": "other_topic"},
+    {"id": "PARK2", "item": "知识类问题（费率怎么算）不需要身份，个人数据问题（我的费率）才需要", "reason": "这是「两类问题要走不同回答路径」的另一个 Core Question，正好是《“费率怎么算”和“我的费率是多少”》那一篇", "kind": "other_topic"},
+    {"id": "PARK3", "item": "上线后如何持续监控四层", "reason": "换了任务（运维监控），不影响任何探针", "kind": "other_topic"}
+  ]
+}

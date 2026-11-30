@@ -72,3 +72,25 @@ def test_plan_is_stable_and_need_based():
             outs.append(json.loads(Path(f"{d}/p.json").read_text(encoding="utf-8"))["images"])
     assert outs[0] == outs[1]
     assert all(i["need"]["need"] >= 3 and i["brief"]["takeaway"] for i in outs[0])
+
+
+# 回归：场景标准 wechat-v1 冻结时，两篇样例选出的图。改 scenes/wechat.yaml 或选图规则导致这里变化，
+# 要升版本号，并把新旧差异给本人看过再改这里。
+FROZEN = {
+    "wechat-v1": {
+        "examples/watermark/outline.json": ["J_hidden.b1", "J_implicit.b1", "J_lost.b2", "J_follow.b1"],
+        "examples/merchant-query/outline.json": ["N2.b1", "N5.b1", "N7.b1", "N10.b1", "N11.b1"],
+    }
+}
+
+
+def test_regression_frozen_picks():
+    sys.path.insert(0, str(S))
+    from plan_images import plan, load_scene, chain_hash
+    ver = load_scene()["version"]
+    assert ver in FROZEN, f"场景标准升到 {ver}，先在 FROZEN 里登记这一版的样例结果"
+    for f, want in FROZEN[ver].items():
+        o = json.loads((ROOT / f).read_text(encoding="utf-8"))
+        assert o["figure_chain"]["chain_hash"] == chain_hash(o, o["order"]), f"{f} 的配图链和认知链对不上"
+        got = [f"{i['node']}.{i['beat']}" for i in plan(o)["images"]]
+        assert got == want, f"{f}：冻结时 {want}，现在 {got}"

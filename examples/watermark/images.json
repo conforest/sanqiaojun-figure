@@ -1,9 +1,15 @@
 {
- "rule": "docs/figure-need.md",
+ "scene": "wechat-v1",
+ "chain": {
+  "version": "figure-chain-v1",
+  "chain_hash": "0c49555eb6559e30",
+  "nodes": 9
+ },
  "count": 4,
  "images": [
   {
    "id": "img1",
+   "fid": "F01",
    "node": "J_hidden",
    "beat": "b1",
    "type": "ui",
@@ -15,12 +21,13 @@
     "S": 1,
     "G": 2,
     "E": 1,
+    "R": 0,
     "need": 4,
     "level": "必配",
     "gap_type": "M"
    },
    "brief": {
-    "takeaway": "画面上没有字，信息却跟着文件走",
+    "takeaway": "画面上一个字没有，信息也能跟着文件走",
     "shape": {
      "kind": "ui",
      "elems": [
@@ -28,7 +35,7 @@
       "地点",
       "机型"
      ],
-     "focus": "拍摄时间"
+     "focus": "画面以外:拍摄时间"
     },
     "terms": [],
     "evidence": [
@@ -111,6 +118,7 @@
   },
   {
    "id": "img2",
+   "fid": "F02",
    "node": "J_implicit",
    "beat": "b1",
    "type": "arch",
@@ -122,26 +130,24 @@
     "S": 2,
     "G": 2,
     "E": 0,
-    "need": 4,
+    "R": 1,
+    "need": 5,
     "level": "必配",
     "gap_type": "M"
    },
    "brief": {
-    "takeaway": "一张 AI 图带着两层标识，字段名里写着 AIGC",
+    "takeaway": "元数据里的隐式标识写着是否 AI 生成、哪家服务商、内容编号",
     "shape": {
      "kind": "layer",
      "elems": [
-      "画面上:「AI 生成」",
-      "文件元数据:是否 AI 生成",
-      "文件元数据:哪家服务商",
-      "文件元数据:内容编号"
+      "元数据:隐式标识",
+      "隐式标识:是否 AI 生成",
+      "隐式标识:服务商",
+      "隐式标识:内容编号"
      ],
-     "focus": "文件元数据:是否 AI 生成"
+     "focus": "隐式标识:是否 AI 生成"
     },
-    "terms": [
-     "显式标识",
-     "隐式标识"
-    ],
+    "terms": [],
     "evidence": [
      "S4",
      "S5"
@@ -190,6 +196,7 @@
   },
   {
    "id": "img3",
+   "fid": "F05",
    "node": "J_lost",
    "beat": "b2",
    "type": "compare",
@@ -201,12 +208,13 @@
     "S": 2,
     "G": 1,
     "E": 1,
-    "need": 4,
+    "R": 1,
+    "need": 5,
     "level": "必配",
     "gap_type": "J"
    },
    "brief": {
-    "takeaway": "标识跟着文件走，不跟着画面走",
+    "takeaway": "只有原样复制能留住 AIGC 标签，转存 JPG 和截图都会丢（模拟）",
     "shape": {
      "kind": "compare",
      "elems": [
@@ -218,7 +226,7 @@
       "AIGC 标签还在吗"
      ],
      "vals": [
-      "还在",
+      "在",
       "没了",
       "没了"
      ],
@@ -271,6 +279,7 @@
   },
   {
    "id": "img4",
+   "fid": "F08",
    "node": "J_follow",
    "beat": "b1",
    "type": "compare",
@@ -282,12 +291,13 @@
     "S": 2,
     "G": 2,
     "E": 0,
+    "R": 0,
     "need": 4,
     "level": "必配",
     "gap_type": "M"
    },
    "brief": {
-    "takeaway": "截走的图上，只剩画面上那行字",
+    "takeaway": "图离开帖子后，只有画面上那行字还在",
     "shape": {
      "kind": "compare",
      "elems": [
@@ -296,12 +306,12 @@
       "画面上那行字"
      ],
      "rels": [
-      "图被截走后"
+      "图被截走发到别处后还在吗"
      ],
      "vals": [
-      "不会跟着走",
-      "随截图丢了",
-      "还在"
+      "不在",
+      "不在",
+      "在"
      ],
      "focus": "画面上那行字"
     },
@@ -346,45 +356,7 @@
  ],
  "score": [
   {
-   "node": "J_legal",
-   "beat": "b1",
-   "kind": "ui",
-   "load": 3,
-   "S": 0,
-   "G": 2,
-   "E": 0,
-   "need": 2,
-   "level": "",
-   "gap": "哪行字？在哪里？",
-   "chosen": false
-  },
-  {
-   "node": "J_legal",
-   "beat": "b2",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 1,
-   "E": 0,
-   "need": 1,
-   "level": "",
-   "gap": "凭什么说是法规要求的？",
-   "chosen": false
-  },
-  {
-   "node": "J_legal",
-   "beat": "b3",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 0,
-   "E": 0,
-   "need": 0,
-   "level": "",
-   "gap": "既然法规要求，豆包怎么能让我关？",
-   "chosen": false
-  },
-  {
+   "fid": "F01",
    "node": "J_hidden",
    "beat": "b1",
    "kind": "ui",
@@ -392,25 +364,14 @@
    "S": 1,
    "G": 2,
    "E": 1,
+   "R": 0,
    "need": 4,
    "level": "必配",
-   "gap": "画面以外还能有什么信息？",
+   "stuck": "画面以外还能有什么信息？",
    "chosen": true
   },
   {
-   "node": "J_hidden",
-   "beat": "b2",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 0,
-   "E": 0,
-   "need": 0,
-   "level": "",
-   "gap": "这跟 AI 图有什么关系？",
-   "chosen": false
-  },
-  {
+   "fid": "F02",
    "node": "J_implicit",
    "beat": "b1",
    "kind": "layer",
@@ -418,64 +379,44 @@
    "S": 2,
    "G": 2,
    "E": 0,
-   "need": 4,
+   "R": 1,
+   "need": 5,
    "level": "必配",
-   "gap": "里面具体写了什么？",
+   "stuck": "里面具体写了什么？",
    "chosen": true
   },
   {
+   "fid": "F03",
    "node": "J_implicit",
    "beat": "b2",
    "kind": "compare",
    "load": 4,
    "S": 1,
    "G": 1,
-   "E": 0,
-   "need": 2,
-   "level": "",
-   "gap": "凭什么说关水印关不掉它？",
-   "chosen": false
-  },
-  {
-   "node": "J_platform",
-   "beat": "b1",
-   "kind": "ui",
-   "load": 3,
-   "S": 0,
-   "G": 1,
    "E": 1,
-   "need": 2,
-   "level": "",
-   "gap": "平台真的会读吗？",
+   "R": 1,
+   "need": 4,
+   "level": "必配",
+   "stuck": "凭什么说关水印关不掉它？",
    "chosen": false
   },
   {
-   "node": "J_platform",
-   "beat": "b2",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 0,
-   "E": 0,
-   "need": 0,
-   "level": "",
-   "gap": "那关水印还有什么用？",
-   "chosen": false
-  },
-  {
+   "fid": "F04",
    "node": "J_lost",
    "beat": "b1",
-   "kind": "compare",
-   "load": 6,
-   "S": 2,
+   "kind": "layer",
+   "load": 5,
+   "S": 1,
    "G": 2,
    "E": 0,
+   "R": 1,
    "need": 4,
    "level": "必配",
-   "gap": "为什么截图就没了？",
+   "stuck": "为什么截图就没了？",
    "chosen": false
   },
   {
+   "fid": "F05",
    "node": "J_lost",
    "beat": "b2",
    "kind": "compare",
@@ -483,90 +424,44 @@
    "S": 2,
    "G": 1,
    "E": 1,
-   "need": 4,
+   "R": 1,
+   "need": 5,
    "level": "必配",
-   "gap": "有证据吗？",
+   "stuck": "有证据吗？",
    "chosen": true
   },
   {
-   "node": "J_detect",
-   "beat": "b1",
-   "kind": "ui",
-   "load": 3,
-   "S": 0,
-   "G": 1,
-   "E": 1,
-   "need": 2,
-   "level": "",
-   "gap": "没有标签，平台凭什么认？",
-   "chosen": false
-  },
-  {
-   "node": "J_detect",
-   "beat": "b2",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 0,
-   "E": 0,
-   "need": 0,
-   "level": "",
-   "gap": "那到底能不能被认出来？",
-   "chosen": false
-  },
-  {
+   "fid": "F06",
    "node": "J_cond",
    "beat": "b1",
    "kind": "flow",
-   "load": 4,
-   "S": 1,
+   "load": 3,
+   "S": 0,
    "G": 1,
    "E": 0,
-   "need": 2,
+   "R": 0,
+   "need": 1,
    "level": "",
-   "gap": "法规要求的标识，凭什么能关？关的条件是什么？",
+   "stuck": "法规要求的标识，凭什么能关？关的条件是什么？",
    "chosen": false
   },
   {
+   "fid": "F07",
    "node": "J_duty",
    "beat": "b2",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 2,
-   "E": 0,
-   "need": 2,
-   "level": "",
-   "gap": "点一下开关怎么就成了义务？",
-   "chosen": false
-  },
-  {
-   "node": "J_declare",
-   "beat": "b1",
    "kind": "flow",
    "load": 3,
    "S": 0,
    "G": 2,
    "E": 0,
+   "R": 0,
    "need": 2,
    "level": "",
-   "gap": "什么时候要声明？在哪声明？",
+   "stuck": "点一下开关怎么就成了义务？",
    "chosen": false
   },
   {
-   "node": "J_declare",
-   "beat": "b2",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 1,
-   "E": 0,
-   "need": 1,
-   "level": "",
-   "gap": "依据是什么？",
-   "chosen": false
-  },
-  {
+   "fid": "F08",
    "node": "J_follow",
    "beat": "b1",
    "kind": "compare",
@@ -574,12 +469,14 @@
    "S": 2,
    "G": 2,
    "E": 0,
+   "R": 0,
    "need": 4,
    "level": "必配",
-   "gap": "离开帖子是什么意思？",
+   "stuck": "离开帖子是什么意思？",
    "chosen": true
   },
   {
+   "fid": "F09",
    "node": "J_follow",
    "beat": "b2",
    "kind": "flow",
@@ -587,40 +484,16 @@
    "S": 0,
    "G": 0,
    "E": 0,
+   "R": 0,
    "need": 0,
    "level": "",
-   "gap": "那我该怎么选？",
-   "chosen": false
-  },
-  {
-   "node": "J_ban",
-   "beat": "b1",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 1,
-   "E": 0,
-   "need": 1,
-   "level": "",
-   "gap": "凭什么不能用工具抹？我又没开豆包的开关",
-   "chosen": false
-  },
-  {
-   "node": "J_ban",
-   "beat": "b2",
-   "kind": "none",
-   "load": 0,
-   "S": 0,
-   "G": 2,
-   "E": 0,
-   "need": 2,
-   "level": "",
-   "gap": "什么算违规？",
+   "stuck": "那我该怎么选？",
    "chosen": false
   }
  ],
  "log": [
   "J_lost.b1 同节点已有 b2，不再配",
+  "J_implicit.b2 同节点已有 b1，不再配",
   "第 6–9 个节点之间没有图，但没有候选，不补"
  ]
 }
