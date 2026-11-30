@@ -10,10 +10,15 @@ default: 信息图
 article: {one_theme: true, poster_need_types: [情绪, 记忆], poster_max: 2}
 # 自动选（scripts/auto_style.py，2026-11-30 本人：「该选什么作图、什么配色，都让规则自动判断、执行，持续迭代」）
 auto:
-  version: auto-v0.1
+  version: auto-v0.2
   palette_score: {per_word_cap: 3, title_bonus: 2}   # 家族得分 = Σ 每个「适合的选题」词在正文出现次数（封顶 3）+ 标题里出现再加 2
   tones: {wechat: light, cover: light, xiaolvshu: dark}   # 推文、封面长读用浅；小绿书在信息流里抢眼用深
   poster: {opening: 情绪, closing: 记忆}   # 推文选中的图里：第一张是情绪类 → 海报式；最后一张是记忆类 → 海报式；其余信息图
+  # 海报式自动排版（scripts/auto_poster.py）：主体按 catalog/subjects.yaml 的 tags 和节点文字重合挑；大字按下面的分挑；版面从 catalog/poster_layouts.yaml 逐个试，第一个自检全过的用
+  poster_glyph: {title: 3, kicker: 1, focus: 2, subject_hint: 3, title_last: 2, common_penalty: 3, common_top: 10}
+  poster_subject: {per_tag_cap: 3}
+  poster_glyph_scale: [1, 0.85, 0.72]   # 只有大字压说明时，同一版面把大字缩小再试
+  poster_stop: 的了是在上下那这只就也被着不一个和与或吗呢吧啊么你我他它们后前里中把给让要会能还都又再已没有对
 effects:
   信息图:
     desc: 推文配图原来的样子：流程、对照、界面、架构、数字，按类型选组件

@@ -234,3 +234,16 @@ def test_auto_style():
     final = json.loads((ROOT / "examples/watermark/effects.json").read_text(encoding="utf-8"))
     assert auto_style.diff(r, final) == [], auto_style.diff(r, final)
     assert r["palette"]["why"].startswith("自动")
+
+
+def test_auto_poster():
+    """海报式自动排版（auto-v0.2）：水印篇 F11 自动挑的主体、大字、版面和本人定稿一致，而且真出图自检全过。"""
+    sys.path.insert(0, str(S)); import auto_poster
+    c, subj, ch, why, sc = auto_poster.core(ROOT / "examples/watermark", "F11")
+    assert (subj, ch) == ("phone", "字") and c["kicker"] == "图被截走后", why
+    pal = json.loads((ROOT / "examples/watermark/effects.json").read_text(encoding="utf-8"))["palette"]
+    p, why, tries = auto_poster.layout(ROOT / "examples/watermark", "F11", pal)
+    assert p and p["layout"] == "左字右机", tries
+    # 同一篇里用过的大字、主体不再用
+    c2, subj2, ch2, *_ = auto_poster.core(ROOT / "examples/watermark", "F11", used_glyphs=["字"], used_subjects=["phone"])
+    assert subj2 != "phone" and ch2 != "字"

@@ -32,14 +32,25 @@ function judge(vis, R, label, twoWay) {
   return errs;
 }
 // 说明压字检查（海报式）：底部说明（.x-cap）不能压在大字、标签上（主体图带阴影留白，不查），否则读不清
-async function captionClash(p, label) {
-  const hits = await p.evaluate(() => {
+// subjInset：主体框四边各缩这个比例再查（去掉阴影留白），不传就不查主体；海报式配图节点传 .12
+async function captionClash(p, label, subjInset) {
+  const hits = await p.evaluate(subjInset => {
     const cap = document.querySelector('.x-cap'); if (!cap) return [];
     const c = cap.getBoundingClientRect(), hit = r => r.width && !(r.right <= c.left || r.left >= c.right || r.bottom <= c.top || r.top >= c.bottom);
     const glyphBox = e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), fs = parseFloat(getComputedStyle(e).fontSize); return new DOMRect(r.left, r.top + fs * .08, r.width, r.height - fs * .2); };   // 字形比字框略矮
     return [...[...document.querySelectorAll('.gl.back span')].filter(e => hit(glyphBox(e))).map(e => '大字「' + e.textContent + '」'),
-      ...[...document.querySelectorAll('.x-tag')].filter(e => hit(e.getBoundingClientRect())).map(e => e.classList.contains('subj') ? '主体' : '标签「' + e.textContent + '」')];
-  });
+      ...[...document.querySelectorAll('.x-tag')].filter(e => hit(e.getBoundingClientRect())).map(e => e.classList.contains('subj') ? '主体' : '标签「' + e.textContent + '」'),
+      ...(subjInset ? [...document.querySelectorAll('.rules')].filter(e => { const r = e.getBoundingClientRect(), w = document.createTreeWalker(cap, NodeFilter.SHOW_TEXT), lines = [];   // 细线只和说明真正的字行比，不和说明框比
+        while (w.nextNode()) { const g = document.createRange(); g.selectNodeContents(w.currentNode); lines.push(...g.getClientRects()); }
+        return lines.some(l => l.width && !(r.right <= l.left || r.left >= l.right || r.bottom <= l.top || r.top >= l.bottom)); }).map(() => '细线') : []),
+      ...(subjInset ? [...document.querySelectorAll('.subj')].filter(e => { const r = e.getBoundingClientRect(), dx = r.width * subjInset, dy = r.height * subjInset; return hit(new DOMRect(r.left + dx, r.top + dy, r.width - 2 * dx, r.height - 2 * dy)); }).map(() => '主体') : [])];
+  }, subjInset);
   return hits.map(h => `${label} 底部说明压在${h}上`);
 }
-module.exports = { visibility, judge, captionClash };
+// 出界检查：标签、说明、主体不能跑出画布（大字可以故意出血）
+async function outOfCanvas(p, label) {
+  const bad = await p.evaluate(() => { const W = innerWidth, H = innerHeight;
+    return [...document.querySelectorAll('.x-tag, .x-cap, .subj')].filter(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1; }).map(e => e.classList.contains('subj') ? '主体' : e.classList.contains('x-cap') ? '底部说明' : '标签「' + e.textContent + '」'); });
+  return bad.map(b => `${label} ${b}跑出画布`);
+}
+module.exports = { visibility, judge, captionClash, outOfCanvas };

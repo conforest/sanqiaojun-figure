@@ -61,7 +61,7 @@ node scripts/render_xiaolvshu.js xiaolvshu-need.json out/
 ```
 
 ## 全自动（2026-11-30）
-只给文章目录，一条命令：`python3 scripts/auto_style.py run <文章目录> <输出目录>`。规则自动选配色家族、各场景明暗、每个配图节点的效果（理由写在 effects.auto.json），然后出封面、推文配图、海报式、小绿书并自检。见 docs/figure-chain-engine.md 五½。
+只给文章目录，一条命令：`python3 scripts/auto_style.py run <文章目录> <输出目录>`。规则自动选配色家族、各场景明暗、每个配图节点的效果（理由写在 effects.auto.json），然后出封面、推文配图、海报式、小绿书并自检。选了海报式但还没有版面的节点，自动排版（`scripts/auto_poster.py`）：主体从素材库 `catalog/subjects.yaml` 按词挑，大字按规则打分挑，版面从 `catalog/poster_layouts.yaml`（都来自已通过的海报）逐个真出图自检，第一个全过的用；加 `--fresh` 就全部重新自动排。新素材、新版面写进 catalog 就自动进候选。见 docs/figure-chain-engine.md 五½。
 
 ## 作图效果（2026-11-30）
 每个配图节点有默认效果「信息图」（推文配图原来的样子，不变），也可以逐个节点换成别的效果，比如「海报式」（和小绿书同一套：巨型字 + 去色实物 + 一处强调色）。目录 `catalog/effects.yaml`，这篇换哪些写在 `effects.json`：

@@ -1,0 +1,15 @@
+# 海报式的主体素材库（2026-11-30）：一个去色实物，和大字穿插。自动排版（scripts/auto_poster.py）按 tags 和节点文字的重合挑主体，
+# 按 glyphs 给大字加分（这个主体适合配哪些字）。新画一个素材：放进 assets/subjects/，在这里加一条，就自动进候选。
+# tags：节点里出现这些词，说明画面在讲这个东西。glyphs：和它配得上的大字。
+version: subjects-v0.1
+subjects:
+  phone:       {file: assets/subjects/phone.svg,       tags: [截走, 截图, 手机, 画面, 转发, 帖子, 屏幕], glyphs: [字, 截, 屏]}
+  photo-shot:  {file: assets/subjects/photo-shot.svg,  tags: [截图, 截屏, 转存, 截一张], glyphs: [截]}
+  photo-off:   {file: assets/subjects/photo-off.svg,   tags: [关掉水印, 无水印, 原图, 照片, 真照片], glyphs: [关, 真]}
+  photo-ai:    {file: assets/subjects/photo-ai.svg,    tags: [AI 图, 两层, 标记, 隐式标识, 元数据, 图片], glyphs: [图, 标]}
+  doc-gb:      {file: assets/subjects/doc-gb.svg,      tags: [法规, 办法, 规定, 国标, 条款, 标准, 要求], glyphs: [法, 规]}
+  loupe:       {file: assets/subjects/loupe.svg,       tags: [看出, 认出, 识别, 检测, 放大, 看得出], glyphs: [认, 看, 查]}
+  toggle:      {file: assets/subjects/toggle.svg,      tags: [开关, 关掉, 关闭, 设置, 能关], glyphs: [关, 开]}
+  plane:       {file: assets/subjects/plane.svg,       tags: [发出去, 发布, 发图, 分享, 发到], glyphs: [发, 传]}
+  eraser:      {file: assets/subjects/eraser.svg,      tags: [抹, 删除, 去水印, 擦, 抹掉], glyphs: [抹, 删, 问]}
+  lamp-chrome: {file: assets/subjects/lamp-chrome.svg, tags: [台灯, 灯, 照亮, 光], glyphs: [光, 亮]}
