@@ -2,6 +2,7 @@
 # 结构沿用 wechat-v1；改任何数字都要升版本、跑回归、列差异给本人确认。
 version: wechat-v2
 based_on: wechat-v1
+frozen: 2026-11-30          # 本人确认：水印篇选 F03 F04 F06 F08 F11
 points:
   load_bins: [3, 5, 8]        # 形状分 S：载荷 = 主体/文字/数据元素数 + 关系数
   need_type: {理解: 2, 证据: 1, 情绪: 1, 记忆: 1}   # 需求分 G
