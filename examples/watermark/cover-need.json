@@ -87,8 +87,8 @@
       "subject": {
        "image": "assets/lamp-chrome.svg",
        "is": "off",
-       "placeholder": true,
-       "prompt": "一盏铬金属质感的工业吊灯，灯泡熄灭，从顶部垂下，略仰视角度，黑白高反差棚拍摄影，金属表面有细微裂纹和强烈反光，纯白背景便于抠图，竖构图，主体居中，不要任何文字、logo、人物"
+       "made_by": "code",
+       "prompt_optional": "一盏铬金属质感的工业吊灯，灯泡熄灭，从顶部垂下，略仰视角度，黑白高反差棚拍摄影，金属表面有细微裂纹和强烈反光，纯白背景便于抠图，竖构图，主体居中，不要任何文字、logo、人物"
       }
      }
     }
@@ -154,7 +154,7 @@
       "subject": {
        "image": "assets/lamp-chrome.svg",
        "is": "off",
-       "placeholder": true
+       "made_by": "code"
       },
       "in_front": false
      }
