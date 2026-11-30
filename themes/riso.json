@@ -85,5 +85,19 @@
  "brand": {
   "name": "SANQIAOJUN",
   "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "规则",
+   "法规",
+   "风险",
+   "警告",
+   "标识",
+   "义务",
+   "禁止",
+   "政策",
+   "避坑"
+  ],
+  "mood": "像一张印出来的告示：群青压得住，荧光橙只点一处"
  }
 }

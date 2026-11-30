@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+ <!-- 主体：一架折好的纸飞机（去色，代码画），代表「发出去」。给小绿书 X7 用 -->
+ <defs><filter id="sh" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".28"/></filter></defs>
+ <g filter="url(#sh)">
+  <path d="M20 200 L580 30 L250 250 Z" fill="#fbfbfb"/>
+  <path d="M250 250 L580 30 L330 390 Z" fill="#d2d2d2"/>
+  <path d="M250 250 L330 390 L270 300 Z" fill="#8f8f8f"/>
+  <path d="M20 200 L250 250 L200 270 Z" fill="#b5b5b5"/>
+ </g>
+ <path d="M250 250 L580 30" stroke="#9a9a9a" stroke-width="2"/>
+</svg>

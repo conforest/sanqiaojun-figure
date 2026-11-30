@@ -1,6 +1,6 @@
 {
  "scene": "xiaolvshu",
- "_about": "水印篇的小绿书需求单。一张卡一个判断，按认知链的顺序排；每张卡取自配图链的一个配图节点（fid），内容只用正文原话；recipe 选版式（templates/xiaolvshu.json 的 layout.recipes）。改卡片先改这里，出图脚本不放内容。",
+ "_about": "正式需求单 v0.3（2026-11-30）：内页全部是海报式（recipe: poster），配色按选题挑（theme）。v0.2 的信息版式存档在 xiaolvshu-need.v0.2.json。",
  "source": {
   "chain": "chain.json",
   "figure_chain": "figure_chain.json",
@@ -88,18 +88,46 @@
     "N1"
    ],
    "kicker": "那行字",
-   "recipe": "statement",
+   "recipe": "poster",
    "data": {
-    "title": "那行「AI 生成」，\n是法规要求加的",
-    "mega": {
-     "value": "5%",
-     "label": "文字高度，\n不低于图片最短边的 5%"
-    },
-    "quote": [
-     "AI 生成的图片，要在适当位置加上显著的提示。"
+    "glyphs": [
+     {
+      "ch": "5%",
+      "left": -2,
+      "top": 5,
+      "size": 40,
+      "hot": true,
+      "focus": true,
+      "track": -0.04
+     }
     ],
-    "from": "《人工智能生成合成内容标识办法》\nGB 45438-2025",
-    "end": "那豆包为什么敢给你一个开关？"
+    "subjects": [
+     {
+      "image": "assets/doc-gb.svg",
+      "left": 44,
+      "top": 27,
+      "w": 32,
+      "rotate": 4
+     }
+    ],
+    "tags": [],
+    "deco": [
+     {
+      "rules": 7,
+      "right": 0,
+      "top": 4
+     }
+    ],
+    "caption": {
+     "left": 6,
+     "bottom": 6,
+     "w": 62,
+     "title": "那行「AI 生成」，\n是法规要求加的",
+     "lines": [
+      "字的高度，不低于图片最短边的 5%。",
+      "出自《人工智能生成合成内容标识办法》"
+     ]
+    }
    }
   },
   {
@@ -110,29 +138,57 @@
     "N3"
    ],
    "kicker": "两层标识",
-   "recipe": "layers",
+   "recipe": "poster",
    "data": {
-    "title": "一张 AI 图，\n带着两层标记",
-    "layers": [
+    "glyphs": [
      {
-      "where": "画面上",
-      "state": "开关能关",
-      "what": [
-       "「AI 生成」那行字"
-      ]
-     },
-     {
-      "where": "文件里",
-      "state": "关水印，它还在",
-      "what": [
-       "是不是 AI 生成",
-       "哪家服务商",
-       "内容编号"
+      "ch": "AIGC",
+      "left": -3,
+      "top": 4,
+      "size": 31,
+      "hot": true,
+      "focus": true,
+      "front": true,
+      "clip": [
+       0,
+       0,
+       0,
+       76
       ],
-      "focus": true
+      "track": -0.02
      }
     ],
-    "end": "法规把画面上那行字叫显式标识，文件里这层叫隐式标识"
+    "subjects": [
+     {
+      "image": "assets/photo-ai.svg",
+      "left": 10,
+      "top": 27,
+      "w": 56,
+      "rotate": -2
+     }
+    ],
+    "deco": [
+     {
+      "ring": 26,
+      "right": -9,
+      "top": 44
+     },
+     {
+      "rules": 7,
+      "right": 0,
+      "top": 4
+     }
+    ],
+    "caption": {
+     "left": 6,
+     "bottom": 7,
+     "w": 60,
+     "title": "一张 AI 图，\n带着两层标记",
+     "lines": [
+      "画面上那行字，开关能关；",
+      "文件里写着 AIGC，关了水印，它还在。"
+     ]
+    }
    }
   },
   {
@@ -142,26 +198,64 @@
     "N5"
    ],
    "kicker": "一个模拟",
-   "recipe": "ledger",
+   "recipe": "poster",
    "data": {
-    "title": "截一张图，\n那层信息还在吗？",
-    "sub": "按国标格式写入标识的模拟文件",
-    "rows": [
+    "glyphs": [
      {
-      "k": "原样复制",
-      "v": "还在"
-     },
-     {
-      "k": "转存成 JPG",
-      "v": "没了"
-     },
-     {
-      "k": "浏览器里截图",
-      "v": "没了",
-      "focus": true
+      "ch": "截",
+      "left": -4,
+      "top": 8,
+      "size": 58
      }
     ],
-    "end": "标识跟着文件走，不跟着画面走"
+    "subjects": [
+     {
+      "image": "assets/photo-off.svg",
+      "left": 44,
+      "top": 15,
+      "w": 34,
+      "rotate": 4
+     },
+     {
+      "image": "assets/photo-shot.svg",
+      "left": 25,
+      "top": 50,
+      "w": 38,
+      "rotate": -3
+     }
+    ],
+    "tags": [
+     {
+      "text": "AIGC",
+      "left": 42,
+      "top": 12,
+      "rotate": 4,
+      "focus": true
+     },
+     {
+      "text": "AIGC",
+      "left": 23,
+      "top": 47.5,
+      "rotate": -3,
+      "ghost": true
+     }
+    ],
+    "deco": [
+     {
+      "rules": 7,
+      "left": 0,
+      "top": 40
+     }
+    ],
+    "caption": {
+     "left": 6,
+     "bottom": 6,
+     "w": 62,
+     "title": "截一张图，那层信息就没了",
+     "lines": [
+      "原样复制，标识还在；转存成 JPG，没了；浏览器里截个图，也没了。"
+     ]
+    }
    }
   },
   {
@@ -172,28 +266,51 @@
     "N6"
    ],
    "kicker": "四种别人",
-   "recipe": "matrix",
+   "recipe": "poster",
    "data": {
-    "title": "别人还能看出\n这是 AI 图吗？",
-    "cells": [
+    "glyphs": [
      {
-      "who": "看图的人",
-      "v": "多半看不出"
-     },
-     {
-      "who": "平台读到隐式标识",
-      "v": "标回\n「AI 生成」"
-     },
-     {
-      "who": "截图转存后",
-      "v": "一截图就丢"
-     },
-     {
-      "who": "平台检测",
-      "v": "标出疑似 AI"
+      "ch": "认",
+      "left": -5,
+      "top": 5,
+      "size": 48
      }
     ],
-    "end": "能不能被认出，[不由你控制]"
+    "subjects": [
+     {
+      "image": "assets/loupe.svg",
+      "left": 25,
+      "top": 13,
+      "w": 38
+     }
+    ],
+    "tags": [
+     {
+      "text": "不由你控制",
+      "left": 34,
+      "top": 46,
+      "rotate": -4,
+      "focus": true
+     }
+    ],
+    "deco": [
+     {
+      "ring": 24,
+      "left": -8,
+      "top": 50
+     }
+    ],
+    "caption": {
+     "left": 6,
+     "bottom": 6,
+     "w": 66,
+     "title": "别人还能看出\n这是 AI 图吗？",
+     "lines": [
+      "看图的人，多半看不出；",
+      "平台读到隐式标识，会标回「AI 生成」；",
+      "截图转存就丢了，但平台检测还能标出疑似 AI。"
+     ]
+    }
    }
   },
   {
@@ -203,27 +320,51 @@
     "N7"
    ],
    "kicker": "那个开关",
-   "recipe": "pipeline",
+   "recipe": "poster",
    "data": {
-    "title": "给你无水印之前，\n服务商先做两件事",
-    "steps": [
+    "glyphs": [
      {
-      "t": "你要一张无水印图"
-     },
-     {
-      "t": "协议写明你的义务",
-      "d": "用户协议里写明你的标识义务和使用责任",
-      "focus": true
-     },
-     {
-      "t": "这次请求留存日志",
-      "d": "日志至少留存六个月"
-     },
-     {
-      "t": "拿到无水印图"
+      "ch": "关",
+      "left": 18,
+      "top": 3,
+      "size": 50
      }
     ],
-    "end": "从你关掉水印起，标注这件事就是你的事"
+    "subjects": [
+     {
+      "image": "assets/toggle.svg",
+      "left": 4,
+      "top": 41,
+      "w": 56,
+      "rotate": -5
+     }
+    ],
+    "tags": [
+     {
+      "text": "标识义务 → 你",
+      "left": 38,
+      "top": 64,
+      "rotate": -5,
+      "focus": true
+     }
+    ],
+    "deco": [
+     {
+      "rules": 7,
+      "left": 0,
+      "top": 30
+     }
+    ],
+    "caption": {
+     "left": 6,
+     "bottom": 5,
+     "w": 63,
+     "title": "给你无水印之前，\n服务商先做两件事",
+     "lines": [
+      "用户协议里，写明你的标识义务和使用责任；",
+      "这次请求的日志，至少留存六个月。"
+     ]
+    }
    }
   },
   {
@@ -233,23 +374,51 @@
     "N9"
    ],
    "kicker": "什么时候",
-   "recipe": "split",
+   "recipe": "poster",
    "data": {
-    "title": "什么时候\n需要你来声明？",
-    "blocks": [
+    "glyphs": [
      {
-      "label": "自己留着用",
-      "scene": "做成手机壁纸、自己存着看，不涉及传播",
-      "v": "不用管"
-     },
+      "ch": "发",
+      "right": -6,
+      "top": 5,
+      "size": 56
+     }
+    ],
+    "subjects": [
      {
-      "label": "发出去给别人看",
-      "scene": "发到公众号、小红书、抖音这类平台",
-      "v": "发布的时候，自己声明",
+      "image": "assets/plane.svg",
+      "left": 2,
+      "top": 26,
+      "w": 54,
+      "rotate": -6
+     }
+    ],
+    "tags": [
+     {
+      "text": "发出去 = 要声明",
+      "left": 30,
+      "top": 58,
+      "rotate": -3,
       "focus": true
      }
     ],
-    "end": "义务跟着「发出去给别人看」走"
+    "deco": [
+     {
+      "ring": 22,
+      "left": 4,
+      "top": 6
+     }
+    ],
+    "caption": {
+     "left": 6,
+     "bottom": 6,
+     "w": 63,
+     "title": "什么时候\n需要你来声明？",
+     "lines": [
+      "自己留着用，做壁纸、存着看：不用管。",
+      "发出去给别人看：发布的时候，自己声明。"
+     ]
+    }
    }
   },
   {
@@ -259,25 +428,58 @@
     "N10"
    ],
    "kicker": "图被截走后",
-   "recipe": "survivor",
+   "recipe": "poster",
    "data": {
-    "title": "截走的图上，\n只剩画面上那行字",
-    "items": [
+    "glyphs": [
      {
-      "k": "帖子里的声明",
-      "v": "留在你的帖子里，不跟着截图走"
-     },
-     {
-      "k": "文件里的隐式标识",
-      "v": "一截图就丢"
-     },
-     {
-      "k": "画面上那行字",
-      "v": "一直跟着画面走",
-      "alive": true
+      "ch": "字",
+      "left": -5,
+      "top": 5,
+      "size": 60
      }
     ],
-    "end": "容易被当成真照片的图，留着水印"
+    "subjects": [
+     {
+      "image": "assets/phone.svg",
+      "left": 40,
+      "top": 10,
+      "w": 27,
+      "rotate": 6
+     }
+    ],
+    "tags": [
+     {
+      "text": "AI 生成",
+      "left": 53,
+      "top": 42,
+      "rotate": 6,
+      "focus": true
+     },
+     {
+      "text": "AIGC",
+      "left": 8,
+      "top": 60,
+      "rotate": -3,
+      "ghost": true
+     }
+    ],
+    "deco": [
+     {
+      "rules": 7,
+      "right": 0,
+      "top": 70
+     }
+    ],
+    "caption": {
+     "left": 6,
+     "bottom": 6,
+     "w": 66,
+     "title": "截走的图上，\n只剩画面上那行字",
+     "lines": [
+      "帖子里的声明不跟着走；文件里的标识一截就丢。",
+      "容易被当成真照片的图，留着水印。"
+     ]
+    }
    }
   },
   {
@@ -287,26 +489,57 @@
     "N8"
    ],
    "kicker": "发图之前",
-   "recipe": "checklist",
+   "recipe": "poster",
    "data": {
-    "title": "发图前，\n问自己三件事",
-    "items": [
+    "glyphs": [
      {
-      "q": "要不要关水印？",
-      "a": "自己留着用随意；容易被当成真照片的图，留着"
-     },
+      "ch": "问",
+      "left": 14,
+      "top": 3,
+      "size": 48
+     }
+    ],
+    "subjects": [
      {
-      "q": "关了水印，要发出去？",
-      "a": "发布的时候，用平台的 AI 内容声明功能标出来"
-     },
+      "image": "assets/eraser.svg",
+      "left": 6,
+      "top": 22,
+      "w": 46,
+      "rotate": 0
+     }
+    ],
+    "tags": [
      {
-      "q": "用工具把水印抹掉，当原图发？",
-      "a": "不行。法规禁止任何人恶意删除、篡改、伪造、隐匿标识",
+      "text": "不行",
+      "left": 50,
+      "top": 27,
+      "rotate": 8,
       "focus": true
      }
     ],
-    "end": "在发出去的那一刻，自己把那行字补上"
+    "deco": [
+     {
+      "ring": 26,
+      "right": -10,
+      "top": 20
+     }
+    ],
+    "caption": {
+     "left": 6,
+     "bottom": 5,
+     "w": 66,
+     "title": "发图前，\n问自己三件事",
+     "lines": [
+      "01　要不要关？像真照片的图，留着水印。",
+      "02　要发出去？发布的时候，用平台声明标出来。",
+      "03　抹掉水印当原图发？法规禁止恶意删除标识。"
+     ]
+    }
    }
   }
- ]
+ ],
+ "theme": {
+  "name": "riso",
+  "why": "讲规则和风险，孔版双色像一张告示，群青压得住、荧光橙只点一处"
+ }
 }

@@ -85,5 +85,15 @@
  "brand": {
   "name": "SANQIAOJUN",
   "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "产品",
+   "设计",
+   "体验",
+   "交互",
+   "理性"
+  ],
+  "mood": "完全不用橙，蓝是唯一的强调，干净、克制"
  }
 }

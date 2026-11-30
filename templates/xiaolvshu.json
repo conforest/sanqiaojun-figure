@@ -1,6 +1,6 @@
 {
  "scene": "xiaolvshu",
- "version": "xiaolvshu-v0.2",
+ "version": "xiaolvshu-v0.3",
  "label": "小绿书（公众号图片消息）",
  "status": "online",
  "entry": "scripts/render_xiaolvshu.js",

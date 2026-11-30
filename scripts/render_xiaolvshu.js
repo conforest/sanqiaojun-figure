@@ -1,4 +1,4 @@
-// 小绿书（公众号图片消息）：node scripts/render_xiaolvshu.js xiaolvshu-need.json outDir [--theme orange]
+// 小绿书（公众号图片消息）：node scripts/render_xiaolvshu.js xiaolvshu-need.json outDir [--theme riso]（不写就用需求单的 theme，再不写按选题推荐）
 // 场景模板 templates/xiaolvshu.json 定画布、显示大小、字号和版式；颜色只来自 themes/*.json；图的版式和推文配图共用 scripts/layouts.js。
 // 输入是小绿书需求单（一张卡一个判断，图从配图链取，文案从认知链压缩）。产出：X1.png…（3:4 卡片）、xiaolvshu.json（标题、正文、图片顺序）、preview.png（手机上滑着看的样子）。
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
@@ -24,8 +24,12 @@ function checkNeed(N, T, base) {
   }
   const rs = P.filter(p => p.role !== 'cover').map(p => p.recipe);
   rs.forEach((r, i) => { if (!R[r]) e.push(`${P[i + 1].id} 的版式 ${r} 不存在`); else if (i && r === rs[i - 1] && r !== 'poster') e.push(`${P[i + 1].id} 和上一张都是 ${r}，同一种版式不连着用`); });
-  const kinds = new Set(rs).size, need = Math.min(6, rs.length);
+  // 版式变化：信息版式按 recipe 算；海报式内页按「大字 + 主体」算，同一组里大字和主体都不重复
+  const key = p => p.recipe === 'poster' ? 'poster:' + (p.data?.glyphs?.[0]?.ch || '') : p.recipe;
+  const inner = P.filter(p => p.role !== 'cover'), kinds = new Set(inner.map(key)).size, need = Math.min(6, inner.length);
   if (kinds < need) e.push(`内页只用了 ${kinds} 种版式，至少 ${need} 种`);
+  const seen = {};
+  for (const p of inner.filter(p => p.recipe === 'poster')) for (const k of [...(p.data?.glyphs || []).map(g => '大字「' + g.ch + '」'), ...(p.data?.subjects || []).map(s => '主体 ' + s.image)]) { if (seen[k]) e.push(`${p.id} 和 ${seen[k]} 用了同一个${k}`); else seen[k] = p.id; }
   const C = N.copy, len = s => [...String(s).replace(/\s/g, '')].length;
   if (len(C.title) > T.copy.title_max) e.push(`标题 ${len(C.title)} 字，超过 ${T.copy.title_max}`);
   if (len(C.text) > T.copy.text_max) e.push(`正文 ${len(C.text)} 字，超过 ${T.copy.text_max}`);
@@ -71,10 +75,15 @@ function posterCard(page, i, total, ip, base) {
 }
 
 async function main() {
-  const a = process.argv.slice(2), theme = opt(a, '--theme', 'orange');
+  const a = process.argv.slice(2), cli = opt(a, '--theme', null);
   const [needFile, outDir] = a, base = path.dirname(path.resolve(needFile)), N = JSON.parse(fs.readFileSync(needFile, 'utf8'));
+  // 配色：命令行 --theme 优先，其次需求单 theme.name，都没写就按选题从配色库里推荐一套（scripts/palette.py）
+  const pick = JSON.parse(py(path.join(HERE, 'palette.py'), 'pick', cli || N.theme?.name || '', N.copy.title + '\n' + N.copy.text));
+  const theme = pick.name; console.log(`配色：${theme}（${cli ? '命令行指定' : N.theme?.name ? '需求单指定：' + (N.theme.why || '没写理由') : '按选题推荐：' + pick.why}）`);
+  const palErrs = JSON.parse(py(path.join(HERE, 'palette.py'), 'check', theme));
   const T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'xiaolvshu.json'), 'utf8')), C = T.canvas.card;
-  const { errs, warn } = checkNeed(N, T, base);
+  const { errs, warn } = checkNeed(N, T, base); errs.push(...palErrs);
+  if (N.theme?.name && !cli && !N.theme.why) warn.push('需求单的 theme 没写为什么选这套配色（theme.why）');
   const sizes = py(path.join(HERE, 'scene.py'), 'xiaolvshu', 'card'), minPx = +sizes.match(/--min-px:(\d+)px/)[1];
   const colors = py(path.join(HERE, 'tokens_css.py'), theme, T.surface);
   const css = f => fs.readFileSync(path.join(ROOT, 'styles', f), 'utf8');

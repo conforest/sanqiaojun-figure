@@ -165,3 +165,15 @@ def test_xiaolvshu_scene():
         assert len(meta["images"]) == 9 and meta["title"] and meta["text"]
         for f in meta["images"]:
             assert Image.open(Path(d) / f).size == (2160, 2880)
+
+
+def test_palette_library():
+    """配色库：每套都守配色规则（纸、墨、一个强调色；不纯白纯黑；不渐变）；没指定时按选题推荐；推文主题不能出小绿书。"""
+    sys.path.insert(0, str(S)); import palette
+    lib = palette.library()
+    assert len(lib) >= 6
+    for t in lib:
+        assert not palette.check(t["name"]), palette.check(t["name"])
+        assert t["palette"]["fits"] and t["palette"]["mood"]
+    assert palette.pick("", "这条法规要求加标识，关掉有风险")["name"] == "riso"
+    assert palette.check("orange")

@@ -85,5 +85,17 @@
  "brand": {
   "name": "SANQIAOJUN",
   "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "深度",
+   "复盘",
+   "长期",
+   "思考",
+   "方法",
+   "认知",
+   "经验"
+  ],
+  "mood": "暗底安静耐看，杏橙像灯下的一点暖光"
  }
 }

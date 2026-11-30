@@ -85,5 +85,16 @@
  "brand": {
   "name": "SANQIAOJUN",
   "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "代码",
+   "开发",
+   "编程",
+   "工程",
+   "终端",
+   "Agent"
+  ],
+  "mood": "墨底配铜橙，像夜里的编辑器"
  }
 }

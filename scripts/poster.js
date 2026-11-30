@@ -8,7 +8,7 @@ async function visibility(p) {
   const base = 'body{background:#fff!important}.c-poster .c-wrap *{visibility:hidden!important}';
   const show = (sel, color) => `.c-poster .c-wrap ${sel}{visibility:visible!important;${color === 'subj-black' ? 'filter:brightness(0)!important' : color === 'subj-white' ? 'filter:brightness(0) invert(1)!important' : `color:${color}!important`}}`;
   const n = await p.evaluate(() => document.querySelectorAll('.gl.back span').length);
-  const front = await p.evaluate(() => [...document.querySelectorAll('.gl.front span')].map(e => e.classList.contains('hot')));
+  const front = await p.evaluate(() => [...document.querySelectorAll('.gl.front span')].map(e => e.classList.contains('hot') && !e.classList.contains('off')));
   const out = { glyphs: [], subject: 1 };
   for (let i = 1; i <= n; i++) {
     const me = show(`.gl.back span:nth-child(${i})`, '#000');

@@ -85,5 +85,15 @@
  "brand": {
   "name": "SANQIAOJUN",
   "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "工具",
+   "数据",
+   "研究",
+   "报告",
+   "分析"
+  ],
+  "mood": "米色纸上的钢笔蓝，最安静、最理性"
  }
 }

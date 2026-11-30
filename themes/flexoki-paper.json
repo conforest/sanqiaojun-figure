@@ -85,5 +85,15 @@
  "brand": {
   "name": "SANQIAOJUN",
   "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "教程",
+   "入门",
+   "步骤",
+   "笔记",
+   "清单"
+  ],
+  "mood": "暖纸配铜橙，像一本好读的说明书"
  }
 }

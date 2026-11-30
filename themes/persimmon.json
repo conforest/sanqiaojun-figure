@@ -85,5 +85,15 @@
  "brand": {
   "name": "SANQIAOJUN",
   "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "生活",
+   "日常",
+   "工作流",
+   "效率",
+   "习惯"
+  ],
+  "mood": "还是橙，但是油墨橙，变化最小"
  }
 }

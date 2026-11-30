@@ -85,5 +85,17 @@
  "brand": {
   "name": "SANQIAOJUN",
   "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "发布",
+   "新品",
+   "模型",
+   "评测",
+   "对比",
+   "性能",
+   "速度"
+  ],
+  "mood": "黑底最有电影感，琥珀色在信息流里最跳"
  }
 }

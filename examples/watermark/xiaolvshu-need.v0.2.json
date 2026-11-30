@@ -1,6 +1,6 @@
 {
  "scene": "xiaolvshu",
- "_about": "试做（2026-11-30）：X3、X4 改成海报式内页（recipe: poster），其余同 xiaolvshu-need.json。本人定方向后，合回正式需求单。",
+ "_about": "水印篇的小绿书需求单。一张卡一个判断，按认知链的顺序排；每张卡取自配图链的一个配图节点（fid），内容只用正文原话；recipe 选版式（templates/xiaolvshu.json 的 layout.recipes）。改卡片先改这里，出图脚本不放内容。",
  "source": {
   "chain": "chain.json",
   "figure_chain": "figure_chain.json",
@@ -110,57 +110,29 @@
     "N3"
    ],
    "kicker": "两层标识",
-   "recipe": "poster",
+   "recipe": "layers",
    "data": {
-    "glyphs": [
+    "title": "一张 AI 图，\n带着两层标记",
+    "layers": [
      {
-      "ch": "AIGC",
-      "left": -3,
-      "top": 4,
-      "size": 31,
-      "hot": true,
-      "focus": true,
-      "front": true,
-      "clip": [
-       0,
-       0,
-       0,
-       76
-      ],
-      "track": -0.02
-     }
-    ],
-    "subjects": [
-     {
-      "image": "assets/photo-ai.svg",
-      "left": 10,
-      "top": 27,
-      "w": 56,
-      "rotate": -2
-     }
-    ],
-    "deco": [
-     {
-      "ring": 26,
-      "right": -9,
-      "top": 44
+      "where": "画面上",
+      "state": "开关能关",
+      "what": [
+       "「AI 生成」那行字"
+      ]
      },
      {
-      "rules": 7,
-      "right": 0,
-      "top": 4
+      "where": "文件里",
+      "state": "关水印，它还在",
+      "what": [
+       "是不是 AI 生成",
+       "哪家服务商",
+       "内容编号"
+      ],
+      "focus": true
      }
     ],
-    "caption": {
-     "left": 6,
-     "bottom": 7,
-     "w": 60,
-     "title": "一张 AI 图，\n带着两层标记",
-     "lines": [
-      "画面上那行字，开关能关；",
-      "文件里写着 AIGC，关了水印，它还在。"
-     ]
-    }
+    "end": "法规把画面上那行字叫显式标识，文件里这层叫隐式标识"
    }
   },
   {
@@ -170,64 +142,26 @@
     "N5"
    ],
    "kicker": "一个模拟",
-   "recipe": "poster",
+   "recipe": "ledger",
    "data": {
-    "glyphs": [
+    "title": "截一张图，\n那层信息还在吗？",
+    "sub": "按国标格式写入标识的模拟文件",
+    "rows": [
      {
-      "ch": "截",
-      "left": -4,
-      "top": 8,
-      "size": 58
-     }
-    ],
-    "subjects": [
-     {
-      "image": "assets/photo-off.svg",
-      "left": 44,
-      "top": 15,
-      "w": 34,
-      "rotate": 4
+      "k": "原样复制",
+      "v": "还在"
      },
      {
-      "image": "assets/photo-shot.svg",
-      "left": 25,
-      "top": 50,
-      "w": 38,
-      "rotate": -3
-     }
-    ],
-    "tags": [
+      "k": "转存成 JPG",
+      "v": "没了"
+     },
      {
-      "text": "AIGC",
-      "left": 42,
-      "top": 12,
-      "rotate": 4,
+      "k": "浏览器里截图",
+      "v": "没了",
       "focus": true
-     },
-     {
-      "text": "AIGC",
-      "left": 23,
-      "top": 47.5,
-      "rotate": -3,
-      "ghost": true
      }
     ],
-    "deco": [
-     {
-      "rules": 7,
-      "left": 0,
-      "top": 40
-     }
-    ],
-    "caption": {
-     "left": 6,
-     "bottom": 6,
-     "w": 62,
-     "title": "截一张图，那层信息就没了",
-     "lines": [
-      "原样复制，标识还在；转存成 JPG，没了；浏览器里截个图，也没了。"
-     ]
-    }
+    "end": "标识跟着文件走，不跟着画面走"
    }
   },
   {
