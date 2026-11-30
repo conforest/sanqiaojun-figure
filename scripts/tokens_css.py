@@ -12,7 +12,7 @@ def css(theme="orange", surface="paper", scale=1.0):
     v = dict(c["surfaces"][surface])
     v.update({"--hot": c["accent"]["hot"], "--grad": c["accent"]["gradient"], "--hot-soft": c["accent"]["soft"],
               "--hot-ring": c["accent"]["ring"], "--hot-glow": c["accent"]["glow"], "--hot-tint": c["accent"]["tint"], "--on-hot": c["on_accent"],
-              "--page": c["page"][surface], "--font-zh": T["font"]["zh"], "--font-brand": T["font"]["brand_serif"], "--font-display": T["font"].get("display", T["font"]["zh"])})
+              "--page": c["page"][surface], "--font-zh": T["font"]["zh"], "--font-brand": T["font"]["brand_serif"], "--font-display": T["font"].get("display", T["font"]["zh"]), "--font-mono": T["font"].get("mono", "monospace")})
     for k, x in T["type"].items():
         v[f"--fs-{k}"] = str(x) if k == "lh" else f"{round(x * scale)}px"
     for k, x in T["space"].items(): v[f"--sp-{k}"] = f"{round(x * scale)}px"

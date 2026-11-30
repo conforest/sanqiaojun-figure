@@ -2,7 +2,7 @@
 // 场景模板 templates/xiaolvshu.json 定画布、显示大小、字号和版式；颜色只来自 themes/*.json；图的版式和推文配图共用 scripts/layouts.js。
 // 输入是小绿书需求单（一张卡一个判断，图从配图链取，文案从认知链压缩）。产出：X1.png…（3:4 卡片）、xiaolvshu.json（标题、正文、图片顺序）、preview.png（手机上滑着看的样子）。
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
-const { L, esc, hot } = require('./layouts'), { visibility, judge } = require('./poster');
+const { R, card, esc } = require('./card_recipes'), { visibility, judge } = require('./poster');
 const HERE = __dirname, ROOT = path.join(HERE, '..');
 const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
 const norm = s => String(s).replace(/[\s“”"「」『』·]/g, '');
@@ -22,6 +22,10 @@ function checkNeed(N, T, base) {
     if (p.fid && !fids.has(p.fid)) e.push(`${p.id} 的配图节点 ${p.fid} 不在配图链里`);
     if (p.role !== 'cover' && !p.fid) e.push(`${p.id} 没写取自哪个配图节点（fid）`);
   }
+  const rs = P.filter(p => p.role !== 'cover').map(p => p.recipe);
+  rs.forEach((r, i) => { if (!R[r]) e.push(`${P[i + 1].id} 的版式 ${r} 不存在`); else if (i && r === rs[i - 1]) e.push(`${P[i + 1].id} 和上一张都是 ${r}，同一种版式不连着用`); });
+  const kinds = new Set(rs).size, need = Math.min(6, rs.length);
+  if (kinds < need) e.push(`内页只用了 ${kinds} 种版式，至少 ${need} 种`);
   const C = N.copy, len = s => [...String(s).replace(/\s/g, '')].length;
   if (len(C.title) > T.copy.title_max) e.push(`标题 ${len(C.title)} 字，超过 ${T.copy.title_max}`);
   if (len(C.text) > T.copy.text_max) e.push(`正文 ${len(C.text)} 字，超过 ${T.copy.text_max}`);
@@ -52,27 +56,10 @@ function cover(page, T, base) {
   return `<div class="c-wrap">${deco}${glyphs('back')}${subj}${glyphs('front')}${sub}${grain}</div>`;
 }
 
-// 内页卡：标题 / 图 / 结论 / 署名。图来自配图链节点：spec 指向 figure-specs.json，或直接写 type + data
-function card(page, specs) {
-  const s = page.spec ? specs[page.spec] : page, d = s.data;
-  const fig = L[s.type](Object.assign({}, d), s.look);
-  return `<div class="p-title">${hot(d.title)}</div>${d.sub ? `<div class="p-sub">${esc(d.sub)}</div>` : ''}<div class="x-fig"><div class="x-fit">${fig}</div></div>${d.answer ? `<div class="p-answer">${hot(d.answer)}</div>` : ''}<div class="p-sign"><b>三桥君</b><span>${esc(d.sign || 'AI 落地记录')}</span></div>`;
-}
-
-// 图按 zoom 缩放：字跟着变，宽度按缩放后重新排（宽写成 px，zoom 会把它乘回卡片宽）。返回这个缩放下图高不超过剩余高度的最大值
-const fitZoom = (p, lo, hi) => p.evaluate(({ lo, hi }) => {
-  const box = document.querySelector('.x-fig').getBoundingClientRect(), f = document.querySelector('.x-fit');
-  const fits = z => { f.style.zoom = z; f.style.width = `${box.width / z}px`; return f.getBoundingClientRect().height <= box.height + 1; };
-  for (let z = hi; z > lo - .2; z -= .02) if (fits(+z.toFixed(2))) return +z.toFixed(2);
-  return lo - .2;
-}, { lo, hi });
-const zoomTo = (p, z) => p.evaluate(z => { const box = document.querySelector('.x-fig').getBoundingClientRect(), f = document.querySelector('.x-fit'); f.style.zoom = z; f.style.width = `${box.width / z}px`; return z; }, z);
-
 async function main() {
   const a = process.argv.slice(2), theme = opt(a, '--theme', 'orange');
   const [needFile, outDir] = a, base = path.dirname(path.resolve(needFile)), N = JSON.parse(fs.readFileSync(needFile, 'utf8'));
   const T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'xiaolvshu.json'), 'utf8')), C = T.canvas.card;
-  const specs = N.source.figure_specs ? JSON.parse(fs.readFileSync(path.join(base, N.source.figure_specs), 'utf8')) : {};
   const { errs, warn } = checkNeed(N, T, base);
   const sizes = py(path.join(HERE, 'scene.py'), 'xiaolvshu', 'card'), minPx = +sizes.match(/--min-px:(\d+)px/)[1];
   const colors = py(path.join(HERE, 'tokens_css.py'), theme, T.surface);
@@ -81,32 +68,37 @@ async function main() {
   const b = await chromium.launch(), files = [];
   const htmlOf = pg => pg.role === 'cover'
     ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover">${cover(pg, T, base)}</body></html>`
-    : `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('post.css')}${css('xiaolvshu.css')}</style></head><body class="${T.surface} x-card">${card(pg, specs)}</body></html>`;
-  // 第一遍：每张卡的图最多能放多大。一组卡用同一个缩放（取最小的那张），字号整组一致
-  const fit = {};
-  for (const pg of N.pages.filter(x => x.role !== 'cover')) {
-    const p = await b.newPage({ viewport: { width: C.w, height: C.h } });
-    await p.setContent(htmlOf(pg)); await p.evaluate(() => document.fonts.ready);
-    fit[pg.id] = await fitZoom(p, T.fit.scale_min, T.fit.scale_max); await p.close();
-  }
-  const zoom = Math.max(T.fit.scale_min, Math.min(...Object.values(fit)));
-  for (const [id, z] of Object.entries(fit)) if (z < T.fit.scale_min) errs.push(`${id} 图太高，缩到 ${T.fit.scale_min * 100}% 也放不下：拆成两张卡或删内容`);
-  console.log(`整组图的缩放 ${Math.round(zoom * 100)}%（由 ${Object.keys(fit).find(k => fit[k] === Math.min(...Object.values(fit)))} 决定；各张最多能到 ${Object.entries(fit).map(([k, z]) => `${k} ${Math.round(z * 100)}%`).join('、')}）`);
+    : `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('xiaolvshu.css')}</style></head><body class="${T.surface} x-card">${card(pg, N.pages.indexOf(pg), N.pages.length, T.ip_mark?.text)}</body></html>`;
   for (const pg of N.pages) {
     const p = await b.newPage({ viewport: { width: C.w, height: C.h }, deviceScaleFactor: T.dpr }), isCover = pg.role === 'cover';
     const html = htmlOf(pg);
     await p.setContent(html); await p.evaluate(() => document.fonts.ready);
-    const scale = isCover ? 1 : await zoomTo(p, zoom);
-    const qa = await p.evaluate(({ minPx, zoomK }) => {
-      const W = innerWidth, H = innerHeight, all = [...document.querySelectorAll('body *')].filter(e => !e.closest('.p-sign') && !e.closest('.p-phone') && !e.closest('.grain'));
-      const small = all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) * (e.closest('.x-fit') ? zoomK : 1) < minPx - .5).map(e => e.textContent.trim().slice(0, 12));
+    const qa = await p.evaluate(({ minPx, exempt, gapMax, coverMin }) => {
+      const W = innerWidth, H = innerHeight, skip = e => e.closest('.grain') || exempt.some(x => e.closest(x));
+      const all = [...document.querySelectorAll('body *')];
+      const texty = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+      const small = all.filter(e => !skip(e) && texty(e) && parseFloat(getComputedStyle(e).fontSize) < minPx - .5).map(e => e.textContent.trim().slice(0, 12));
       const cov = document.body.classList.contains('c-poster');
       const out = cov ? [] : all.filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1); }).map(e => e.className || e.textContent.trim().slice(0, 8));
-      return { small, out, focus: document.querySelectorAll('.focus').length, hotAnswer: !!document.querySelector('.p-answer .p-hot') };
-    }, { minPx, zoomK: scale });   // 计算出的字号不含 zoom，要乘回去
+      // 撑满检查：把有字的元素、细线、色块的竖向范围并起来，看总覆盖和最大空白段
+      let gap = 0, span = 0;
+      if (!cov) {
+        const segs = all.filter(e => !e.closest('.x-ip')).flatMap(e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); if (!r.height) return [];
+          const line = parseFloat(cs.borderTopWidth) || parseFloat(cs.borderBottomWidth) || parseFloat(cs.borderLeftWidth); if (texty(e)) { const g = document.createRange(); g.selectNodeContents(e); const b = g.getBoundingClientRect(); return [[b.top, b.bottom]]; } return line ? [[r.top, r.bottom]] : []; }).sort((a, b) => a[0] - b[0]);
+        let end = segs.length ? segs[0][0] : 0; const top = end;
+        for (const [a, b] of segs) { if (a > end) gap = Math.max(gap, a - end); end = Math.max(end, b); }
+        span = (end - top) / H; gap /= H;
+      }
+      const body = document.querySelector('.x-body'), over = body ? Math.max(0, body.scrollHeight - body.clientHeight) : 0;
+      const focus = document.querySelectorAll('.focus,.x-hot').length;
+      return { small, out, focus, gap, span, over };
+    }, { minPx, exempt: T.min_exempt || [], gapMax: T.density.gap_max, coverMin: T.density.cover_min });
+    if (qa.over > 1) errs.push(`${pg.id} 版式内容超出 ${qa.over}px，压进了收尾句：删字、换版式或拆卡`);
+    if (!isCover && qa.span < T.density.cover_min) errs.push(`${pg.id} 内容只撑到画布高的 ${Math.round(qa.span * 100)}%，至少 ${T.density.cover_min * 100}%：加内容或换版式`);
+    if (!isCover && qa.gap > T.density.gap_max) errs.push(`${pg.id} 有一段 ${Math.round(qa.gap * 100)}% 画布高的空白，最多 ${T.density.gap_max * 100}%`);
     if (qa.small.length) errs.push(`${pg.id} 字太小（手机上 < ${T.min_pt}pt）：${qa.small.join(' / ')}`);
     if (qa.out.length) errs.push(`${pg.id} 有东西出了卡片：${[...new Set(qa.out)].join(' ')}`);
-    if (qa.focus > 1 || (qa.focus === 0 && !qa.hotAnswer)) errs.push(`${pg.id} 焦点应只有 1 个，现在 ${qa.focus} 个`);   // 图里没有焦点时，结论句里的橙字就是焦点
+    if (qa.focus !== 1) errs.push(`${pg.id} 焦点（橙色）应只有 1 处，现在 ${qa.focus} 处`);
     if (isCover) {
       const vis = await visibility(p); errs.push(...judge(vis, T.poster_check, pg.id, true));
       console.log(`  穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
@@ -117,7 +109,7 @@ async function main() {
     const f = path.join(outDir, pg.id + '.png'); await p.screenshot({ path: f }); await p.close(); files.push(f);
     console.log(`${pg.id} → ${f}  (${C.w * T.dpr}×${C.h * T.dpr})`);
   }
-  fs.writeFileSync(path.join(outDir, 'xiaolvshu.json'), JSON.stringify({ template: T.version, theme, zoom, title: N.copy.title, text: N.copy.text, images: files.map(f => path.basename(f)) }, null, 1));
+  fs.writeFileSync(path.join(outDir, 'xiaolvshu.json'), JSON.stringify({ template: T.version, theme, title: N.copy.title, text: N.copy.text, images: files.map(f => path.basename(f)) }, null, 1));
   // 预览：左边是首图在信息流里的样子，右边是滑着看的全部卡片（按手机上的真实大小缩放）
   const img = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
   const paper = py(path.join(HERE, 'tokens_css.py'), theme, 'paper'), cw = 188, ch = cw * C.h / C.w;

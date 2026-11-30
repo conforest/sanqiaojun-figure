@@ -55,7 +55,7 @@ node scripts/render_cover.js cover-need.json out/ --text 正文.md --title "选�
 先写封面的配图原始需求（2.35:1 和 1:1 各一个，字段同配图节点），再出图；上传图是 3.35:1 横拼（左 2.35:1、右 1:1）。封面字和符号上的字只取正文原话；1:1 只放符号；一张图一个焦点；颜色只来自主题。
 
 ## 小绿书（2026-11-30）
-场景模板 `templates/xiaolvshu.json`，规则见 [docs/xiaolvshu.md](docs/xiaolvshu.md)。一组 3:4 卡片：首图是图文穿插海报，内页一张卡一个判断，图从配图链取，文案从认知链压缩。
+场景模板 `templates/xiaolvshu.json`，规则见 [docs/xiaolvshu.md](docs/xiaolvshu.md)。一组 3:4 卡片：首图是图文穿插海报，内页一张卡一个判断、一种版式（越大越细、只用细线、撑满画布、一处橙色），内容从配图链取，文案从认知链压缩。IP 不做落款，只在右边距留一道很淡的竖排拼音。
 ```
 node scripts/render_xiaolvshu.js xiaolvshu-need.json out/
 ```
