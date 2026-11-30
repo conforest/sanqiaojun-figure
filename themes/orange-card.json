@@ -1,0 +1,101 @@
+{
+ "name": "orange-card",
+ "label": "推文橙 · 黑卡纸（推文原来的橙，去渐变、去发光）",
+ "version": "0.1.0",
+ "_about": "2026-11-30：推文原来那套（近黑底 + 橙色渐变 + 发光）改成印刷版，接上以前推文的辨识度。颜色只在这里。",
+ "color": {
+  "accent": {
+   "hot": "#FF6E2E",
+   "gradient": "linear-gradient(110deg,#FF6E2E,#FF6E2E)",
+   "soft": "rgba(255,110,46,.3)",
+   "ring": "rgba(255,110,46,.55)",
+   "glow": "rgba(255,110,46,.25)",
+   "tint": "#3A1E12"
+  },
+  "on_accent": "#151210",
+  "page": {
+   "ink": "#151210",
+   "paper": "#151210"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#F2ECE4",
+    "--m-sub": "#A69D93",
+    "--m-acc": "#A69D93",
+    "--m-bad": "#A69D93",
+    "--m-dim": "rgba(242,236,228,.4)",
+    "--m-fill": "#1F1B18",
+    "--m-fill2": "#1F1B18",
+    "--m-chipbg": "rgba(242,236,228,.06)",
+    "--m-rule": "rgba(242,236,228,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(242,236,228,.4)",
+    "--m-line": "rgba(242,236,228,.16)",
+    "--m-inv": "#1F1B18"
+   },
+   "paper": {
+    "--m-text": "#F2ECE4",
+    "--m-sub": "#A69D93",
+    "--m-acc": "#A69D93",
+    "--m-bad": "#A69D93",
+    "--m-dim": "rgba(242,236,228,.4)",
+    "--m-fill": "#1F1B18",
+    "--m-fill2": "#1F1B18",
+    "--m-chipbg": "rgba(242,236,228,.06)",
+    "--m-rule": "rgba(242,236,228,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(242,236,228,.4)",
+    "--m-line": "rgba(242,236,228,.16)",
+    "--m-inv": "#1F1B18"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "AI",
+   "工具",
+   "实测",
+   "上手",
+   "开关",
+   "设置",
+   "豆包"
+  ],
+  "mood": "推文原来的橙配黑卡纸，和以前的推文接得上"
+ }
+}

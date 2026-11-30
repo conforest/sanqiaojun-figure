@@ -48,6 +48,7 @@ python3 scripts/palette.py list                                        # 配色�
 | flexoki-paper 暖纸 + 铜橙 | 教程、入门、清单 | 好读的说明书 |
 | flexoki-black 墨底 + 铜橙 | 代码、开发、Agent | 夜里的编辑器 |
 | flexoki-blue 米纸 + 钢笔蓝 | 工具、数据、研究 | 最安静、最理性 |
+| orange-card 黑卡纸 + 推文橙 | AI 工具实测、上手 | 推文原来的橙（去渐变、去发光），接得上以前的推文 |
 
 - 需求单写 `"theme": {"name": "riso", "why": "为什么这篇用它"}`；不写就按标题和正文里的词，从各套的 `palette.fits` 里推荐一套，并打印理由。命令行 `--theme` 优先。
 - Flexoki 三套取自 Steph Ango 的 Flexoki 色板（MIT）：学它的做法（纸底不纯白、墨底不纯黑、每个色压低饱和度），一张图只取纸、墨、一个强调色，不全套搬。
