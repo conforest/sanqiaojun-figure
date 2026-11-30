@@ -190,3 +190,21 @@ def test_effects():
         r = run("node", str(S / "render_poster.js"), "examples/watermark/effects.json", d)
         assert r.returncode == 0 and "✗" not in r.stdout, r.stdout + r.stderr
         assert Image.open(Path(d) / "F11.png").size == (2160, 2700)
+
+
+def test_effects_one_article():
+    """一篇统一：一套配色；海报式只给情绪 / 记忆节点、最多 2 张；配色库主题的信息图叠印刷感样式。"""
+    sys.path.insert(0, str(S)); import effects
+    src = json.loads((ROOT / "examples/watermark/effects.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as d:
+        def plan(c):
+            f = Path(d) / "effects.json"; f.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
+            (Path(d) / "figure_chain.json").write_text((ROOT / "examples/watermark/figure_chain.json").read_text(encoding="utf-8"), encoding="utf-8")
+            return effects.plan(f)[1]
+        bad = json.loads(json.dumps(src)); bad["nodes"]["F06"] = dict(src["nodes"]["F11"], theme="forest")
+        errs = plan(bad)
+        assert any("海报式只给" in e for e in errs) and any("一篇只用一套" in e for e in errs)
+        none = json.loads(json.dumps(src)); none.pop("theme")
+        assert any("顶层要写 theme" in e for e in plan(none))
+    css = (ROOT / "styles/post-print.css").read_text(encoding="utf-8")
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b", css)

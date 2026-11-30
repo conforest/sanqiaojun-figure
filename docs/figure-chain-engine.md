@@ -152,6 +152,12 @@
 - **逐个节点换。** 在这篇的 `effects.json` 里给节点写 `effect`、`theme`（从配色库挑）、`why`（为什么换），海报式再写 `poster` 块（大字、主体、标签、说明，位置单位 u = 画布高 / 100）。样例：[examples/watermark/effects.json](../examples/watermark/effects.json)，F11 从对照表换成海报式，对比 [effects-out/compare.png](../examples/watermark/effects-out/compare.png)。
 - **效果管怎么画，场景管画布。** 海报式在推文里用 `templates/wechat.json` 的 `poster` 画布（1080×1350），在小绿书里用 1080×1440 卡片；字号表和检查标准写在效果里，按场景的显示宽度换算。
 - **自检**：`python3 scripts/effects.py plan effects.json` 查效果在目录里、海报式写了 poster 块和理由、配色在配色库里且守配色规则；出图时再查字号、强调色只有一处、穿插露出比例、底部说明不压字。
+**一篇统一（本人 2026-11-30：「推文里应该统一，一个一种风格颜色就很乱」）**
+- **一篇一套配色。** `effects.json` 顶层写 `theme` 和 `theme_why`，封面、文中配图、小绿书都用它；节点不能另写配色。
+- **文中以信息图为主，海报式最多 2 张，只给情绪类、记忆类节点**（开头定情绪、结尾留记忆）；讲道理、给证据的图用信息图。
+- **信息图跟着配色库走。** 用配色库里的主题出推文配图时，`render.js` 叠一层 `styles/post-print.css`：不发光、不渐变、不圆角卡片、不投影，照片去色，和海报式、小绿书是同一套语言。原来的 orange、teal 主题照旧。
+- 水印篇整篇（孔版双色）：[examples/watermark/unified/whole.png](../examples/watermark/unified/whole.png)。
+
 - 加一种效果 = 在 `effects.yaml` 加一条 + 一个出图入口。
 
 ## 六、推文场景规则（wechat）

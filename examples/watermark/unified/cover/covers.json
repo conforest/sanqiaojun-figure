@@ -1,0 +1,16 @@
+{
+ "template": "cover-v0.4",
+ "theme": "riso",
+ "cover_text": "关了水印，就认不出？",
+ "variants": {
+  "poster": {
+   "label": "D 图文穿插",
+   "feed": "poster-235.png",
+   "share": "poster-1x1.png",
+   "upload": "poster-upload.png",
+   "upload_ratio": "3.349869:1",
+   "pic_crop_235_1": "0_0_0.701481_1",
+   "pic_crop_1_1": "0.701481_0_1_1"
+  }
+ }
+}

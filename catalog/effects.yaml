@@ -2,8 +2,12 @@
 # 每个配图节点默认用「信息图」：按类型走 renderers.yaml（推文配图原来的样子，不变）。
 # 想换效果，在这篇的 effects.json 里给那个节点写 effect，不改配图链、不改正文。
 # 加一种效果 = 在这里加一条 + 一个出图入口。效果管「怎么画」，场景模板（templates/*.json）管画布和手机上的显示大小。
-version: effects-v0.1
+version: effects-v0.2
 default: 信息图
+# 一篇统一（本人 2026-11-30：「推文里应该统一，一个一种风格颜色就很乱」）：
+#   1. 一篇一套配色：effects.json 顶层写 theme（从配色库挑），封面、文中配图、小绿书都用它；节点不能另写配色
+#   2. 文中以信息图为主；海报式只给情绪类、记忆类节点（开头定情绪、结尾留记忆），一篇最多 2 张
+article: {one_theme: true, poster_need_types: [情绪, 记忆], poster_max: 2}
 effects:
   信息图:
     desc: 推文配图原来的样子：流程、对照、界面、架构、数字，按类型选组件
