@@ -3,6 +3,7 @@
 
   python3 plan_images.py plan  <outline.json> [techniques.json] -o images.json   按图需度选图，打印评分表（规则 docs/figure-need.md）
   python3 plan_images.py check <outline.json> images.json
+  python3 plan_images.py vote  <outline.json> shapes-1.json shapes-2.json shapes-3.json -o outline.voted.json   三份独立标注投票
   python3 plan_images.py slots images.json        打印每个配图位的注释行，交给写作照抄进稿子
 配图在认知链（大纲）定稿时就规划好：每张图记下它在哪一拍（node.beat）、解决读者哪个卡点（stuck，取这一拍 closes 的 gap）、
 图片文件出在哪（slot，默认 figures/<id>.png）。写作照 slots 的注释行留位，出图照 images.json 画到 slot，两边并行，
@@ -35,6 +36,32 @@ SEEN = ("验证", "说明性示例")            # 这些 support 类型 = 读者
 NEAR, RUN, MAX_SAME = 2, 3, 2            # 同类相隔 < 2 节点算连着；> 3 个节点没图就补；同类最多 2 张
 
 
+UI_CUE = re.compile("打开|点开|找到|进入|页面|界面|屏幕")   # 界面图的硬条件：这一拍明确让读者去看某个屏幕
+
+
+def cue(sh, text):
+    """文字线索校正形状（盲测后加）：没有看屏幕的动作就不是界面图；有就一定是界面图。"""
+    sh = sh or {"kind": "none"}
+    has = bool(UI_CUE.search(text))
+    if sh.get("kind") == "ui" and not has:
+        return {"kind": "none", "was": "ui"}
+    if has and sh.get("kind") not in ("ui", None):
+        return dict(sh, kind="ui", elems=[e.split(":")[-1] for e in sh.get("elems", [])], see=True, was=sh.get("kind"))
+    return sh
+
+
+def vote(outline, shape_sets):
+    """几份独立标注投票：每拍取多数的形状；同形状里取载荷居中的那份。"""
+    from collections import Counter
+    for n, nd in outline["nodes"].items():
+        for b in nd["beats"]:
+            c = [cue(s.get(n, {}).get(b["id"]), b["text"]) for s in shape_sets]
+            k = Counter(x.get("kind", "none") for x in c).most_common(1)[0][0]
+            same = sorted([x for x in c if x.get("kind", "none") == k], key=load)
+            b["shape"] = same[len(same) // 2]
+    return outline
+
+
 def load(sh):
     """图里要同时摆出几格（docs/figure-need.md 第三节）。"""
     k, e, r = sh.get("kind", "none"), len(sh.get("elems", [])), len(sh.get("rels", []))
@@ -47,7 +74,7 @@ def load(sh):
 
 
 def need(outline, node, b):
-    sh = b.get("shape") or {"kind": "none"}
+    sh = b["shape"] = cue(b.get("shape"), b["text"])
     ld = load(sh)
     S = 0 if sh.get("kind", "none") == "none" else (0 if ld <= 3 else 1 if ld <= 5 else 2 if ld <= 8 else 3)
     gap = next((g for g in outline["nodes"][node].get("gaps", []) if g["id"] == b.get("closes")), {})
@@ -83,7 +110,7 @@ def plan(outline, tech=None):
         seq = sorted(chosen.values(), key=lambda r: r["idx"])
         for a, b in zip(seq, seq[1:]):
             if a["kind"] == b["kind"] and b["idx"] - a["idx"] < NEAR:
-                return min((a, b), key=lambda r: (r["need"], -r["idx"])), "同类连着"
+                return min((a, b), key=lambda r: (r["need"], r["S"], r["G"], r["E"], -r["idx"])), "同类连着"
         for k in {r["kind"] for r in seq}:
             same = [r for r in seq if r["kind"] == k]
             if len(same) > MAX_SAME:
@@ -232,6 +259,11 @@ def slots(doc):
 
 def main():
     a = sys.argv[1:]
+    if a[0] == "vote":                        # plan_images.py vote outline.json shapes-1.json shapes-2.json shapes-3.json -o outline.voted.json
+        o = vote(json.loads(Path(a[1]).read_text(encoding="utf-8")),
+                 [json.loads(Path(f).read_text(encoding="utf-8")) for f in a[2:a.index("-o")]])
+        Path(a[a.index("-o") + 1]).write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
+        return
     if a[0] == "slots":
         for i, line in slots(json.loads(Path(a[1]).read_text(encoding="utf-8"))):
             print(f"# {i['id']} 放在 {i['node']}.{i['beat']} 这一拍之后（解决：{i.get('stuck') or '—'}）\n{line}")
