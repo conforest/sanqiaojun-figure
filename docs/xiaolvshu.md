@@ -50,6 +50,9 @@ python3 scripts/palette.py list                                        # 配色�
 | flexoki-blue 米纸 + 钢笔蓝 | 工具、数据、研究 | 最安静、最理性 |
 | orange-card 黑卡纸 + 推文橙 | AI 工具实测、上手 | 推文原来的橙（去渐变、去发光），接得上以前的推文 |
 | orange-paper 白卡纸 + 推文橙 | 教程、实测、步骤 | 黑卡纸的反色，推文第一版的浅底黑橙改成印刷版；同一个橙，一明一暗 |
+| blue-red 蓝底白字 + 红线 | 设计、趋势、观点 | 满版克莱因蓝，最像杂志海报（取自本人给的参考海报） |
+| forest-lime 墨绿 + 米白 + 青柠 | 效率、节奏、反内卷 | 深林绿压住情绪，青柠一点提神 |
+| burgundy-gold 酒红 + 米白 + 古金 | 时间、价值、长期 | 有分量，讲价值、讲长期 |
 
 - **配色家族（本人 2026-11-30：「推文用浅色，小绿书用黑色，整体看还是一套」）**：同一个强调色的明、暗两套算一个家族，比如推文橙 = 白卡纸 `orange-paper` + 黑卡纸 `orange-card`，Flexoki 铜橙 = 纸 + 墨。一篇只用一个家族；各场景各挑明暗（默认推文、封面用浅，小绿书用深），**明暗可以换，强调色不能换**。写在这篇的 `effects.json`：`"palette": {"family": "推文橙", "wechat": "light", "cover": "light", "xiaolvshu": "dark", "why": "…"}`；小绿书需求单写 `"theme": {"from": "effects.json"}` 就跟着走。`render.js`、`render_cover.js` 的 `--theme` 也可以直接给 effects.json。只有一档的配色（孔版双色、墨绿杏橙……）全篇同一个。
 - 也可以不走家族，需求单直接写 `"theme": {"name": "riso", "why": "为什么这篇用它"}`；不写就按标题和正文里的词，从各套的 `palette.fits` 里推荐一套，并打印理由。命令行 `--theme` 优先。
