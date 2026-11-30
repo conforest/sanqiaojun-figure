@@ -1,6 +1,7 @@
-// 推文封面：node scripts/render_cover.js cover.json outDir [--theme orange] [--variant metaphor] [--text 正文.md] [--title 标题]
+// 推文封面：node scripts/render_cover.js cover-need.json outDir [--theme orange] [--variant metaphor] [--text 正文.md] [--title 标题]
 // 场景模板 templates/cover.json 定画布和字号规则；颜色只来自 themes/*.json；样式 styles/cover.css 只用变量。
-// 每个方案出三样：<方案>-235.png（2.35:1 主图）、<方案>-1x1.png（1:1 分享图）、<方案>-upload.png（两张拼成一张，公众号只收一张封面时上传它，裁剪框写在 covers.json）。
+// 输入是封面的配图原始需求（cover-need.json，C1 = 2.35:1、C2 = 1:1，两个独立需求），字段同配图节点；本脚本是能读这份需求的一个作图 skill。
+// 每个方案出三样：<方案>-235.png、<方案>-1x1.png、<方案>-upload.png（3.35:1 横拼：左 2.35:1、右 1:1，公众号「编辑封面」里各框各的，裁剪框写在 covers.json）。
 // 另出 preview.png：三个方案按手机上的真实显示大小摆在一起，给本人挑。
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
 const HERE = __dirname, ROOT = path.join(HERE, '..');
@@ -17,6 +18,28 @@ function lines(t, max) {
 }
 const hot = (t, f) => f && t.includes(f) ? esc(t).replace(esc(f), `<span class="c-hot focus">${esc(f)}</span>`) : esc(t);
 
+// 需求 → 作图参数：只取需求里写明的元素，不新写字
+function fromNeed(N) {
+  const node = slot => N.nodes.find(n => n.slot === slot), el = (n, k) => n && n.elements.find(e => e.key === k);
+  const F = node('feed'), S = node('share'), t = el(F, 'title'), off = el(F, 'off'), on = el(F, 'on');
+  return {
+    cover_text: t.content, focus: t.focus_word, eyebrow: el(F, 'eyebrow')?.content,
+    share_text: (S?.elements || []).filter(e => e.role === 'text').map(e => e.content),
+    metaphor: { off: { name: off.content, state: off.state }, on: { name: on.content, state: on.state, readout: on.readout } },
+    layers: { off: { name: off.literal, state: off.state, mark: off.mark }, on: { name: on.literal, state: on.literal_state || on.state, readout: on.readout } },
+  };
+}
+function checkNeed(N) {   // 需求层自检：两个槽位都在、每个元素有出处、每个槽位只有一个焦点
+  const e = [];
+  for (const slot of ['feed', 'share']) {
+    const n = N.nodes.find(x => x.slot === slot);
+    if (!n) { e.push(`缺 ${slot} 的需求`); continue; }
+    for (const k of ['reader_before', 'after_seeing', 'need_type', 'must_see']) if (!n.need?.[k]) e.push(`${n.fid} 缺 need.${k}`);
+    n.elements.forEach(x => { if (!x.source?.length) e.push(`${n.fid} 元素「${x.content}」没写出处`); });
+    const f = n.elements.filter(x => x.emphasis === '焦点').length; if (f !== 1) e.push(`${n.fid} 焦点应只有 1 个，现在 ${f} 个`);
+  }
+  return e;
+}
 const LAMP = `<svg class="c-lamp" viewBox="0 0 60 64" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 0v20" stroke="currentColor"/><path class="shade" d="M14 46 Q14 22 30 22 Q46 22 46 46 Z"/><circle class="bulb" cx="30" cy="50" r="9"/></svg>`;
 const VIS = {
   lamp_meter: (c, labels) => `<div><div class="c-pair">
@@ -39,7 +62,7 @@ function page(T, c, v, kind, vars) {
   if (kind === 'feed') {
     const text = `<div>${c.eyebrow ? `<div class="c-eyebrow">${esc(c.eyebrow)}</div>` : ''}${title}</div>`;
     body = V.visual === 'question' ? text : text + VIS[V.visual](c, true);
-  } else body = V.share === 'title' ? title : VIS[V.visual](c, false);
+  } else body = VIS[V.share](c, false);   // 1:1 按 C2 需求：只放符号
   const cls = kind === 'feed' ? `c-feed${V.visual === 'question' ? ' c-solo' : ''}` : 'c-share';
   return `<html><head><meta charset="utf-8"><style>${vars}</style></head><body class="${cls}"><div class="c-wrap">${body}</div></body></html>`;
 }
@@ -53,13 +76,14 @@ function sizeVars(T, kind) {
 
 async function main() {
   const a = process.argv.slice(2), theme = opt(a, '--theme', 'orange'), only = opt(a, '--variant', null), textFile = opt(a, '--text', null), artTitle = opt(a, '--title', '');
-  const [specFile, outDir] = a, c = JSON.parse(fs.readFileSync(specFile, 'utf8')), T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'cover.json'), 'utf8'));
-  const errs = [];
+  const [specFile, outDir] = a, N = JSON.parse(fs.readFileSync(specFile, 'utf8')), c = fromNeed(N), T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'cover.json'), 'utf8'));
+  const errs = checkNeed(N);
+  if (c.share_text.length) errs.push('1:1 的需求里有文字元素：56pt 下读不出，标题已在卡片上');
   // 文字检查：封面字字数；所有上图的字都是正文原话（叫法一致，D9）
   if ([...c.cover_text].length > T.text.cover_text_max) errs.push(`封面字 ${[...c.cover_text].length} 字，超过 ${T.text.cover_text_max}`);
   if (textFile) {
     const text = norm(fs.readFileSync(textFile, 'utf8'));
-    const words = [c.cover_text, c.focus, c.metaphor?.off.name, c.metaphor?.off.state, c.metaphor?.on.name, c.metaphor?.on.state, c.metaphor?.on.readout, c.layers?.off.name, c.layers?.off.state, c.layers?.off.mark, c.layers?.on.name, c.layers?.on.state].filter(Boolean);
+    const words = N.nodes.flatMap(n => n.elements.filter(x => x.key !== 'eyebrow').flatMap(x => x.role === 'relation' ? [] : [x.content, x.focus_word, x.literal, x.state, x.literal_state, x.mark, x.readout])).filter(Boolean);
     for (const w of words) if (!text.includes(norm(w))) errs.push(`「${w}」正文里没有，图和正文叫法要一致`);
   }
   const css = fs.readFileSync(path.join(ROOT, 'styles', 'cover.css'), 'utf8');
@@ -77,7 +101,7 @@ async function main() {
         const W = innerWidth, H = innerHeight, all = [...document.querySelectorAll('.c-wrap *')];
         const small = feed ? all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < minPx).map(e => e.textContent.trim().slice(0, 10)) : [];
         const bad = r => r.width && (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1);
-        const out = all.filter(e => { if (bad(e.getBoundingClientRect())) return true; const t = [...e.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (!t) return false; const R = document.createRange(); R.selectNodeContents(t); return bad(R.getBoundingClientRect()); }).map(e => e.className || e.textContent.trim().slice(0, 8));
+        const out = all.filter(e => !e.closest('.c-photo')).filter(e => { if (bad(e.getBoundingClientRect())) return true; const t = [...e.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (!t) return false; const R = document.createRange(); R.selectNodeContents(t); return bad(R.getBoundingClientRect()); }).map(e => e.className || e.textContent.trim().slice(0, 8));
         return { small, out, focus: document.querySelectorAll('.focus').length };
       }, { minPx: sz.minPx, feed: kind === 'feed' });
       if (qa.small.length) errs.push(`${v}-${kind} 字太小（手机上 < ${T.min_pt}pt）：${qa.small.join(' / ')}`);
@@ -87,15 +111,15 @@ async function main() {
       await p.screenshot({ path: f }); await p.close(); files[kind] = f;
       console.log(`${v} ${kind} → ${f}  (${C.w * T.dpr}×${C.h * T.dpr})`);
     }
-    // 上传用拼图：上 2.35:1、下 1:1 居中，裁剪框按比例写进 covers.json（公众号接口 pic_crop_235_1 / pic_crop_1_1）
-    const F = T.canvas.feed, S = T.canvas.share, H = F.h + S.h, x0 = (F.w - S.w) / 2;
-    const p = await b.newPage({ viewport: { width: F.w, height: H }, deviceScaleFactor: T.dpr });
+    // 上传用拼图 3.35:1：左 2.35:1、右 1:1，两块各自设计，公众号「编辑封面」里分别框选（接口裁剪框 pic_crop_235_1 / pic_crop_1_1）
+    const F = T.canvas.feed, S = T.canvas.share, W = F.w + S.w;
+    const p = await b.newPage({ viewport: { width: W, height: F.h }, deviceScaleFactor: T.dpr });
     const img = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
-    await p.setContent(`<html><head><style>${colors}body{margin:0;background:var(--page)}img{display:block}</style></head><body><img src="${img(files.feed)}" width="${F.w}" height="${F.h}"><img src="${img(files.share)}" width="${S.w}" height="${S.h}" style="margin-left:${x0}px"></body></html>`);
+    await p.setContent(`<html><head><style>body{margin:0;display:flex}img{display:block}</style></head><body><img src="${img(files.feed)}" width="${F.w}" height="${F.h}"><img src="${img(files.share)}" width="${S.w}" height="${S.h}"></body></html>`);
     const up = path.join(outDir, `${v}-upload.png`); await p.screenshot({ path: up }); await p.close();
     const r6 = n => +n.toFixed(6);
-    meta[v] = { label: T.variants[v].label, feed: path.basename(files.feed), share: path.basename(files.share), upload: path.basename(up),
-      pic_crop_235_1: `0_0_1_${r6(F.h / H)}`, pic_crop_1_1: `${r6(x0 / F.w)}_${r6(F.h / H)}_${r6((x0 + S.w) / F.w)}_1` };
+    meta[v] = { label: T.variants[v].label, feed: path.basename(files.feed), share: path.basename(files.share), upload: path.basename(up), upload_ratio: `${r6(W / F.h)}:1`,
+      pic_crop_235_1: `0_0_${r6(F.w / W)}_1`, pic_crop_1_1: `${r6(F.w / W)}_0_1_1` };
   }
   fs.writeFileSync(path.join(outDir, 'covers.json'), JSON.stringify({ template: T.version, theme, cover_text: c.cover_text, variants: meta }, null, 1));
   // 预览：按手机上的真实显示大小（2.35:1 宽 343pt，1:1 宽 56pt）摆出信息流卡片和转发卡片

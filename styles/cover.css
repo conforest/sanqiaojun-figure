@@ -48,3 +48,5 @@ body:before{content:"";position:absolute;right:-18%;top:-60%;width:80%;height:15
 .c-file .bars i:nth-child(2){width:70%}.c-file .bars i:nth-child(3){width:84%}
 .c-file .v{font-size:calc(var(--u) * 7.2);color:var(--hot);font-weight:900;letter-spacing:.08em}
 .c-legend{display:flex;flex-direction:column;gap:calc(var(--u) * 1.6);margin-top:calc(var(--u) * 3.6)}
+/* 1:1 只放符号：符号放大到占满方块（--u 按画布高 / 72 算） */
+.c-share{--u:calc(var(--H) / 82)}

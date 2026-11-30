@@ -129,10 +129,11 @@ def test_cover_scene():
     css = (ROOT / "styles/cover.css").read_text(encoding="utf-8")
     assert not re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", css)
     with tempfile.TemporaryDirectory() as d:
-        r = run("node", str(S / "render_cover.js"), "examples/watermark/cover.json", d)
+        r = run("node", str(S / "render_cover.js"), "examples/watermark/cover-need.json", d)
         assert r.returncode == 0 and "✗" not in r.stdout, r.stdout + r.stderr
         meta = json.loads((Path(d) / "covers.json").read_text(encoding="utf-8"))
         assert set(meta["variants"]) == {"type", "metaphor", "layers"}
         for v in meta["variants"].values():
             assert Image.open(Path(d) / v["feed"]).size == (1800, 766)
-            assert Image.open(Path(d) / v["share"]).size == (1000, 1000)
+            assert Image.open(Path(d) / v["share"]).size == (766, 766)
+            assert Image.open(Path(d) / v["upload"]).size == (2566, 766)          # 3.35:1 横拼

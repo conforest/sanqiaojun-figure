@@ -48,11 +48,11 @@ python3 scripts/insert_images.py article.md images.json out -o article.with-imag
 之后交给公众号排版（wechat-post-skill 的 build_post.py），它认 Markdown 图片行。
 
 ## 推文封面（2026-11-30）
-场景模板 `templates/cover.json`，规则见 [docs/cover.md](docs/cover.md)。一条命令出 2.35:1 主图、1:1 分享图、上传拼图和三个方案的手机预览：
+场景模板 `templates/cover.json`，规则见 [docs/cover.md](docs/cover.md)。一条命令出 2.35:1 主图、1:1 分享图、3.35:1 上传图和三个方案的手机预览：
 ```
-node scripts/render_cover.js cover.json out/ --text 正文.md --title "选用的标题"
+node scripts/render_cover.js cover-need.json out/ --text 正文.md --title "选用的标题"
 ```
-封面字和符号上的字只取正文原话；1:1 只放符号；一张图一个焦点；颜色只来自主题。
+先写封面的配图原始需求（2.35:1 和 1:1 各一个，字段同配图节点），再出图；上传图是 3.35:1 横拼（左 2.35:1、右 1:1）。封面字和符号上的字只取正文原话；1:1 只放符号；一张图一个焦点；颜色只来自主题。
 
 ## 五种图（image_types.yaml）
 | type | 图 | 默认由什么触发 | 手机上的取舍 |

@@ -1,5 +1,5 @@
 {
- "template": "cover-v0.1",
+ "template": "cover-v0.2",
  "theme": "orange",
  "cover_text": "关了水印，就认不出？",
  "variants": {
@@ -8,24 +8,27 @@
    "feed": "type-235.png",
    "share": "type-1x1.png",
    "upload": "type-upload.png",
-   "pic_crop_235_1": "0_0_1_0.433749",
-   "pic_crop_1_1": "0.222222_0.433749_0.777778_1"
+   "upload_ratio": "3.349869:1",
+   "pic_crop_235_1": "0_0_0.701481_1",
+   "pic_crop_1_1": "0.701481_0_1_1"
   },
   "metaphor": {
    "label": "B 招牌比喻",
    "feed": "metaphor-235.png",
    "share": "metaphor-1x1.png",
    "upload": "metaphor-upload.png",
-   "pic_crop_235_1": "0_0_1_0.433749",
-   "pic_crop_1_1": "0.222222_0.433749_0.777778_1"
+   "upload_ratio": "3.349869:1",
+   "pic_crop_235_1": "0_0_0.701481_1",
+   "pic_crop_1_1": "0.701481_0_1_1"
   },
   "layers": {
    "label": "C 两层标识",
    "feed": "layers-235.png",
    "share": "layers-1x1.png",
    "upload": "layers-upload.png",
-   "pic_crop_235_1": "0_0_1_0.433749",
-   "pic_crop_1_1": "0.222222_0.433749_0.777778_1"
+   "upload_ratio": "3.349869:1",
+   "pic_crop_235_1": "0_0_0.701481_1",
+   "pic_crop_1_1": "0.701481_0_1_1"
   }
  }
 }
