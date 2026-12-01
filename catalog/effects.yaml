@@ -10,7 +10,8 @@ default: 信息图
 article: {one_theme: true, poster_need_types: [情绪, 记忆], poster_max: 2}
 # 自动选（scripts/auto_style.py，2026-11-30 本人：「该选什么作图、什么配色，都让规则自动判断、执行，持续迭代」）
 auto:
-  version: auto-v0.2
+  version: auto-v0.3
+  default_effect: 海报式   # 本人 2026-12-01：以后都走海报式一个入口；需求是什么图（type）就出什么版式，不再按节点挑风格
   palette_score: {per_word_cap: 3, title_bonus: 2}   # 家族得分 = Σ 每个「适合的选题」词在正文出现次数（封顶 3）+ 标题里出现再加 2
   tones: {wechat: light, cover: light, xiaolvshu: dark}   # 推文、封面长读用浅；小绿书在信息流里抢眼用深
   poster: {opening: 情绪, closing: 记忆}   # 推文选中的图里：第一张是情绪类 → 海报式；最后一张是记忆类 → 海报式；其余信息图
@@ -26,10 +27,10 @@ effects:
     entry: scripts/render.js
     by_form: true            # 组件按节点的 form 从 renderers.yaml 取
   海报式:
-    desc: 一个巨型字 + 一个去色实物主体穿插 + 一处强调色 + 底部一段原话说明；像一张海报
+    desc: 海报语言（巨型字、颗粒纸感、细线、一处强调色、背景 IP 大字）。写了 poster 块 = 海报版（大字 + 去色实物主体穿插）；没写 = 信息版（按配图规格的 type 出流程、对照、界面、架构、导图）
     skill: sanqiaojun-figure
     entry: scripts/render_poster.js
-    needs: [poster]          # 节点要写 poster 块：大字、主体、标签、说明（位置单位 u = 画布高 / 100）
+    needs: [poster]          # 海报版要写 poster 块：大字、主体、标签、说明（位置单位 u = 画布高 / 100）；信息版不用，配图规格就够
     palette: true            # 配色只能从配色库挑（scripts/palette.py），theme 必写
     canvas: poster           # 用场景模板里名叫 poster 的画布
     read_pt: {mid: 17, lead: 16, body: 14, meta: 9}

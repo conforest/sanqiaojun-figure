@@ -247,3 +247,17 @@ def test_auto_poster():
     # 同一篇里用过的大字、主体不再用
     c2, subj2, ch2, *_ = auto_poster.core(ROOT / "examples/watermark", "F11", used_glyphs=["字"], used_subjects=["phone"])
     assert subj2 != "phone" and ch2 != "字"
+
+
+def test_poster_info(tmp_path):
+    """海报式 · 信息版（2026-12-01）：没写 poster 块的节点，按配图规格的 type 出（这里是对照表），自检全过；全篇 default 海报式时 plan 也认。"""
+    import subprocess
+    C = json.loads((ROOT / "examples/watermark/effects.json").read_text(encoding="utf-8")); C["default"] = "海报式"
+    f = ROOT / "examples/watermark/.test-info.json"; f.write_text(json.dumps(C, ensure_ascii=False), encoding="utf-8")
+    try:
+        plan = subprocess.run([sys.executable, str(S / "effects.py"), "plan", str(f)], capture_output=True, text=True)
+        assert plan.returncode == 0 and "F06  海报式·信息版" in plan.stdout, plan.stdout
+        r = subprocess.run(["node", str(S / "render_poster.js"), str(f), str(tmp_path), "--only", "F06"], capture_output=True, text=True, cwd=ROOT)
+        assert r.returncode == 0 and "信息版（compare）" in r.stdout, r.stdout + r.stderr
+    finally:
+        f.unlink()

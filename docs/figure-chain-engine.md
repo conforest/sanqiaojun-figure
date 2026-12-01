@@ -176,6 +176,11 @@ python3 scripts/auto_style.py record effects.auto.json effects.json   # 定稿�
   - 说明：标题、眉题、每行「主语，结论。」都取配图规格原话；超过 3 行两条并一行。
   - 版面：`catalog/poster_layouts.yaml` 里 6 个版面都来自已通过的海报（F11、小绿书 X4–X9）。先试和主体形状（竖长 / 横宽 / 方）对得上的，逐个真出图跑自检（大字露出 ≥ 70%、主体露出 ≥ 85%、说明不压大字 / 标签 / 主体、不出画布、IP 水印），只是大字压说明就把字缩到 0.85、0.72 再试；第一个全过的用，理由写进 effects.auto.json 的 layout_why。
   - 水印篇回归：F11 自动挑的主体（手机）、大字（字）、版面（左字右机）和定稿一致；标签自动是「画面上那行字」，定稿是「AI 生成」（记成案例）。
+- 全篇海报式（auto-v0.3，本人 2026-12-01：「以后调用都是同一个 skill，需要的图什么都能稳定做出来」）：
+  - 不再按节点挑风格。`effects.yaml` 的 `auto.default_effect: 海报式`，每张配图都走 `render_poster.js` 一个入口。
+  - 写了 poster 块的是海报版（大字 + 实物主体穿插，情绪 / 记忆节点，最多 2 张）；没写的是信息版（`scripts/poster_info.js` + `styles/poster_info.css`）：配图规格的 type 是什么（流程、对照、界面、架构、导图）就出什么，外面套同一套海报语言（眉题、出血大字、颗粒、细线、背景 IP 大字），大字自动挑（`auto_poster.py info`）。
+  - 信息版自检：字号、只有一处强调色（图里有焦点时结论的 [ ] 改成加粗下划线）、大字不压字、IP 水印。4:5 起，内容多就往下长，不缩字。
+  - 原来的信息图（render.js，推文橙）保留，effects.json 顶层 `default: 信息图` 就回到原来的出法。
 - 持续迭代（第三步）：
   1. 每篇定稿后 `python3 scripts/auto_style.py record effects.auto.json effects.json`：自动和定稿不一样的地方（配色、明暗、效果、海报的主体 / 大字 / 标签 / 眉题 / 标题）记进 `catalog/auto_cases.jsonl`，带当时的规则版本。
   2. 案例攒到同一类出现两三次，再改规则（effects.yaml 的 auto 段、subjects.yaml、poster_layouts.yaml），升版本号。一次只改一类，不为一个案例改。

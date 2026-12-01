@@ -60,7 +60,7 @@ def plan(art, picks_file=None, fresh=False):
             else: o["poster_pending"] = "待排版（第二步：自动排海报式版面）"
             nodes[f] = o
     return {"_about": f"自动生成（{AUTO['version']}，{datetime.date.today()}）：配色家族、各场景明暗、每个配图节点的效果都由规则算出，理由写在 why。没写的节点用默认效果「信息图」。",
-            "scene": "wechat", "figure_chain": "figure_chain.json", "palette": pal, "nodes": nodes,
+            "scene": "wechat", "figure_chain": "figure_chain.json", "palette": pal, "default": AUTO.get("default_effect", "信息图"), "nodes": nodes,
             "_score": [{"family": f, "score": s} for s, f, _ in rows[:5]], "_picked": seq}
 
 
@@ -84,12 +84,13 @@ def run(art, out, fresh=False):
         bad = [l for l in res.stdout.splitlines() if l.startswith("✗")]; errs.extend(f"{label}：{l[2:]}" for l in bad)
         log.append(f"{label}：{'自检通过' if res.returncode == 0 and not bad else f'{len(bad)} 项不过'}")
     if (art / "cover-need.json").exists(): go(f"封面（{th['cover']}）", node(HERE / "render_cover.js", art / "cover-need.json", out / "cover", "--theme", th["cover"], "--variant", "poster"))
-    if (art / "figure-specs.json").exists():
+    allp = r["default"] == "海报式"   # 全篇海报式：信息图那几种也由海报式（信息版）出，不再走 render.js
+    if (art / "figure-specs.json").exists() and not allp:
         specs = json.loads((art / "figure-specs.json").read_text(encoding="utf-8")); poster = set(r["nodes"])
         info = out / "specs-info.json"; info.write_text(json.dumps([{"id": k, **v} for k, v in specs.items() if k not in poster], ensure_ascii=False), encoding="utf-8")
         go(f"推文信息图（{th['wechat']}）", node(HERE / "render.js", info, out / "figures", "--theme", th["wechat"]))
     ready = {k: v for k, v in r["nodes"].items() if "poster" in v}
-    if ready:
+    if ready or allp:
         e2 = art / ".effects.auto.tmp.json"; e2.write_text(json.dumps({**r, "nodes": ready}, ensure_ascii=False), encoding="utf-8")
         go(f"推文海报式（{th['wechat']}）", node(HERE / "render_poster.js", e2, out / "figures")); e2.unlink()
     for k, v in r["nodes"].items():

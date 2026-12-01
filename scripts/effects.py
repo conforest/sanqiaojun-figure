@@ -3,7 +3,9 @@
 python3 scripts/effects.py list                         列出作图效果目录（catalog/effects.yaml）
 python3 scripts/effects.py plan <文章目录>/effects.json   每个配图节点用什么效果、哪个入口出图，并自检
 
-自检：效果在目录里；节点在配图链里；一篇一套配色（顶层 theme，在配色库里、守配色规则）；海报式要写 poster 块和为什么换，只用在情绪 / 记忆节点，最多 2 张。
+自检：效果在目录里；节点在配图链里；一篇一套配色（顶层 theme，在配色库里、守配色规则）。
+海报式两种出法：写了 poster 块的是「海报版」（大字 + 实物主体），只用在情绪 / 记忆节点、最多 2 张、要写为什么；
+没写 poster 块的是「信息版」（按配图规格的 type 出流程、对照、界面、架构、导图），任何节点都能用。顶层 default: 海报式 = 全篇都用海报式。
 """
 import json, sys, pathlib, yaml
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent
@@ -32,19 +34,22 @@ def plan(path):
             if not why: errs.append("配色没写为什么这篇用它（palette.why 或 theme_why）")
         for k, o in over.items():
             if o.get("theme") and o["theme"] != theme: errs.append(f"{k} 另写了配色 {o['theme']}，一篇只用一套（{theme}）")
-    posters = [k for k, o in over.items() if o.get("effect") == "海报式"]
+    posters = [k for k, o in over.items() if o.get("effect") == "海报式" and o.get("poster")]   # 只数海报版
+    sf = base / C.get("specs", "figure-specs.json"); specs = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
     if len(posters) > A.get("poster_max", 99): errs.append(f"海报式用了 {len(posters)} 张（{'、'.join(posters)}），一篇最多 {A['poster_max']} 张")
     for k in over:
         if not any(n.get("fid") == k for n in chain): errs.append(f"{k} 不在配图链里")
     for n in chain:
-        fid = n.get("fid"); o = over.get(fid, {}); eff = o.get("effect", CAT["default"]); E = CAT["effects"].get(eff)
+        fid = n.get("fid"); o = over.get(fid, {}); eff = o.get("effect", C.get("default", CAT["default"])); E = CAT["effects"].get(eff)
         if E is None: errs.append(f"{fid} 的作图效果「{eff}」不在目录里"); continue
         if E.get("by_form"):
             r = REND.get(n["form"]["suggest"], {}); comp = r.get("component") if r.get("ready") else None
             rows.append({"fid": fid, "effect": eff, "entry": E["entry"], "how": (comp or "暂不能出图") + (f" · {theme}" if comp and theme else "")})
             continue
-        for need in E.get("needs", []):
-            if need not in o: errs.append(f"{fid} 用「{eff}」要写 {need} 块")
+        if eff == "海报式" and not o.get("poster"):   # 信息版：按配图规格出，不限节点类型
+            if fid in specs: rows.append({"fid": fid, "effect": "海报式·信息版", "entry": E["entry"], "how": f"{specs[fid]['type']} · {theme or ''}"})
+            elif fid in over: errs.append(f"{fid} 用海报式，但既没写 poster 块，也没有配图规格（{sf.name}）")
+            continue
         nt = n["need"]["need_type"]
         if eff == "海报式" and A.get("poster_need_types") and nt not in A["poster_need_types"]:
             errs.append(f"{fid} 是{nt}类节点，海报式只给{'、'.join(A['poster_need_types'])}类；讲道理、给证据的图用信息图")
