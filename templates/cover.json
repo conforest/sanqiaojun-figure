@@ -1,0 +1,26 @@
+{
+ "version": "cover-v0.4",
+ "_about": "推文封面场景模板。只放画布、显示尺寸、字号规则和版式参数，不放颜色（颜色在 themes/*.json）。所有字号从「封面在手机上实际显示多大」倒推，改数字要升版本。",
+ "surface": "ink",
+ "dpr": 2,
+ "canvas": {
+  "feed": {"label": "2.35:1 主图（信息流、文章顶部）", "w": 900, "h": 383, "view_pt": 343},
+  "share": {"label": "1:1 分享小图（转发卡片、公众号主页）", "w": 383, "h": 383, "view_pt": 56}
+ },
+ "read_pt": {"title": 24, "lead": 15, "label": 12.5, "eyebrow": 10},
+ "min_pt": 10,
+ "pad_ratio": {"x": 0.065, "y": 0.11},
+ "text": {
+  "cover_text_max": 12,
+  "lines_max": 2,
+  "share_text": "1:1 在手机上只有约 56pt 宽，字到这里只剩 5pt 左右，读不出，标题也已经写在卡片上；所以 1:1 只放符号"
+ },
+ "upload": "3.35:1 横拼：左 2.35:1、右 1:1，宽 = 900 + 383，高 383",
+ "poster_check": {"_about": "穿插检查：穿插是手段，字和主体都要认得出；2.35:1 要两向穿插（主体挡字、字压主体各至少一处，露出比例低于 touch 才算挡到）", "glyph_min": 0.7, "subject_min": 0.85, "touch": 0.97},
+ "variants": {
+  "type":     {"label": "A 一句话",   "visual": "question", "share": "lamp_meter"},
+  "metaphor": {"label": "B 招牌比喻", "visual": "lamp_meter", "share": "lamp_meter"},
+  "layers":   {"label": "C 两层标识", "visual": "image_layers", "share": "image_layers"},
+  "poster":   {"label": "D 图文穿插", "visual": "poster", "share": "poster", "surface": "paper"}
+ }
+}

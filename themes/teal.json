@@ -78,6 +78,7 @@
  },
  "font": {
   "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
   "brand_serif": "Newsreader,Georgia,serif"
  },
  "brand": {

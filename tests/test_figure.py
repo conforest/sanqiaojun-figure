@@ -122,3 +122,18 @@ def test_wechat_v2_frozen_picks():
     fc, chain, outline = (json.load(open(d / x)) for x in ("figure_chain.json", "chain.json", "outline.json"))
     sc = yaml.safe_load(open(ROOT / "scenes/wechat-v2.yaml"))
     assert scene_pick.pick(fc, chain, outline, sc)["picked"] == ["F03", "F04", "F06", "F08", "F11"]
+
+
+def test_cover_scene():
+    """封面场景：三个方案都出得来、自检通过、尺寸对；样式只用变量。"""
+    css = (ROOT / "styles/cover.css").read_text(encoding="utf-8")
+    assert not re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", css)
+    with tempfile.TemporaryDirectory() as d:
+        r = run("node", str(S / "render_cover.js"), "examples/watermark/cover-need.json", d)
+        assert r.returncode == 0 and "✗" not in r.stdout, r.stdout + r.stderr
+        meta = json.loads((Path(d) / "covers.json").read_text(encoding="utf-8"))
+        assert set(meta["variants"]) == {"type", "metaphor", "layers", "poster"}
+        for v in meta["variants"].values():
+            assert Image.open(Path(d) / v["feed"]).size == (1800, 766)
+            assert Image.open(Path(d) / v["share"]).size == (766, 766)
+            assert Image.open(Path(d) / v["upload"]).size == (2566, 766)          # 3.35:1 横拼

@@ -1,0 +1,170 @@
+{
+ "version": "cover-need-v0.1",
+ "_about": "水印篇封面的配图原始需求。字段和配图节点一样分需求层、元素层、表现层（docs/figure-chain-engine.md 四½），每个元素都写出处。2.35:1 和 1:1 是两个独立的需求，分别设计、各自裁用。作图 skill 只读这份需求出图，换风格模板不用改这里。",
+ "post": "wechat-post-skill/examples/watermark/post-text.md",
+ "nodes": [
+  {
+   "fid": "C1",
+   "slot": "feed",
+   "where": "2.35:1，消息列表（订阅号消息、文章顶部），手机上约 343pt 宽；标题文字在图下方另有一行",
+   "need": {
+    "reader_before": "刷到这条推送。手边的经验是：豆包能关水印，关了别人就看不出是 AI 图",
+    "after_seeing": "这件事和我有关，而且答案可能不是我以为的那样，点开看",
+    "need_type": "情绪",
+    "facts": [],
+    "terms": [
+     "水印",
+     "灯",
+     "电表"
+    ],
+    "must_see": "封面字那个问题，加上「看得见的关了、看不见的还在走」的对照"
+   },
+   "elements": [
+    {
+     "role": "text",
+     "key": "title",
+     "content": "关了水印，就认不出？",
+     "focus_word": "认不出？",
+     "source": [
+      "post:封面字"
+     ],
+     "emphasis": "次要"
+    },
+    {
+     "role": "text",
+     "key": "eyebrow",
+     "content": "三桥君 · AI 落地记录",
+     "source": [
+      "persona:署名"
+     ],
+     "emphasis": "次要"
+    },
+    {
+     "role": "subject",
+     "key": "off",
+     "content": "灯",
+     "literal": "显式标识",
+     "state": "关了",
+     "mark": "AI 生成",
+     "source": [
+      "post:比喻图例",
+      "正文:灯一关，屋里黑了，电表还在走"
+     ],
+     "emphasis": "次要"
+    },
+    {
+     "role": "subject",
+     "key": "on",
+     "content": "电表",
+     "literal": "隐式标识",
+     "state": "还在走",
+     "literal_state": "还在",
+     "readout": "AIGC",
+     "source": [
+      "post:比喻图例",
+      "正文:灯一关，屋里黑了，电表还在走"
+     ],
+     "emphasis": "焦点"
+    },
+    {
+     "role": "relation",
+     "content": "对比：灯关了（冷、退后） ↔ 电表还在走（亮、焦点）",
+     "source": [
+      "正文:灯一关，屋里黑了，电表还在走"
+     ]
+    }
+   ],
+   "form": {
+    "suggest": "符号 + 封面字",
+    "renderer": "sanqiaojun-figure/cover",
+    "ready": true,
+    "styles": {
+     "poster": {
+      "_about": "表现层：图文穿插海报风（D 方案）。大字取自封面字，主体图是「关了的灯」，压在主体前面的橙色字代表「还在」的那一半（电表 / 隐式标识）。",
+      "display": "水印",
+      "front": "印",
+      "subline": "关了水印，就认不出？",
+      "subject": {
+       "image": "assets/lamp-chrome.svg",
+       "is": "off",
+       "made_by": "code",
+       "prompt_optional": "一盏铬金属质感的工业吊灯，灯泡熄灭，从顶部垂下，略仰视角度，黑白高反差棚拍摄影，金属表面有细微裂纹和强烈反光，纯白背景便于抠图，竖构图，主体居中，不要任何文字、logo、人物"
+      }
+     }
+    }
+   },
+   "avoid": [
+    "品牌 logo 和名称",
+    "真人头像",
+    "职位头衔、联系方式",
+    "正文没有的数字",
+    "震惊体"
+   ]
+  },
+  {
+   "fid": "C2",
+   "slot": "share",
+   "where": "1:1，转发卡片和公众号主页，手机上约 56pt 宽；标题已经写在卡片左边",
+   "need": {
+    "reader_before": "朋友转来一张卡片，左边是标题，右边一个小方图",
+    "after_seeing": "一眼认出这是讲「看得见的那层关了、看不见的那层还在」的文章",
+    "need_type": "记忆",
+    "facts": [],
+    "terms": [
+     "灯",
+     "电表"
+    ],
+    "must_see": "招牌比喻的符号本身：关着的灯、还在走的电表"
+   },
+   "elements": [
+    {
+     "role": "subject",
+     "key": "off",
+     "content": "灯",
+     "literal": "显式标识",
+     "state": "关了",
+     "mark": "AI 生成",
+     "source": [
+      "post:比喻图例"
+     ],
+     "emphasis": "次要"
+    },
+    {
+     "role": "subject",
+     "key": "on",
+     "content": "电表",
+     "literal": "隐式标识",
+     "state": "还在走",
+     "readout": "AIGC",
+     "source": [
+      "post:比喻图例"
+     ],
+     "emphasis": "焦点"
+    }
+   ],
+   "form": {
+    "suggest": "只放符号，不放字（56pt 下字只有 5pt 左右，标题卡片上已有）",
+    "renderer": "sanqiaojun-figure/cover",
+    "ready": true,
+    "styles": {
+     "poster": {
+      "_about": "1:1 只放一个大字 + 主体：大字占方块八成，56pt 下仍认得出；焦点字放在主体后面，让主体露全",
+      "display": "印",
+      "front": "印",
+      "subject": {
+       "image": "assets/lamp-chrome.svg",
+       "is": "off",
+       "made_by": "code"
+      },
+      "in_front": false
+     }
+    }
+   },
+   "avoid": [
+    "重复标题文字",
+    "小于 10pt 的任何字",
+    "品牌 logo 和名称"
+   ]
+  }
+ ]
+}
