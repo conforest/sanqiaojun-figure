@@ -1,0 +1,165 @@
+{
+ "scene": "video",
+ "_about": "水印篇短视频画面需求 v0.1（2026-12-01）。一句口播一个画面需求（几句同一环可以共用一张）。需求字段和推文配图节点一样：观众此刻卡在哪、看完多知道什么、必须看到什么；再写用哪种画面（recipe）和画面里的字（data）。画面里的字只取口播原话或核查过的事实。",
+ "script": "/mnt/project-files/short-video/watermark/script.json", "_script_about": "口播稿在项目文件里；不在时跳过每句都有画面的检查",
+ "theme": {
+  "name": "orange-card",
+  "why": "跟水印篇推文、小绿书同一个推文橙家族，取暗面：竖屏信息流里更跳，和小绿书一致"
+ },
+ "frames": [
+  {
+   "id": "F1",
+   "lines": [
+    "S1"
+   ],
+   "recipe": "hook",
+   "need": {
+    "viewer_before": "刷到一条视频，还没决定停不停",
+    "after_seeing": "这条说的是我听说过的那件事：豆包能关水印",
+    "must_see": "一张水印已经关掉的 AI 图，和那句问题"
+   },
+   "data": {
+    "kicker": "豆包 · AI 作图",
+    "lines": [
+     "关了水印",
+     "就认不出了？"
+    ],
+    "hot": "认不出",
+    "subject": "../assets/photo-off.svg",
+    "chip": "水印：已关闭"
+   }
+  },
+  {
+   "id": "F2",
+   "lines": [
+    "S2"
+   ],
+   "recipe": "spot",
+   "need": {
+    "viewer_before": "以为关水印 = 图干净了",
+    "after_seeing": "关掉的只是右下角那一行字，别的没动",
+    "must_see": "图上那行“AI 生成”被圈出来，标明这就是关掉的全部"
+   },
+   "data": {
+    "kicker": "你关掉的",
+    "head": "只有这一行字",
+    "image": "../assets/photo-ai.svg",
+    "ring": {
+     "x": 0.83,
+     "y": 0.87,
+     "r": 0.12
+    },
+    "label": "画面上的“AI 生成”"
+   }
+  },
+  {
+   "id": "F3",
+   "lines": [
+    "S3",
+    "S4"
+   ],
+   "recipe": "layers",
+   "need": {
+    "viewer_before": "不知道图片文件里还有画面以外的东西",
+    "after_seeing": "一张图分两层：看得见的画面、看不见的标签；平台读的是后一层",
+    "must_see": "两层拆开，下层写着 AIGC，箭头指向平台标回“AI 生成”"
+   },
+   "data": {
+    "kicker": "一张 AI 图，其实有两层",
+    "layers": [
+     {
+      "name": "画面",
+      "note": "看得见 · 水印已关",
+      "image": "../assets/photo-off.svg"
+     },
+     {
+      "name": "文件里的标签",
+      "note": "看不见 · 关不掉",
+      "rows": [
+       "AIGC：是 AI 生成",
+       "哪家服务生成 · 内容编号"
+      ],
+      "hot": true
+     }
+    ],
+    "arrow": "平台读到 → 标上“AI 生成”",
+    "source": "《标识办法》第五、六条"
+   }
+  },
+  {
+   "id": "F4",
+   "lines": [
+    "S5"
+   ],
+   "recipe": "ask",
+   "need": {
+    "viewer_before": "刚知道平台会标回来，冒出一个疑问",
+    "after_seeing": "对，这正是我想问的",
+    "must_see": "那个开关，和问题本身"
+   },
+   "data": {
+    "kicker": "你可能会问",
+    "lines": [
+     "关水印",
+     "有什么用？"
+    ],
+    "hot": "有什么用",
+    "subject": "../assets/toggle.svg"
+   }
+  },
+  {
+   "id": "F5",
+   "lines": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "recipe": "quote",
+   "need": {
+    "viewer_before": "以为能关就是没事",
+    "after_seeing": "能关的前提，是协议里把标识义务交给了你",
+    "must_see": "规定原文，“标识义务”那几个字被划出来"
+   },
+   "data": {
+    "kicker": "能关，是有条件的",
+    "head": "规定原文",
+    "quote": "服务提供者可以在通过用户协议明确用户的标识义务和使用责任后，提供不含显式标识的生成合成内容",
+    "hot": "明确用户的标识义务",
+    "plain": "翻译：关掉以后，标注是你自己的事",
+    "source": "《标识办法》第九条 · 发布前核对原文"
+   }
+  },
+  {
+   "id": "F6",
+   "lines": [
+    "S9"
+   ],
+   "recipe": "ui",
+   "need": {
+    "viewer_before": "知道是自己的事，但不知道具体做什么",
+    "after_seeing": "发布页上有一个声明开关，勾上就行",
+    "must_see": "一个发布页，“内容由 AI 生成”那一项被圈出来、已打开"
+   },
+   "data": {
+    "kicker": "发出去的时候",
+    "head": "勾上 AI 声明",
+    "rows": [
+     {
+      "t": "添加话题"
+     },
+     {
+      "t": "谁可以看",
+      "v": "公开"
+     },
+     {
+      "t": "声明：内容由 AI 生成",
+      "on": true,
+      "hot": true
+     }
+    ],
+    "button": "发表",
+    "source": "各平台叫法不同，都在发布页里"
+   }
+  }
+ ]
+}

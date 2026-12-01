@@ -60,6 +60,13 @@ node scripts/render_cover.js cover-need.json out/ --text 正文.md --title "选�
 node scripts/render_xiaolvshu.js xiaolvshu-need.json out/
 ```
 
+## 短视频画面（2026-12-01）
+场景模板 `templates/video.json`（9:16，1080×1920）。一句口播一个画面需求（同一环几句可共用一张），字段和配图节点一样：观众此刻卡在哪（viewer_before）、看完多知道什么（after_seeing）、必须看到什么（must_see），再选画面 recipe（hook 开头 / spot 圈位置 / layers 分层 / quote 原文高亮 / ui 界面 / ask 自问）。画面不写字幕，内容只放安全区（上留状态栏，下留字幕带和平台按钮）。一张一个焦点，画面标题 ≤12 字。
+```
+node scripts/render_video.js frames-need.json out/ [--guides]   # 出 F1.png…、frames.json、preview.png（--guides 叠安全区示意）
+```
+样例：`examples/watermark/video/`。合成（慢推、硬切、烧字幕、配音）在短视频那边做，不在这里。
+
 ## 全自动（2026-11-30）
 只给文章目录，一条命令：`python3 scripts/auto_style.py run <文章目录> <输出目录>`。规则自动选配色家族、各场景明暗、每个配图节点的效果（理由写在 effects.auto.json），然后出封面、推文配图、海报式、小绿书并自检。选了海报式但还没有版面的节点，自动排版（`scripts/auto_poster.py`）：主体从素材库 `catalog/subjects.yaml` 按词挑，大字按规则打分挑，版面从 `catalog/poster_layouts.yaml`（都来自已通过的海报）逐个真出图自检，第一个全过的用；加 `--fresh` 就全部重新自动排。新素材、新版面写进 catalog 就自动进候选。**默认全篇海报式（2026-12-01）**：每张图都走 `render_poster.js`；没写 poster 块的按配图需求的 brief 排（一句话结论 + 主角 + 佐证，底层逻辑见 docs/poster-logic.md），brief 是配图需求写需求时一起填的预设字段；缺了作图这边按固定规则补位（`scripts/brief.py fill`），不打回。见 docs/figure-chain-engine.md 五½。
 
