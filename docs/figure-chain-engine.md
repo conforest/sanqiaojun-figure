@@ -178,7 +178,7 @@ python3 scripts/auto_style.py record effects.auto.json effects.json   # 定稿�
   - 水印篇回归：F11 自动挑的主体（手机）、大字（字）、版面（左字右机）和定稿一致；标签自动是「画面上那行字」，定稿是「AI 生成」（记成案例）。
 - 全篇海报式（auto-v0.4，本人 2026-12-01：「以后调用都是同一个 skill」「要按海报的底层设计逻辑作图，不是模仿」）：
   - 每张配图都走 `render_poster.js` 一个入口。没写 poster 块的，按配图需求里的 `need.brief` 排（`scripts/poster_compose.js`），底层逻辑见 [poster-logic.md](poster-logic.md)。
-  - brief 缺了、超了（没有一句话结论、主角、佐证超过 3 行……），`scripts/brief.py` 打回给配图需求补，作图这边不猜意思。
+  - brief 是配图需求的预设字段，写需求时一起填、build 时自检；作图这边按需取用，缺了按固定规则补位（`scripts/brief.py fill`），不打回。
   - 主角种类（大字、数字、词、对撞、手机、叠层）在 `catalog/poster_brief.yaml`；需要新的种类就当场新增：yaml 加一条 + poster_compose.js 加一个排法。
   - 原来的信息图（render.js）保留，effects.json 顶层 `default: 信息图` 回到原来的出法。
 - 持续迭代（第三步）：

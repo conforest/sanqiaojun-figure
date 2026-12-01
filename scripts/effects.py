@@ -5,7 +5,7 @@ python3 scripts/effects.py plan <文章目录>/effects.json   每个配图节点
 
 自检：效果在目录里；节点在配图链里；一篇一套配色（顶层 theme，在配色库里、守配色规则）。
 海报式两种出法：写了 poster 块的是「海报版」（大字 + 实物主体），只用在情绪 / 记忆节点、最多 2 张、要写为什么；
-没写 poster 块的按配图需求的 brief 排（scripts/poster_compose.js：一句话结论、主角、佐证），任何节点都能用，brief 缺了打回配图需求（scripts/brief.py）。顶层 default: 海报式 = 全篇都用海报式。
+没写 poster 块的按配图需求的 brief 排（scripts/poster_compose.js：一句话结论、主角、佐证），任何节点都能用，brief 缺了按固定规则补位（scripts/brief.py fill）。顶层 default: 海报式 = 全篇都用海报式。
 """
 import json, sys, pathlib, yaml
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent
@@ -48,8 +48,8 @@ def plan(path):
             continue
         if eff == "海报式" and not o.get("poster"):   # 按 brief 排：不限节点类型；默认全篇海报式时，只管有配图规格（选中出图）的节点
             if fid not in over and fid not in specs: continue
-            be = BR.check(fid, n["need"].get("brief"), specs.get(fid)); errs += [e + "（请配图需求补）" for e in be]
-            if not be: rows.append({"fid": fid, "effect": "海报式", "entry": E["entry"], "how": f"主角 {n['need']['brief']['hero']['kind']} · {theme or ''}"})
+            b, notes = BR.fill(fid, n["need"].get("brief"), n, specs.get(fid))   # 按需取用，缺了按规则补位，不打回
+            rows.append({"fid": fid, "effect": "海报式", "entry": E["entry"], "how": f"主角 {b['hero']['kind']}{'（补位）' if notes else ''} · {theme or ''}"})
             continue
         nt = n["need"]["need_type"]
         if eff == "海报式" and A.get("poster_need_types") and nt not in A["poster_need_types"]:

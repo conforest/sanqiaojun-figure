@@ -25,15 +25,13 @@ async function main() {
   const used = Object.values(all).filter(o => o.poster).map(o => o.poster.glyphs?.[0]?.ch).filter(Boolean);
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch();
-  const CHAIN = JSON.parse(fs.readFileSync(path.join(base, C.figure_chain || 'figure_chain.json'), 'utf8')).nodes;
   for (let [fid, o] of nodes) {
     const colors = py(path.join(HERE, 'tokens_css.py'), theme, T.surface === 'ink' ? 'paper' : T.surface);
-    // 没写 poster 块：按配图需求的 brief 排（scripts/poster_compose.js）。brief 缺了、超了，打回给配图需求，不出图
+    // 没写 poster 块：按配图需求的 brief 排（scripts/poster_compose.js）。按需取用：字段齐就照用，缺了、超了按固定规则补位（scripts/brief.py fill），不打回
     if (!o.poster) {
-      const node = CHAIN.find(n => n.fid === fid), brief = node?.need?.brief, spec = SPECS[fid];
-      const be = JSON.parse(py(path.join(HERE, 'brief.py'), 'one', fid, JSON.stringify(brief || null), JSON.stringify(spec || null)));
-      if (be.length) { errs.push(...be.map(e => e + '（请配图需求补）')); continue; }
-      o = { ...o, poster: compose(brief, spec) };
+      const r = JSON.parse(py(path.join(HERE, 'brief.py'), 'fill', base, fid, '--json'));
+      if (r.notes.length) console.log(`· ${fid} 补位：${r.notes.join('；')}`);
+      o = { ...o, poster: compose(r.brief, SPECS[fid]) };
     }
     const page = { id: fid, kicker: o.poster.kicker, data: o.poster };
     const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}${o.poster.blocks?.length ? css('post.css').replace(/body\{[^}]*\}/, '').replace(/^\*\{[^}]*\}/m, '') + css('poster_brief.css') : css('poster_brief.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(page, 0, 0, ipmark.html(T.ip_mark, CV.w, ipmark.toneOf(ROOT, theme), /^F\d+$/.test(fid) ? +fid.slice(1) : 0), base)}</body></html>`;

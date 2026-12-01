@@ -13,6 +13,8 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent)); import brief as BRIEF
+
 HERE = Path(__file__).resolve().parent.parent
 FORMS = yaml.safe_load(open(HERE / "catalog/forms.yaml"))["forms"]
 RENDER = yaml.safe_load(open(HERE / "catalog/renderers.yaml"))["renderers"]
@@ -165,6 +167,9 @@ def build(chain, outline, notes):
                 errs.append(f"{fn['key']}: 误解节点的 need_type 只能是 理解 / 证据")
         fn["anchor"] = dict(zip(("node", "beat"), anchor(md, fn)))
         fn["need"]["must_see"] = note.get("must_see", "")
+        if note.get("brief"):   # 预设字段（作图用）：一句话结论、主角、佐证。写需求时一起填，这里按 catalog/poster_brief.yaml 自检
+            fn["need"]["brief"] = note["brief"]
+            errs += [f"{fn['key']}: {e.split(' ', 1)[1]}" for e in BRIEF.check(fn["key"], note["brief"])]
         if note.get("facts_extra"):
             fn["need"]["facts"] += [s for s in note["facts_extra"] if s not in fn["need"]["facts"]]
         form, els = note.get("form"), note.get("elements", [])

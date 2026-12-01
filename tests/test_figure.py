@@ -250,14 +250,22 @@ def test_auto_poster():
 
 
 def test_poster_brief(tmp_path):
-    """海报式按 brief 排（2026-12-01）：brief 缺了、超了打回配图需求；水印篇全篇海报式出图自检全过。"""
+    """模块交接（2026-12-01）：配图需求写 brief 时自检（figure_chain build）；作图按需取用，缺了按固定规则补位、不打回；水印篇全篇海报式出图自检全过。"""
     import subprocess; sys.path.insert(0, str(S)); import brief
+    # 配图需求那边的自检
     assert any("缺 brief.line" in e for e in brief.check("F99", {"hero": {"kind": "glyph", "ch": "字"}, "proof": ["一行"]}))
     assert any("最多 3 行" in e for e in brief.check("F99", {"line": "一句", "hero": {"kind": "word", "text": "词"}, "proof": ["a", "b", "c", "d"]}))
-    assert any("还没有" in e for e in brief.check("F99", {"line": "一句", "hero": {"kind": "map"}, "proof": ["a"]}))
     assert brief.check_art(ROOT / "examples/watermark") == []
-    C = json.loads((ROOT / "examples/watermark/effects.json").read_text(encoding="utf-8")); C["default"] = "海报式"; C["nodes"] = {}
-    f = ROOT / "examples/watermark/.test-brief.json"; f.write_text(json.dumps(C, ensure_ascii=False), encoding="utf-8")
+    # 作图这边：没有 brief 也能补出来，而且每次一样
+    art = ROOT / "examples/watermark"; ch = {n["fid"]: n for n in json.loads((art / "figure_chain.json").read_text(encoding="utf-8"))["nodes"]}
+    sp = json.loads((art / "figure-specs.json").read_text(encoding="utf-8"))
+    kinds = {f: brief.fill(f, None, ch[f], sp.get(f))[0]["hero"]["kind"] for f in ("F03", "F04", "F06", "F08", "F11")}
+    assert kinds == {"F03": "device", "F04": "word", "F06": "clash", "F08": "word", "F11": "glyph"}, kinds
+    assert brief.fill("F06", None, ch["F06"], sp["F06"]) == brief.fill("F06", None, ch["F06"], sp["F06"])
+    # 有 brief 就照用
+    assert brief.fill("F06", ch["F06"]["need"]["brief"], ch["F06"], sp["F06"]) == (ch["F06"]["need"]["brief"], [])
+    C = json.loads((art / "effects.json").read_text(encoding="utf-8")); C["default"] = "海报式"; C["nodes"] = {}
+    f = art / ".test-brief.json"; f.write_text(json.dumps(C, ensure_ascii=False), encoding="utf-8")
     try:
         r = subprocess.run(["node", str(S / "render_poster.js"), str(f), str(tmp_path)], capture_output=True, text=True, cwd=ROOT)
         assert r.returncode == 0 and "海报式自检通过" in r.stdout, r.stdout + r.stderr
