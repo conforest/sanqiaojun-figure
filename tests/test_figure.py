@@ -260,7 +260,7 @@ def test_poster_brief(tmp_path):
     art = ROOT / "examples/watermark"; ch = {n["fid"]: n for n in json.loads((art / "figure_chain.json").read_text(encoding="utf-8"))["nodes"]}
     sp = json.loads((art / "figure-specs.json").read_text(encoding="utf-8"))
     kinds = {f: brief.fill(f, None, ch[f], sp.get(f))[0]["hero"]["kind"] for f in ("F03", "F04", "F06", "F08", "F11")}
-    assert kinds == {"F03": "device", "F04": "word", "F06": "clash", "F08": "word", "F11": "glyph"}, kinds
+    assert kinds == {"F03": "device", "F04": "stack", "F06": "clash", "F08": "word", "F11": "glyph"}, kinds
     assert brief.fill("F06", None, ch["F06"], sp["F06"]) == brief.fill("F06", None, ch["F06"], sp["F06"])
     # 有 brief 就照用
     assert brief.fill("F06", ch["F06"]["need"]["brief"], ch["F06"], sp["F06"]) == (ch["F06"]["need"]["brief"], [])
@@ -272,3 +272,17 @@ def test_poster_brief(tmp_path):
         assert len(list(tmp_path.glob("F*.png"))) == 5
     finally:
         f.unlink()
+
+
+def test_poster_design_floor(tmp_path):
+    """设计底线（2026-12-01，本人：「字段全不全影响内容，海报设计不应该有缺陷」）：配图需求一个 brief 都没写，全靠补位，出图也要过同一套设计自检。"""
+    import shutil, subprocess
+    art = tmp_path / "art"; shutil.copytree(ROOT / "examples/watermark", art, ignore=shutil.ignore_patterns("unified", "out*", "effects-out", "xiaolvshu", "cover", "blind"))
+    fc = json.loads((art / "figure_chain.json").read_text(encoding="utf-8"))
+    for n in fc["nodes"]: n["need"].pop("brief", None)
+    (art / "figure_chain.json").write_text(json.dumps(fc, ensure_ascii=False), encoding="utf-8")
+    C = json.loads((art / "effects.json").read_text(encoding="utf-8")); C["default"] = "海报式"; C["nodes"] = {}
+    (art / "all.json").write_text(json.dumps(C, ensure_ascii=False), encoding="utf-8")
+    r = subprocess.run(["node", str(S / "render_poster.js"), str(art / "all.json"), str(tmp_path / "out")], capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0 and "海报式自检通过" in r.stdout, r.stdout + r.stderr
+    assert r.stdout.count("补位") == 5

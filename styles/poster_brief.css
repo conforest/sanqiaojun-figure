@@ -1,5 +1,5 @@
 /* 海报式 · 按作图需求排版（scripts/poster_compose.js）用到的几个主角组件。和海报版同一套语言：细线、直角、实底错位阴影，不发光、不渐变 */
-.x-pcard .x-block{position:absolute;transform-origin:50% 50%}
+.x-pcard .x-block{position:absolute;transform-origin:50% 50%;border:0}
 .x-pcard .x-block.subj{filter:grayscale(1) contrast(1.04)}
 .x-pcard .x-device .p-fig{margin:0}
 .x-pcard .x-device .p-pins{display:none}

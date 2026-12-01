@@ -97,6 +97,10 @@ def fill(fid, b, node, spec):
             marked = [r["k"] for g in d.get("app", {}).get("groups", []) for r in g.get("rows", []) if r.get("mark")]
             g = auto_poster.pick_glyph({"title": b["line"], "kicker": b["kicker"], "focus_text": focus_el, "quoted": ""}, "phone", "", ())
             h = {"kind": "device", "tag": tag or (marked[0] if marked else "看这里"), **({"ch": g[0][1]} if g else {})}; notes.append("主角：规格是界面 → 手机（后面压一个按规则挑的大字）")
+        elif len([l for l in d.get("layers", []) if isinstance(l, dict)]) == 2:   # 两层的架构 → 叠着的两张纸
+            l0, l1 = d["layers"]; pick = lambda l: (re.findall(r"「([^」]{1,8})」", "".join(l.get("mods", []))) or [_clip(l.get("mods", [""])[0], 8)])[0]
+            h = {"kind": "stack", "top": _clip(l0["name"].split("·")[0].strip(), 6), "top_show": pick(l0), "bottom": _clip(l1["name"].split("·")[0].strip(), 6),
+                 "bottom_show": word[0] if word[0] and width(word[0]) <= 8 else pick(l1)}; notes.append("主角：规格是两层 → 叠层")
         elif len(okc) == 1 and len(offc) == 1 and None not in okc | offc and okc != offc:   # 正反两种结果各只有一种说法，才是反差
             h = {"kind": "clash", "a": first(ok[0]), "a_note": _clip(next(k for k, v, o in rows if o), 8), "b": first(off[0]), "b_note": _clip(next(k for k, v, o in rows if not o), 8)}; notes.append("主角：规格里有对得上的正反两种结果 → 对撞")
         elif re.search(r"\d+(\.\d+)?%", focus_el + need.get("after_seeing", "")):

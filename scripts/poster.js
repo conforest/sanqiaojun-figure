@@ -53,4 +53,31 @@ async function outOfCanvas(p, label) {
     return [...document.querySelectorAll('.x-tag, .x-cap, .subj, .x-block')].filter(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1; }).map(e => e.classList.contains('subj') || e.classList.contains('x-block') ? '主体' : e.classList.contains('x-cap') ? '底部说明' : '标签「' + e.textContent + '」'); });
   return bad.map(b => `${label} ${b}跑出画布`);
 }
-module.exports = { visibility, judge, captionClash, outOfCanvas };
+// 量主角（2026-12-01）：主角外框（大字按字形、实物、HTML 主角、标签）、底部说明顶边、整词大字出没出界、单字出血多少。单位 px
+async function measureHero(p) {
+  return p.evaluate(() => {
+    const W = innerWidth, box = [], words = [], bleed = [];
+    const txt = e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), fs = parseFloat(getComputedStyle(e).fontSize); return { l: r.left, r: r.right, t: r.top + fs * .08, b: r.bottom - fs * .12 }; };
+    for (const e of document.querySelectorAll('.gl.back span')) { const r = txt(e); box.push(r);
+      if (e.classList.contains('whole')) { const fs = parseFloat(getComputedStyle(e).fontSize), safe = innerHeight / 100 * 2;   // 整词离边至少 2u；字距收紧时字形会超出字框，再按字号留 6%
+        words.push({ ch: e.textContent, over: Math.max(0, safe - r.l, r.r + fs * .06 - (W - safe)), w: r.r - r.l }); }
+      else bleed.push({ ch: e.textContent, out: (Math.max(0, -r.l) + Math.max(0, r.r - W)) / (r.r - r.l) }); }
+    for (const e of document.querySelectorAll('.subj, .x-block, .x-tag')) { const r = e.getBoundingClientRect(); box.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+    const cap = document.querySelector('.x-cap')?.getBoundingClientRect();
+    return { bottom: Math.max(...box.map(r => r.b)), top: Math.min(...box.map(r => r.t)), capTop: cap ? cap.top : innerHeight, words, bleed, u: innerHeight / 100 };
+  });
+}
+// 设计底线（2026-12-01）：不管内容齐不齐，版面都不能有这些缺陷
+async function designCheck(p, label, R = { void_max: 8, bleed_max: .35 }) {
+  const m = await measureHero(p), e = [], gap = (m.capTop - m.bottom) / m.u;
+  if (gap > R.void_max) e.push(`${label} 主角和底部说明之间空了 ${gap.toFixed(0)}u（最多 ${R.void_max}u），主角没撑满`);
+  m.words.filter(w => w.over > 1).forEach(w => e.push(`${label} 大字「${w.ch}」是整词，不能出血，现在出界 ${Math.round(w.over)}px`));
+  m.bleed.filter(b => b.out > R.bleed_max).forEach(b => e.push(`${label} 大字「${b.ch}」出血 ${Math.round(b.out * 100)}%（最多 ${R.bleed_max * 100}%），认不出`));
+  const deco = await p.evaluate(() => { const hits = [], T = [];
+    for (const e of document.querySelectorAll('.gl.back span, .x-tag, .x-cap')) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), fs = parseFloat(getComputedStyle(e).fontSize), big = e.matches('.gl span'); while (w.nextNode()) { const g = document.createRange(); g.selectNodeContents(w.currentNode); T.push(...[...g.getClientRects()].map(q => big ? new DOMRect(q.left, q.top + fs * .1, q.width, q.height - fs * .25) : q)); } }   // 大字按字形算（字框比字形高）
+    for (const d of document.querySelectorAll('.rules, .ring')) { const r = d.getBoundingClientRect(); if (T.some(q => q.width && !(r.right <= q.left || r.left >= q.right || r.bottom <= q.top || r.top >= q.bottom))) hits.push(d.className); }
+    return hits; });
+  deco.forEach(d => e.push(`${label} 装饰（${d}）压到了字`));
+  return e;
+}
+module.exports = { visibility, judge, captionClash, outOfCanvas, measureHero, designCheck };
