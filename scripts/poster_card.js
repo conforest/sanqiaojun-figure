@@ -8,14 +8,16 @@ const grain = `<svg class="grain" width="100%" height="100%"><filter id="n"><feT
 // ip：IP 水印的 HTML（scripts/ipmark.js 出，背景大字，放在最底层）。meta：小绿书写「页码 / 总数 · 眉题」；配图节点没有页码，只写眉题（total 传 0）
 function posterCard(page, i, total, ip, base) {
   const d = page.data, u = v => `calc(var(--u) * ${v})`, pos = o => ['left', 'right', 'top', 'bottom'].filter(k => o[k] !== undefined).map(k => `${k}:${u(o[k])}`).join(';');
-  const img = f => 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(base, f)).toString('base64');
+  const img = f => 'data:image/svg+xml;base64,' + fs.readFileSync(path.resolve(base, f)).toString('base64');
   let fset = false; const fx = () => (fset ? '' : (fset = true, ' focus'));
   const glyphs = layer => `<div class="gl ${layer}">${d.glyphs.map(g => `<span class="${g.hot ? 'hot' : ''}${g.hot && (layer === 'front') === !!g.front && g.focus ? fx() : ''}${layer === 'front' && !g.front ? ' off' : ''}" style="${pos(g)};font-size:${u(g.size)};letter-spacing:${g.track || 0}em${layer === 'front' && g.clip ? `;clip-path:inset(${g.clip.map(v => v + '%').join(' ')})` : ''}">${esc(g.ch)}</span>`).join('')}</div>`;   // clip：前面一层只露出这个字的一部分（上 右 下 左，百分比）
-  const subj = s => `<img class="subj" src="${img(s.image)}" style="${pos(s)};width:${u(s.w)};height:auto;transform:rotate(${s.rotate || 0}deg)">`;
-  const tag = t => `<span class="x-tag${t.ghost ? ' ghost' : ''}${t.focus ? fx() : ''}" style="${pos(t)};transform:rotate(${t.rotate || 0}deg)">${esc(t.text)}</span>`;
+  const subj = s => `<img class="subj" src="${img(s.abs ? path.join(__dirname, '..', s.image) : s.image)}" style="${pos(s)};width:${u(s.w)};height:auto;transform:rotate(${s.rotate || 0}deg)">`;
+  const tag = t => `<span class="x-tag${t.ghost ? ' ghost' : ''}${t.note ? ' note' : ''}${t.focus ? fx() : ''}" style="${pos(t)};transform:rotate(${t.rotate || 0}deg)">${esc(t.text)}</span>`;
   const C = d.caption, cap = `<div class="x-cap" style="${pos(C)};width:${u(C.w)}"><b>${esc(C.title).replace(/\n/g, '<br>')}</b>${(C.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}</div>`;
   const deco = (d.deco || []).map(x => x.ring ? `<i class="ring" style="${pos(x)};width:${u(x.ring)};height:${u(x.ring)}"></i>` : `<div class="rules" style="${pos(x)}">${`<i style="width:${u(x.rules)}"></i>`.repeat(3)}</div>`).join('');
-  return `<div class="c-wrap">${ip || ''}${deco}${glyphs('back')}${(d.subjects || []).map(subj).join('')}${glyphs('front')}${(d.tags || []).map(tag).join('')}${cap}${grain}
+  // blocks：用 HTML 画的主角（手机界面、叠着的纸），和实物一样按位置放
+  const block = k => `<div class="x-block ${k.cls || ''}" style="${pos(k)};width:${u(k.w)}${k.h ? `;height:${u(k.h)}` : ''};transform:rotate(${k.rotate || 0}deg)">${k.html}</div>`;
+  return `<div class="c-wrap">${ip || ''}${deco}${glyphs('back')}${(d.subjects || []).map(subj).join('')}${(d.blocks || []).map(block).join('')}${glyphs('front')}${(d.tags || []).map(tag).join('')}${cap}${grain}
     <div class="x-pmeta">${total ? `${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}${page.kicker ? ' · ' : ''}` : ''}${page.kicker ? esc(page.kicker) : ''}</div></div>`;
 }
 

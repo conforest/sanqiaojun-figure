@@ -43,14 +43,14 @@ async function captionClash(p, label, subjInset) {
       ...(subjInset ? [...document.querySelectorAll('.rules')].filter(e => { const r = e.getBoundingClientRect(), w = document.createTreeWalker(cap, NodeFilter.SHOW_TEXT), lines = [];   // 细线只和说明真正的字行比，不和说明框比
         while (w.nextNode()) { const g = document.createRange(); g.selectNodeContents(w.currentNode); lines.push(...g.getClientRects()); }
         return lines.some(l => l.width && !(r.right <= l.left || r.left >= l.right || r.bottom <= l.top || r.top >= l.bottom)); }).map(() => '细线') : []),
-      ...(subjInset ? [...document.querySelectorAll('.subj')].filter(e => { const r = e.getBoundingClientRect(), dx = r.width * subjInset, dy = r.height * subjInset; return hit(new DOMRect(r.left + dx, r.top + dy, r.width - 2 * dx, r.height - 2 * dy)); }).map(() => '主体') : [])];
+      ...(subjInset ? [...document.querySelectorAll('.subj, .x-block')].filter(e => { const r = e.getBoundingClientRect(), dx = r.width * subjInset, dy = r.height * subjInset; return hit(new DOMRect(r.left + dx, r.top + dy, r.width - 2 * dx, r.height - 2 * dy)); }).map(() => '主体') : [])];
   }, subjInset);
   return hits.map(h => `${label} 底部说明压在${h}上`);
 }
 // 出界检查：标签、说明、主体不能跑出画布（大字可以故意出血）
 async function outOfCanvas(p, label) {
   const bad = await p.evaluate(() => { const W = innerWidth, H = innerHeight;
-    return [...document.querySelectorAll('.x-tag, .x-cap, .subj')].filter(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1; }).map(e => e.classList.contains('subj') ? '主体' : e.classList.contains('x-cap') ? '底部说明' : '标签「' + e.textContent + '」'); });
+    return [...document.querySelectorAll('.x-tag, .x-cap, .subj, .x-block')].filter(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1; }).map(e => e.classList.contains('subj') || e.classList.contains('x-block') ? '主体' : e.classList.contains('x-cap') ? '底部说明' : '标签「' + e.textContent + '」'); });
   return bad.map(b => `${label} ${b}跑出画布`);
 }
 module.exports = { visibility, judge, captionClash, outOfCanvas };

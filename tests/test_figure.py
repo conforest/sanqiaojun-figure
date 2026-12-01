@@ -249,15 +249,18 @@ def test_auto_poster():
     assert subj2 != "phone" and ch2 != "字"
 
 
-def test_poster_info(tmp_path):
-    """海报式 · 信息版（2026-12-01）：没写 poster 块的节点，按配图规格的 type 出（这里是对照表），自检全过；全篇 default 海报式时 plan 也认。"""
-    import subprocess
-    C = json.loads((ROOT / "examples/watermark/effects.json").read_text(encoding="utf-8")); C["default"] = "海报式"
-    f = ROOT / "examples/watermark/.test-info.json"; f.write_text(json.dumps(C, ensure_ascii=False), encoding="utf-8")
+def test_poster_brief(tmp_path):
+    """海报式按 brief 排（2026-12-01）：brief 缺了、超了打回配图需求；水印篇全篇海报式出图自检全过。"""
+    import subprocess; sys.path.insert(0, str(S)); import brief
+    assert any("缺 brief.line" in e for e in brief.check("F99", {"hero": {"kind": "glyph", "ch": "字"}, "proof": ["一行"]}))
+    assert any("最多 3 行" in e for e in brief.check("F99", {"line": "一句", "hero": {"kind": "word", "text": "词"}, "proof": ["a", "b", "c", "d"]}))
+    assert any("还没有" in e for e in brief.check("F99", {"line": "一句", "hero": {"kind": "map"}, "proof": ["a"]}))
+    assert brief.check_art(ROOT / "examples/watermark") == []
+    C = json.loads((ROOT / "examples/watermark/effects.json").read_text(encoding="utf-8")); C["default"] = "海报式"; C["nodes"] = {}
+    f = ROOT / "examples/watermark/.test-brief.json"; f.write_text(json.dumps(C, ensure_ascii=False), encoding="utf-8")
     try:
-        plan = subprocess.run([sys.executable, str(S / "effects.py"), "plan", str(f)], capture_output=True, text=True)
-        assert plan.returncode == 0 and "F06  海报式·信息版" in plan.stdout, plan.stdout
-        r = subprocess.run(["node", str(S / "render_poster.js"), str(f), str(tmp_path), "--only", "F06"], capture_output=True, text=True, cwd=ROOT)
-        assert r.returncode == 0 and "信息版（compare）" in r.stdout, r.stdout + r.stderr
+        r = subprocess.run(["node", str(S / "render_poster.js"), str(f), str(tmp_path)], capture_output=True, text=True, cwd=ROOT)
+        assert r.returncode == 0 and "海报式自检通过" in r.stdout, r.stdout + r.stderr
+        assert len(list(tmp_path.glob("F*.png"))) == 5
     finally:
         f.unlink()

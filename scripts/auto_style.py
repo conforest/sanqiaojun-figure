@@ -69,8 +69,10 @@ def run(art, out, fresh=False):
     import subprocess, auto_poster
     art, out = pathlib.Path(art), pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
     r = plan(art, fresh=fresh); ug, us = [], []
-    for f, v in r["nodes"].items():   # 待排版的海报式，自动排（同一篇大字、主体不重复）
+    briefs = {n["fid"]: n["need"].get("brief") for n in json.loads((art / "figure_chain.json").read_text(encoding="utf-8"))["nodes"] if n.get("fid")}
+    for f, v in r["nodes"].items():   # 待排版的海报式：配图需求给了 brief 就按 brief 排（render_poster.js 里做）；没给才用老办法自动挑
         if "poster_pending" not in v: continue
+        if briefs.get(f): del v["poster_pending"]; v["layout_why"] = "按配图需求的 brief 排"; continue
         p, why, tries = auto_poster.layout(art, f, r["palette"], r["scene"], ug, us)
         if p:
             del v["poster_pending"]; v.update(poster=p, out=f + ".png", layout_why=why)
@@ -89,7 +91,7 @@ def run(art, out, fresh=False):
         specs = json.loads((art / "figure-specs.json").read_text(encoding="utf-8")); poster = set(r["nodes"])
         info = out / "specs-info.json"; info.write_text(json.dumps([{"id": k, **v} for k, v in specs.items() if k not in poster], ensure_ascii=False), encoding="utf-8")
         go(f"推文信息图（{th['wechat']}）", node(HERE / "render.js", info, out / "figures", "--theme", th["wechat"]))
-    ready = {k: v for k, v in r["nodes"].items() if "poster" in v}
+    ready = {k: v for k, v in r["nodes"].items() if "poster" in v or v.get("layout_why") == "按配图需求的 brief 排"}
     if ready or allp:
         e2 = art / ".effects.auto.tmp.json"; e2.write_text(json.dumps({**r, "nodes": ready}, ensure_ascii=False), encoding="utf-8")
         go(f"推文海报式（{th['wechat']}）", node(HERE / "render_poster.js", e2, out / "figures")); e2.unlink()

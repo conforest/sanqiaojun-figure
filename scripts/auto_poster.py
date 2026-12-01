@@ -134,16 +134,7 @@ def layout(art, fid, palette_spec, scene="wechat", used_glyphs=(), used_subjects
     return None, why + "；版面库里没有一个自检全过", tries
 
 
-def pick_info(art, fid, used_glyphs=()):
-    """海报式 · 信息版只要大字和眉题（版式按规格的 type，不用挑主体和版面）"""
-    node, spec, article = load(art, fid); c = copy(node, spec, article)
-    gl = pick_glyph(c, None, article, used_glyphs)
-    return {"glyph": gl[0][1] if gl else None, "kicker": c["kicker"], "why": f"大字「{gl[0][1]}」（{' '.join(f'{k}{v:+d}' for k, v in gl[0][2].items())} = {gl[0][0]}）" if gl else "没有合适的大字"}
-
-
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["info"]:   # python3 scripts/auto_poster.py info <文章目录> F03 [已用的大字…]
-        print(json.dumps(pick_info(sys.argv[2], sys.argv[3], sys.argv[4:]), ensure_ascii=False)); sys.exit(0)
     ap = argparse.ArgumentParser(); ap.add_argument("art"); ap.add_argument("fid"); ap.add_argument("--palette"); ap.add_argument("-o")
     x = ap.parse_args(); art = pathlib.Path(x.art)
     eff = json.loads(pathlib.Path(x.palette or art / "effects.json").read_text(encoding="utf-8"))
