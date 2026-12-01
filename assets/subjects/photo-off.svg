@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470">
+ <!-- 主体：一张 AI 生成的风景图（去色，代码画），水印已经关掉，画面上没有字。给小绿书内页海报用 -->
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#151515"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#ededed"/><stop offset="1" stop-color="#cfcfcf"/></radialGradient>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".28"/></filter>
+ </defs>
+ <g filter="url(#sh)">
+  <rect x="10" y="10" width="580" height="440" fill="#fbfbfb"/>
+  <rect x="34" y="34" width="532" height="392" fill="url(#sky)"/>
+  <circle cx="380" cy="190" r="62" fill="url(#sun)"/>
+  <path d="M34 330 C120 270 190 280 260 312 C330 344 420 262 566 300 L566 426 L34 426 Z" fill="url(#hill)"/>
+  <path d="M34 372 C150 342 260 366 360 352 C450 340 520 356 566 350 L566 426 L34 426 Z" fill="#0d0d0d"/>
+ </g>
+</svg>

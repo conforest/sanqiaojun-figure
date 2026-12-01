@@ -1,0 +1,19 @@
+/* 推文配图 · 印刷感（2026-11-30）：配色库里的主题（themes/*.json 带 palette）出推文配图时叠在 post.css 后面。
+   和小绿书、海报式同一套语言：不发光、不渐变、不圆角卡片、不投影；只用细线和直角模块；主体照片去色；强调色只给焦点。 */
+.print.ink:before,.print .ink:before{display:none}
+.print .p-hot{background:none;color:var(--hot)}
+.print .p-sign:before{background:var(--m-sub);border-radius:0;height:2px}
+.print .p-card{background:transparent;border-radius:0;box-shadow:none;padding-left:0;padding-right:0;border-top:2px solid var(--m-text);border-bottom:2px solid var(--m-text)}
+.print .p-card .row.focus{margin:0;padding-left:0;padding-right:0;background:transparent;border-top-color:var(--m-rule)}
+.print .p-card .row.focus:last-child{border-radius:0;margin-bottom:0}
+.print .p-box{background:transparent;border-radius:0;box-shadow:inset 0 0 0 2px var(--m-rule)}
+.print .p-box.focus{box-shadow:inset 0 0 0 3px var(--hot)}
+.print .p-flow .exit{border-radius:0}
+.print .p-mind .root{border-radius:0;box-shadow:inset 0 0 0 3px var(--hot);background:transparent}
+.print .p-phone{box-shadow:0 0 0 2px var(--m-rule),0 30px 60px -30px rgba(0,0,0,.35)}
+.print .p-phone .photo,.print .p-phone .av{filter:grayscale(1) contrast(1.05)}
+.print .p-phone .hl{box-shadow:0 0 0 2px var(--hot)}
+.print .p-phone .pin{box-shadow:none}
+.print .p-arch .layer{background:transparent;box-shadow:none;border-radius:0;padding:var(--sp-m) 0 0;border-top:2px solid var(--m-text)}
+.print .p-arch .lh:before{border-radius:0;height:2px;width:18px}
+.print .p-arch .layer.has-focus .lh:before{background:var(--m-text)}

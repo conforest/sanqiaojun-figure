@@ -1,0 +1,102 @@
+{
+ "name": "flexoki-black",
+ "label": "Flexoki 墨 · 暖铜橙（Black + Orange 400）",
+ "version": "0.1.0",
+ "_about": "Flexoki 色板（Steph Ango，MIT）取值：纸底/墨底 + 单一强调色。颜色只在这里。",
+ "color": {
+  "accent": {
+   "hot": "#DA702C",
+   "gradient": "linear-gradient(110deg,#DA702C,#DA702C)",
+   "soft": "rgba(218,112,44,.3)",
+   "ring": "rgba(218,112,44,.55)",
+   "glow": "rgba(218,112,44,.25)",
+   "tint": "#40200D"
+  },
+  "on_accent": "#100F0F",
+  "page": {
+   "ink": "#100F0F",
+   "paper": "#100F0F"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#CECDC3",
+    "--m-sub": "#878580",
+    "--m-acc": "#878580",
+    "--m-bad": "#878580",
+    "--m-dim": "rgba(206,205,195,.4)",
+    "--m-fill": "#1C1B1A",
+    "--m-fill2": "#1C1B1A",
+    "--m-chipbg": "rgba(206,205,195,.06)",
+    "--m-rule": "rgba(206,205,195,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(206,205,195,.4)",
+    "--m-line": "rgba(206,205,195,.16)",
+    "--m-inv": "#1C1B1A"
+   },
+   "paper": {
+    "--m-text": "#CECDC3",
+    "--m-sub": "#878580",
+    "--m-acc": "#878580",
+    "--m-bad": "#878580",
+    "--m-dim": "rgba(206,205,195,.4)",
+    "--m-fill": "#1C1B1A",
+    "--m-fill2": "#1C1B1A",
+    "--m-chipbg": "rgba(206,205,195,.06)",
+    "--m-rule": "rgba(206,205,195,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(206,205,195,.4)",
+    "--m-line": "rgba(206,205,195,.16)",
+    "--m-inv": "#1C1B1A"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "代码",
+   "开发",
+   "编程",
+   "工程",
+   "终端",
+   "Agent"
+  ],
+  "mood": "墨底配铜橙，像夜里的编辑器",
+  "family": "Flexoki 铜橙",
+  "tone": "dark"
+ }
+}

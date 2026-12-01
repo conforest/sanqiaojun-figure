@@ -93,30 +93,12 @@ function sizeVars(T, kind) {
   return { css: ':root{' + Object.entries(v).map(([a, b]) => `${a}:${b}`).join(';') + '}', minPx: Math.round(T.min_pt / k) };
 }
 
-// 穿插检查（2026-11-30）：字和主体都要认得出。把要量的东西涂黑、挡它的东西涂白，数黑像素，算露出比例
-const darkCount = buf => +execFileSync('python3', ['-c', 'import sys,io;from PIL import Image;im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("L");print(sum(im.histogram()[:60]))'], { input: buf }).toString();
-async function visibility(p) {
-  // 量图专用的临时样式（黑 = 要量的东西，白 = 挡它的东西），只在这里用，不进成图
-  const shot = async css => { await p.evaluate(c => { const t = document.createElement('style'); t.dataset.vis = 1; t.textContent = c; document.head.appendChild(t); }, css); const b = await p.screenshot(); await p.evaluate(() => document.querySelectorAll('style[data-vis]').forEach(e => e.remove())); return darkCount(b); };
-  const base = 'body{background:#fff!important}.c-poster .c-wrap *{visibility:hidden!important}';
-  const show = (sel, color) => `.c-poster .c-wrap ${sel}{visibility:visible!important;${color === 'subj-black' ? 'filter:brightness(0)!important' : color === 'subj-white' ? 'filter:brightness(0) invert(1)!important' : `color:${color}!important`}}`;
-  const n = await p.evaluate(() => document.querySelectorAll('.gl.back span').length);
-  const front = await p.evaluate(() => [...document.querySelectorAll('.gl.front span')].map(e => e.classList.contains('hot')));
-  const out = { glyphs: [], subject: 1 };
-  for (let i = 1; i <= n; i++) {
-    const me = show(`.gl.back span:nth-child(${i})`, '#000');
-    const alone = await shot(base + me);
-    const cover = show('.subj', 'subj-white') + (front[i - 1] ? show(`.gl.front span:nth-child(${i})`, '#000') : '');
-    out.glyphs.push(alone ? (await shot(base + me + cover)) / alone : 1);
-  }
-  const subj = show('.subj', 'subj-black'), fronts = front.map((f, k) => f ? show(`.gl.front span:nth-child(${k + 1})`, '#fff') : '').join('');
-  const a = await shot(base + subj);
-  out.subject = a ? (await shot(base + subj + fronts)) / a : 1;
-  return out;
-}
+const { visibility, judge } = require('./poster');
 
 async function main() {
-  const a = process.argv.slice(2), theme = opt(a, '--theme', 'orange'), only = opt(a, '--variant', null), textFile = opt(a, '--text', null), artTitle = opt(a, '--title', '');
+  const a = process.argv.slice(2), th0 = opt(a, '--theme', 'orange'), only = opt(a, '--variant', null), textFile = opt(a, '--text', null), artTitle = opt(a, '--title', '');
+  // --theme 可以直接给这篇的 effects.json：按配色家族取封面那一档明暗
+  const theme = th0.endsWith('.json') ? JSON.parse(execFileSync('python3', [path.join(HERE, 'palette.py'), 'resolve', th0, 'cover']).toString()).name : th0;
   const [specFile, outDir] = a, N = JSON.parse(fs.readFileSync(specFile, 'utf8')), c = fromNeed(N), T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'cover.json'), 'utf8'));
   const errs = checkNeed(N);
   for (const n of N.nodes) { const P = n.form.styles?.poster; if (P && n.slot === 'feed' && ([...P.display].length < 2 || [...P.display].length > 8)) errs.push(`${n.fid} 海报大字 ${[...P.display].length} 个，应 2 到 8 个（短、准、狠）`); }
@@ -151,11 +133,8 @@ async function main() {
       if (qa.out.length) errs.push(`${v}-${kind} 有东西出了画布：${[...new Set(qa.out)].join(' ')}`);
       if (qa.focus !== 1) errs.push(`${v}-${kind} 焦点应只有 1 个，现在 ${qa.focus} 个`);
       if (T.variants[v].visual === 'poster') {
-        const vis = await visibility(p), R = T.poster_check;
-        vis.glyphs.forEach((r, i) => { if (r < R.glyph_min) errs.push(`${v}-${kind} 第 ${i + 1} 个大字只露出 ${Math.round(r * 100)}%，至少 ${R.glyph_min * 100}%`); });
-        const behind = vis.glyphs.some(r => r < R.touch), before = vis.subject < R.touch;   // 两向穿插：主体挡住某个字的一部分，某个字也压住主体的一部分
-        if (kind === 'feed' && !(behind && before)) errs.push(`${v}-${kind} 穿插要两向：${behind ? '' : '主体没有挡住任何字；'}${before ? '' : '没有字压在主体前面'}`);
-        if (vis.subject < R.subject_min) errs.push(`${v}-${kind} 主体只露出 ${Math.round(vis.subject * 100)}%，至少 ${R.subject_min * 100}%`);
+        const vis = await visibility(p);
+        errs.push(...judge(vis, T.poster_check, `${v}-${kind}`, kind === 'feed'));   // 两向穿插只要求 2.35:1
         console.log(`  穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
       }
       const f = path.join(outDir, `${v}-${kind === 'feed' ? '235' : '1x1'}.png`);

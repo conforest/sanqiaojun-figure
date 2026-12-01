@@ -138,3 +138,20 @@ body>*{position:relative}
 .p-phone .sw.on{background:var(--hot)}.p-phone .sw.on:after{left:22px}
 /* 没有出口的流程图：主干独占整行，不留右侧空列 */
 .p-flow.solo .r,.p-flow.solo .gap{grid-template-columns:1fr 0 0}
+
+/* 原文高亮（quote）：法规、公告原话一行一段，焦点句描橙边，出处放最后 */
+.p-quote{margin-top:var(--sp-xl);display:flex;flex-direction:column;gap:var(--sp-m)}
+.p-quote p{font-size:var(--fs-body);line-height:1.6;color:var(--m-sub);padding:var(--sp-xs) 0 var(--sp-xs) var(--sp-m);border-left:6px solid var(--m-rule)}
+.p-quote p.focus{color:var(--m-text);font-weight:700;border-left-color:var(--hot)}
+.p-quote .from{font-size:var(--fs-note);color:var(--m-sub);margin-top:var(--sp-xs)}
+.p-quote .from:before{content:"—— "}
+
+/* 清单（checklist）：问一句、答一句，焦点条的序号填橙 */
+.p-check{margin-top:var(--sp-xl)}
+.p-check .it{display:flex;gap:var(--sp-m);align-items:flex-start;padding:var(--sp-m) 0;border-top:2px solid var(--m-rule)}
+.p-check .it:last-child{border-bottom:2px solid var(--m-rule)}
+.p-check .n{flex:none;width:calc(var(--fs-body) * 1.5);height:calc(var(--fs-body) * 1.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-note);font-weight:900;box-shadow:inset 0 0 0 3px var(--m-sub);color:var(--m-sub)}
+.p-check .q{font-size:var(--fs-body);font-weight:800;line-height:1.4}
+.p-check .a{font-size:var(--fs-body);color:var(--m-sub);line-height:1.45;margin-top:var(--sp-xs)}
+.p-check .it.focus .n{background:var(--hot);box-shadow:none;color:var(--on-hot)}
+.p-check .it.focus .a{color:var(--hot);font-weight:800}

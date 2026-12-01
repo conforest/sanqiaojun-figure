@@ -1,0 +1,101 @@
+{
+ "name": "persimmon",
+ "label": "柿橙 · 骨白纸（橙色压暗、去荧光，像印刷油墨）",
+ "version": "0.1.0",
+ "_about": "小绿书配色备选（2026-11-30）。颜色只在这里；去 AI 味：不用纯黑纯白、不用荧光渐变，焦点色只给一处。",
+ "color": {
+  "accent": {
+   "hot": "#C4532D",
+   "gradient": "linear-gradient(110deg,#C4532D,#C4532D)",
+   "soft": "rgba(196,83,45,.3)",
+   "ring": "rgba(196,83,45,.55)",
+   "glow": "rgba(196,83,45,.25)",
+   "tint": "#F3E2D6"
+  },
+  "on_accent": "#ffffff",
+  "page": {
+   "ink": "#ECE7DE",
+   "paper": "#ECE7DE"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#22201D",
+    "--m-sub": "#6F6860",
+    "--m-acc": "#6F6860",
+    "--m-bad": "#5B6670",
+    "--m-dim": "rgba(34,32,29,.4)",
+    "--m-fill": "#F4F0E9",
+    "--m-fill2": "#F4F0E9",
+    "--m-chipbg": "rgba(34,32,29,.06)",
+    "--m-rule": "rgba(34,32,29,.14)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(34,32,29,.4)",
+    "--m-line": "rgba(34,32,29,.14)",
+    "--m-inv": "#F4F0E9"
+   },
+   "paper": {
+    "--m-text": "#22201D",
+    "--m-sub": "#6F6860",
+    "--m-acc": "#6F6860",
+    "--m-bad": "#5B6670",
+    "--m-dim": "rgba(34,32,29,.4)",
+    "--m-fill": "#F4F0E9",
+    "--m-fill2": "#F4F0E9",
+    "--m-chipbg": "rgba(34,32,29,.06)",
+    "--m-rule": "rgba(34,32,29,.14)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(34,32,29,.4)",
+    "--m-line": "rgba(34,32,29,.14)",
+    "--m-inv": "#F4F0E9"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "生活",
+   "日常",
+   "工作流",
+   "效率",
+   "习惯"
+  ],
+  "mood": "还是橙，但是油墨橙，变化最小",
+  "family": "柿橙",
+  "tone": "light"
+ }
+}

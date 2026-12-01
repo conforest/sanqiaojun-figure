@@ -141,6 +141,54 @@
 
 配图需求单只写要读者看到什么，不绑定作图工具。用哪个 skill 出图，写在场景配置里（按需求类型或建议形式路由，比如图表类走 sanqiaojun-figure，场景插画走别的 skill）。一个 skill 画不了、或者要换风格，改配置即可，配图链和正文都不动。
 
+### 作图效果（2026-11-30）
+同一个配图节点可以用不同的**作图效果**出图。目录在 `catalog/effects.yaml`：
+| 效果 | 入口 | 样子 |
+| --- | --- | --- |
+| 信息图（默认） | `scripts/render.js` | 推文配图原来的样子，按节点的 form 从 `renderers.yaml` 选组件（流程、对照、界面……） |
+| 海报式 | `scripts/render_poster.js` | 一个巨型字 + 一个去色实物主体穿插 + 一处强调色 + 底部一段原话说明 |
+
+- **默认不变。** 没写的节点一律用「信息图」，推文配图、封面原来通过的效果都不动。
+- **逐个节点换。** 在这篇的 `effects.json` 里给节点写 `effect`、`theme`（从配色库挑）、`why`（为什么换），海报式再写 `poster` 块（大字、主体、标签、说明，位置单位 u = 画布高 / 100）。样例：[examples/watermark/effects.json](../examples/watermark/effects.json)，F11 从对照表换成海报式，对比 [effects-out/compare.png](../examples/watermark/effects-out/compare.png)。
+- **效果管怎么画，场景管画布。** 海报式在推文里用 `templates/wechat.json` 的 `poster` 画布（1080×1350），在小绿书里用 1080×1440 卡片；字号表和检查标准写在效果里，按场景的显示宽度换算。
+- **自检**：`python3 scripts/effects.py plan effects.json` 查效果在目录里、海报式写了 poster 块和理由、配色在配色库里且守配色规则；出图时再查字号、强调色只有一处、穿插露出比例、底部说明不压字。
+**一篇统一（本人 2026-11-30：「推文里应该统一，一个一种风格颜色就很乱」）**
+- **一篇一个配色家族。** `effects.json` 顶层写 `palette`（家族 + 各场景明暗 + why），或者 `theme`（全篇同一套）；封面、文中配图、小绿书都从这里取，节点不能另写配色。同一家族里各场景只能换明暗，强调色不变（比如推文白卡纸、小绿书黑卡纸）。
+- **文中以信息图为主，海报式最多 2 张，只给情绪类、记忆类节点**（开头定情绪、结尾留记忆）；讲道理、给证据的图用信息图。
+- **信息图跟着配色库走。** 用配色库里的主题出推文配图时，`render.js` 叠一层 `styles/post-print.css`：不发光、不渐变、不圆角卡片、不投影，照片去色，和海报式、小绿书是同一套语言。原来的 orange、teal 主题照旧。
+- **IP 水印融进画面。** 配色库主题出的推文配图去掉底部「三桥君 · AI 落地记录」署名行，换成背景大字（很淡、出血裁掉一部分；正放、倒置、斜放、镜面、竖排几种摆法按节点轮换），文件里写入作者信息用来溯源；海报式同样。配置在 `templates/wechat.json` 的 `ip_mark`，代码 `scripts/ipmark.js`、`styles/ipmark.css`。旧的 orange、teal 主题仍是署名行。
+- 水印篇整篇（推文、封面白卡纸，小绿书黑卡纸）：[examples/watermark/unified/whole.png](../examples/watermark/unified/whole.png)。
+
+**自动选（auto-v0.1，本人 2026-11-30：「该选什么作图、什么配色，都让规则自动判断、执行，持续迭代」）**
+```
+python3 scripts/auto_style.py run <文章目录> <输出目录>    # 自动选 → 出封面、推文配图、海报式、小绿书，全部自检
+python3 scripts/auto_style.py plan <文章目录> -o effects.auto.json   # 只看自动选了什么、为什么
+python3 scripts/auto_style.py record effects.auto.json effects.json   # 定稿和自动不一样时记成案例，以后按案例调规则
+```
+- 配色家族：各家族「适合的选题」词在正文里出现的次数（每词封顶 3）+ 标题加分，取最高。水印篇：推文橙 19 分（AI、豆包、开关、设置……），第二名孔版双色 9 分。
+- 明暗：推文、封面浅，小绿书深。
+- 效果：推文选中的配图里，第一张是情绪类、最后一张是记忆类的改海报式，其余信息图。
+- 新加的配色家族、作图效果写进 themes/、catalog/ 就自动进候选。规则数字在 `effects.yaml` 的 `auto` 段，改了要升版本、跑回归（tests 里有水印篇「自动 = 定稿」的回归）。
+- 海报式的版面（auto-v0.2）：`run` 时「待排版」的节点交给 `scripts/auto_poster.py`（单独跑：`python3 scripts/auto_poster.py <文章目录> F11`）：
+  - 主体：素材库 `catalog/subjects.yaml` 每个素材一串词（tags），数在这个节点文字里出现几次（每词封顶 3），取最高；同一篇用过的不再用。没有一个对得上就报「先补素材」，不硬凑。
+  - 大字：候选字来自标题、眉题、焦点那行和主体配得上的字（素材的 glyphs）；在标题 +3、在焦点 +2、主体配得上 +3、标题最后一个实字 +2、在眉题 +1，正文最常见的 10 个字 −3；虚字和已经做成标签的引号里的字不选。
+  - 标签：焦点那行有「」或规格 answer 里有 [ ] 就用它，否则用焦点那行的主语（7 字以内）；正文出现 2 次以上的大写英文缩写（如 AIGC）做划掉的标签。
+  - 说明：标题、眉题、每行「主语，结论。」都取配图规格原话；超过 3 行两条并一行。
+  - 版面：`catalog/poster_layouts.yaml` 里 6 个版面都来自已通过的海报（F11、小绿书 X4–X9）。先试和主体形状（竖长 / 横宽 / 方）对得上的，逐个真出图跑自检（大字露出 ≥ 70%、主体露出 ≥ 85%、说明不压大字 / 标签 / 主体、不出画布、IP 水印），只是大字压说明就把字缩到 0.85、0.72 再试；第一个全过的用，理由写进 effects.auto.json 的 layout_why。
+  - 水印篇回归：F11 自动挑的主体（手机）、大字（字）、版面（左字右机）和定稿一致；标签自动是「画面上那行字」，定稿是「AI 生成」（记成案例）。
+- 全篇海报式（auto-v0.4，本人 2026-12-01：「以后调用都是同一个 skill」「要按海报的底层设计逻辑作图，不是模仿」）：
+  - 每张配图都走 `render_poster.js` 一个入口。没写 poster 块的，按配图需求里的 `need.brief` 排（`scripts/poster_compose.js`），底层逻辑见 [poster-logic.md](poster-logic.md)。
+  - brief 是配图需求的预设字段，写需求时一起填、build 时自检；作图这边按需取用，缺了按固定规则补位（`scripts/brief.py fill`），不打回。
+  - 主角种类（大字、数字、词、对撞、手机、叠层）在 `catalog/poster_brief.yaml`；需要新的种类就当场新增：yaml 加一条 + poster_compose.js 加一个排法。
+  - 原来的信息图（render.js）保留，effects.json 顶层 `default: 信息图` 回到原来的出法。
+- 持续迭代（第三步）：
+  1. 每篇定稿后 `python3 scripts/auto_style.py record effects.auto.json effects.json`：自动和定稿不一样的地方（配色、明暗、效果、海报的主体 / 大字 / 标签 / 眉题 / 标题）记进 `catalog/auto_cases.jsonl`，带当时的规则版本。
+  2. 案例攒到同一类出现两三次，再改规则（effects.yaml 的 auto 段、subjects.yaml、poster_layouts.yaml），升版本号。一次只改一类，不为一个案例改。
+  3. 改规则前后各跑 `python3 scripts/auto_style.py regress`：所有有定稿的示例文章逐项比，一致率记进 `catalog/auto_history.jsonl`，并说和上次比变好还是变差；变差不合并。
+  4. 有了新的定稿文章就放进 examples/，回归集越来越大。auto-v0.2 起点：水印篇 10 项 9 项一致（90%）。
+
+- 加一种效果 = 在 `effects.yaml` 加一条 + 一个出图入口。
+
 ## 六、推文场景规则（wechat）
 
 沿用 wechat-v1 的结构，打分对象从「拍」换成「配图节点」，所以要升到 **wechat-v2**，用回归测试列出样例文章新旧差异给本人确认：

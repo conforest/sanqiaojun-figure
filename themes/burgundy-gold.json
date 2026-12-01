@@ -1,0 +1,102 @@
+{
+ "name": "burgundy-gold",
+ "label": "酒红底 · 米白字 · 古金（时间资产）",
+ "version": "0.1.0",
+ "_about": "2026-11-30：本人给的参考海报（别人用图文穿插海报提示词做的）里取的配色。颜色只在这里。",
+ "color": {
+  "accent": {
+   "hot": "#C9A063",
+   "gradient": "linear-gradient(110deg,#C9A063,#C9A063)",
+   "soft": "rgba(201,160,99,.3)",
+   "ring": "rgba(201,160,99,.55)",
+   "glow": "rgba(201,160,99,.25)",
+   "tint": "#5E2A1A"
+  },
+  "on_accent": "#3E080D",
+  "page": {
+   "ink": "#4A0B12",
+   "paper": "#4A0B12"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#F1E8DA",
+    "--m-sub": "#C7AAA0",
+    "--m-acc": "#C7AAA0",
+    "--m-bad": "#C7AAA0",
+    "--m-dim": "rgba(241,232,218,.4)",
+    "--m-fill": "#561019",
+    "--m-fill2": "#561019",
+    "--m-chipbg": "rgba(241,232,218,.06)",
+    "--m-rule": "rgba(241,232,218,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(241,232,218,.4)",
+    "--m-line": "rgba(241,232,218,.16)",
+    "--m-inv": "#561019"
+   },
+   "paper": {
+    "--m-text": "#F1E8DA",
+    "--m-sub": "#C7AAA0",
+    "--m-acc": "#C7AAA0",
+    "--m-bad": "#C7AAA0",
+    "--m-dim": "rgba(241,232,218,.4)",
+    "--m-fill": "#561019",
+    "--m-fill2": "#561019",
+    "--m-chipbg": "rgba(241,232,218,.06)",
+    "--m-rule": "rgba(241,232,218,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(241,232,218,.4)",
+    "--m-line": "rgba(241,232,218,.16)",
+    "--m-inv": "#561019"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "时间",
+   "价值",
+   "长期",
+   "复利",
+   "财富",
+   "人生"
+  ],
+  "mood": "酒红沉稳、古金点睛，有分量；适合讲价值、讲长期",
+  "family": "酒红古金",
+  "tone": "dark"
+ }
+}

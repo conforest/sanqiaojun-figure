@@ -1,0 +1,105 @@
+{
+ "name": "riso",
+ "label": "孔版印刷 · 荧光橙 + 群青墨（Risograph 双色）",
+ "version": "0.1.0",
+ "_about": "小绿书配色备选（2026-11-30）。颜色只在这里；去 AI 味：不用纯黑纯白、不用荧光渐变，焦点色只给一处。",
+ "color": {
+  "accent": {
+   "hot": "#FF5A36",
+   "gradient": "linear-gradient(110deg,#FF5A36,#FF5A36)",
+   "soft": "rgba(255,90,54,.3)",
+   "ring": "rgba(255,90,54,.55)",
+   "glow": "rgba(255,90,54,.25)",
+   "tint": "#FFE3DA"
+  },
+  "on_accent": "#ffffff",
+  "page": {
+   "ink": "#F1EEE6",
+   "paper": "#F1EEE6"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#1F2D5C",
+    "--m-sub": "#5D6585",
+    "--m-acc": "#5D6585",
+    "--m-bad": "#5D6585",
+    "--m-dim": "rgba(31,45,92,.4)",
+    "--m-fill": "#F7F5EF",
+    "--m-fill2": "#F7F5EF",
+    "--m-chipbg": "rgba(31,45,92,.06)",
+    "--m-rule": "rgba(31,45,92,.14)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(31,45,92,.4)",
+    "--m-line": "rgba(31,45,92,.14)",
+    "--m-inv": "#F7F5EF"
+   },
+   "paper": {
+    "--m-text": "#1F2D5C",
+    "--m-sub": "#5D6585",
+    "--m-acc": "#5D6585",
+    "--m-bad": "#5D6585",
+    "--m-dim": "rgba(31,45,92,.4)",
+    "--m-fill": "#F7F5EF",
+    "--m-fill2": "#F7F5EF",
+    "--m-chipbg": "rgba(31,45,92,.06)",
+    "--m-rule": "rgba(31,45,92,.14)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(31,45,92,.4)",
+    "--m-line": "rgba(31,45,92,.14)",
+    "--m-inv": "#F7F5EF"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "规则",
+   "法规",
+   "风险",
+   "警告",
+   "标识",
+   "义务",
+   "禁止",
+   "政策",
+   "避坑"
+  ],
+  "mood": "像一张印出来的告示：群青压得住，荧光橙只点一处",
+  "family": "孔版双色",
+  "tone": "light"
+ }
+}

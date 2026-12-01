@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 700">
+ <!-- 主体：一部手机，屏幕上是被截走、转发出去的那张图（去色，代码画）。给小绿书 X8 用 -->
+ <defs>
+  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfcfcf"/><stop offset=".15" stop-color="#f6f6f6"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset=".85" stop-color="#ededed"/><stop offset="1" stop-color="#b0b0b0"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#151515"/></linearGradient>
+  <clipPath id="sc"><rect x="32" y="36" width="296" height="628" rx="30"/></clipPath>
+  <filter id="sh" x="-20%" y="-10%" width="140%" height="125%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000" flood-opacity=".3"/></filter>
+ </defs>
+ <g filter="url(#sh)"><rect x="14" y="14" width="332" height="672" rx="46" fill="url(#bd)"/><rect x="26" y="28" width="308" height="644" rx="36" fill="#141414"/></g>
+ <g clip-path="url(#sc)">
+  <rect x="32" y="36" width="296" height="628" fill="#1d1d1d"/>
+  <rect x="32" y="180" width="296" height="300" fill="url(#sky)"/>
+  <circle cx="240" cy="270" r="40" fill="#f2f2f2"/>
+  <path d="M32 400 C90 360 140 366 190 386 C240 406 280 360 328 376 L328 480 L32 480 Z" fill="url(#hill)"/>
+  <path d="M32 440 C110 420 200 436 328 424 L328 480 L32 480 Z" fill="#0d0d0d"/>
+  <rect x="56" y="510" width="200" height="12" rx="6" fill="#4a4a4a"/><rect x="56" y="536" width="140" height="12" rx="6" fill="#3a3a3a"/>
+  <rect x="56" y="110" width="120" height="12" rx="6" fill="#4a4a4a"/>
+ </g>
+ <rect x="140" y="46" width="80" height="20" rx="10" fill="#050505"/>
+</svg>

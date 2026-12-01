@@ -1,0 +1,11 @@
+/* 海报式 · 按作图需求排版（scripts/poster_compose.js）用到的几个主角组件。和海报版同一套语言：细线、直角、实底错位阴影，不发光、不渐变 */
+.x-pcard .x-block{position:absolute;transform-origin:50% 50%;border:0}
+.x-pcard .x-block.subj{filter:grayscale(1) contrast(1.04)}
+.x-pcard .x-device .p-fig{margin:0}
+.x-pcard .x-device .p-pins{display:none}
+.x-pcard .x-tag.note{background:transparent;color:var(--m-text);font-size:var(--fs-body);font-weight:600;letter-spacing:.06em;padding:calc(var(--u) * .9) 0 0;box-shadow:inset 0 3px 0 var(--m-text)}
+.x-pcard .x-sheet{position:relative;height:calc(var(--u) * 24);background:var(--page);box-shadow:inset 0 0 0 3px var(--m-text),calc(var(--u) * .9) calc(var(--u) * .9) 0 var(--m-text);padding:calc(var(--u) * 2.4) calc(var(--u) * 3);display:flex;flex-direction:column;justify-content:space-between}
+.x-pcard .x-sheet .lb{font-family:var(--font-mono);font-size:var(--fs-body);color:var(--m-sub);letter-spacing:.1em}
+.x-pcard .x-sheet b{font-family:var(--font-display);font-weight:900;font-size:calc(var(--u) * 9);line-height:1;color:var(--m-text);letter-spacing:-.02em}
+.x-pcard .x-sheet b.focus{color:var(--hot)}
+.x-pcard .x-sheet.back{flex-direction:row;align-items:flex-end}

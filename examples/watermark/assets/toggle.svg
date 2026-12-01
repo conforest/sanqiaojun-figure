@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300">
+ <!-- 主体：一个拨到「关」的开关（去色，铬金属，代码画）。给小绿书 X6 用 -->
+ <defs>
+  <linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>
+  <radialGradient id="kn" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d6d6d6"/><stop offset=".8" stop-color="#8a8a8a"/><stop offset="1" stop-color="#bdbdbd"/></radialGradient>
+  <linearGradient id="bz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#e0e0e0"/></linearGradient>
+  <filter id="sh" x="-15%" y="-25%" width="130%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity=".3"/></filter>
+ </defs>
+ <g filter="url(#sh)">
+  <rect x="20" y="30" width="520" height="240" rx="120" fill="url(#bz)"/>
+  <rect x="40" y="50" width="480" height="200" rx="100" fill="url(#tr)"/>
+  <circle cx="140" cy="150" r="88" fill="url(#kn)"/>
+  <circle cx="140" cy="150" r="88" fill="none" stroke="#6a6a6a" stroke-width="2"/>
+ </g>
+ <text x="400" y="168" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="52" font-weight="700" fill="#8c8c8c" letter-spacing="6">OFF</text>
+</svg>

@@ -1,0 +1,101 @@
+{
+ "name": "blue-red",
+ "label": "蓝底白字 · 红线（INTERLOCK）",
+ "version": "0.1.0",
+ "_about": "2026-11-30：本人给的参考海报（别人用图文穿插海报提示词做的）里取的配色。颜色只在这里。",
+ "color": {
+  "accent": {
+   "hot": "#E5482F",
+   "gradient": "linear-gradient(110deg,#E5482F,#E5482F)",
+   "soft": "rgba(229,72,47,.3)",
+   "ring": "rgba(229,72,47,.55)",
+   "glow": "rgba(229,72,47,.25)",
+   "tint": "#3A2A6A"
+  },
+  "on_accent": "#FFFFFF",
+  "page": {
+   "ink": "#1F3DA8",
+   "paper": "#1F3DA8"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#F4F2EC",
+    "--m-sub": "#B9C2E4",
+    "--m-acc": "#B9C2E4",
+    "--m-bad": "#B9C2E4",
+    "--m-dim": "rgba(244,242,236,.4)",
+    "--m-fill": "#2747B4",
+    "--m-fill2": "#2747B4",
+    "--m-chipbg": "rgba(244,242,236,.06)",
+    "--m-rule": "rgba(244,242,236,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(244,242,236,.4)",
+    "--m-line": "rgba(244,242,236,.16)",
+    "--m-inv": "#2747B4"
+   },
+   "paper": {
+    "--m-text": "#F4F2EC",
+    "--m-sub": "#B9C2E4",
+    "--m-acc": "#B9C2E4",
+    "--m-bad": "#B9C2E4",
+    "--m-dim": "rgba(244,242,236,.4)",
+    "--m-fill": "#2747B4",
+    "--m-fill2": "#2747B4",
+    "--m-chipbg": "rgba(244,242,236,.06)",
+    "--m-rule": "rgba(244,242,236,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(244,242,236,.4)",
+    "--m-line": "rgba(244,242,236,.16)",
+    "--m-inv": "#2747B4"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "设计",
+   "趋势",
+   "观点",
+   "宣言",
+   "品牌"
+  ],
+  "mood": "满版克莱因蓝，白字最响，红线只点一处；最像一张杂志海报",
+  "family": "蓝底红线",
+  "tone": "dark"
+ }
+}

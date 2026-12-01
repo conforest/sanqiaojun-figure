@@ -1,0 +1,15 @@
+{
+ "scene": "video",
+ "version": "video-v0",
+ "label": "短视频画面（视频号 / 抖音竖屏）",
+ "status": "planned",
+ "_about": "只登记画布和显示大小，还没有作图入口。做短视频时在这里补 read_pt、layout 和 entry。",
+ "entry": null,
+ "dpr": 1,
+ "surface": "ink",
+ "canvas": {"main": {"label": "竖屏 9:16 全屏", "w": 1080, "h": 1920, "view_pt": 375}},
+ "read_pt": {},
+ "min_pt": 14,
+ "pad_ratio": {"x": 0.08, "y": 0.12},
+ "layout": "待定：上下各留出平台按钮和字幕的安全区"
+}

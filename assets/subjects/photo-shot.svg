@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470">
+ <!-- 主体：同一张图截屏后的新文件（去色，代码画）：画面一样（水印已经关掉），边框换成截图的虚线框，文件里那层没有了 -->
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#151515"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#ededed"/><stop offset="1" stop-color="#cfcfcf"/></radialGradient>
+ </defs>
+ <rect x="10" y="10" width="580" height="440" fill="#fbfbfb" stroke="#1b1511" stroke-width="3" stroke-dasharray="14 10"/>
+ <rect x="34" y="34" width="532" height="392" fill="url(#sky)"/>
+ <circle cx="380" cy="190" r="62" fill="url(#sun)"/>
+ <path d="M34 330 C120 270 190 280 260 312 C330 344 420 262 566 300 L566 426 L34 426 Z" fill="url(#hill)"/>
+ <path d="M34 372 C150 342 260 366 360 352 C450 340 520 356 566 350 L566 426 L34 426 Z" fill="#0d0d0d"/>
+</svg>

@@ -1,0 +1,103 @@
+{
+ "name": "ink-amber-light",
+ "label": "黑底琥珀 · 浅（米纸、墨字、深琥珀）",
+ "version": "0.1.0",
+ "_about": "2026-11-30：ink-amber 的另一档，配成一明一暗。强调色同色相，浅底压深、深底提亮。颜色只在这里。",
+ "color": {
+  "accent": {
+   "hot": "#C07612",
+   "gradient": "linear-gradient(110deg,#C07612,#C07612)",
+   "soft": "rgba(192,118,18,.3)",
+   "ring": "rgba(192,118,18,.55)",
+   "glow": "rgba(192,118,18,.25)",
+   "tint": "#F6E4C8"
+  },
+  "on_accent": "#F3EEE4",
+  "page": {
+   "ink": "#F3EEE4",
+   "paper": "#F3EEE4"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#151311",
+    "--m-sub": "#6B655C",
+    "--m-acc": "#6B655C",
+    "--m-bad": "#6B655C",
+    "--m-dim": "rgba(21,19,17,.4)",
+    "--m-fill": "#FAF7F1",
+    "--m-fill2": "#FAF7F1",
+    "--m-chipbg": "rgba(21,19,17,.06)",
+    "--m-rule": "rgba(21,19,17,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(21,19,17,.4)",
+    "--m-line": "rgba(21,19,17,.16)",
+    "--m-inv": "#FAF7F1"
+   },
+   "paper": {
+    "--m-text": "#151311",
+    "--m-sub": "#6B655C",
+    "--m-acc": "#6B655C",
+    "--m-bad": "#6B655C",
+    "--m-dim": "rgba(21,19,17,.4)",
+    "--m-fill": "#FAF7F1",
+    "--m-fill2": "#FAF7F1",
+    "--m-chipbg": "rgba(21,19,17,.06)",
+    "--m-rule": "rgba(21,19,17,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(21,19,17,.4)",
+    "--m-line": "rgba(21,19,17,.16)",
+    "--m-inv": "#FAF7F1"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "发布",
+   "新品",
+   "模型",
+   "评测",
+   "对比",
+   "性能",
+   "速度"
+  ],
+  "mood": "黑底最有电影感，琥珀色在信息流里最跳（浅底版）",
+  "family": "黑底琥珀",
+  "tone": "light"
+ }
+}

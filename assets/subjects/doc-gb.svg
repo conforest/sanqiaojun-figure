@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 600">
+ <!-- 主体：一份国家标准文件（去色，代码画）。给小绿书 X2 用 -->
+ <defs>
+  <filter id="sh" x="-15%" y="-10%" width="130%" height="125%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity=".26"/></filter>
+  <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset="1" stop-color="#e4e4e4"/></linearGradient>
+ </defs>
+ <g filter="url(#sh)">
+  <rect x="20" y="20" width="400" height="560" fill="url(#pg)"/>
+  <path d="M360 20 L420 80 L360 80 Z" fill="#c9c9c9"/><path d="M360 20 L420 80 L420 20 Z" fill="#9a9a9a" opacity=".0"/>
+ </g>
+ <rect x="56" y="60" width="210" height="16" fill="#2a2a2a"/>
+ <text x="56" y="128" font-family="DejaVu Sans Mono,monospace" font-size="30" font-weight="700" fill="#1a1a1a">GB 45438—2025</text>
+ <rect x="56" y="150" width="328" height="3" fill="#1a1a1a"/>
+ <rect x="56" y="188" width="300" height="20" fill="#3c3c3c"/>
+ <rect x="56" y="220" width="240" height="20" fill="#3c3c3c"/>
+ <g fill="#b4b4b4">
+  <rect x="56" y="280" width="328" height="9"/><rect x="56" y="304" width="310" height="9"/><rect x="56" y="328" width="328" height="9"/><rect x="56" y="352" width="200" height="9"/>
+  <rect x="56" y="396" width="328" height="9"/><rect x="56" y="420" width="290" height="9"/><rect x="56" y="444" width="320" height="9"/><rect x="56" y="468" width="160" height="9"/>
+ </g>
+ <rect x="56" y="512" width="150" height="9" fill="#7a7a7a"/>
+</svg>

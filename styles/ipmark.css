@@ -1,0 +1,7 @@
+/* IP 水印 · 背景大字（2026-11-30，本人：「第一眼不会被水印看烦，仔细看才注意到」）
+   IP 名做成版面里最大、最淡的一层：压在所有内容后面，出血裁掉一部分，颜色只比底色深一点点。
+   位置、字号、透明度写在场景模板 ip_mark 里，这里只用变量。 */
+.ip-ghost{position:absolute;z-index:0;pointer-events:none;user-select:none;white-space:nowrap;line-height:.82;color:var(--m-text);opacity:var(--ip-op);font-size:var(--ip-fs);font-family:var(--font-display);font-weight:900;letter-spacing:-.02em}
+.ip-ghost.latin{font-family:var(--font-display);font-weight:900;letter-spacing:.02em}
+.ip-ghost.v{writing-mode:vertical-rl}
+body>*:not(.ip-ghost){z-index:1}

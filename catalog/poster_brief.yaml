@@ -1,0 +1,17 @@
+# 海报式的作图需求（brief）：配图需求那边要给的东西（2026-12-01）。
+# 海报的底层逻辑：一张图只讲一句话；一个主角占画面一半以上，是这句话变成的看得见的东西；大小悬殊；大面积留白、出血、穿插；
+# 字少、压到底部；强调色只给一处。作图这边只按 brief 出图，不猜意思——缺了、超了，就打回给配图需求补（scripts/brief.py）。
+version: brief-v0.1
+fields:
+  line:   {need: true,  max_lines: 2, max_per_line: 11, desc: 这张图的一句话结论（底部大标题），看完只记住这句}
+  kicker: {need: false, max: 10, desc: 眉题，这张图在讲哪件事}
+  proof:  {need: true,  max_items: 3, max_each: 20, desc: 佐证，最多 3 行短句，每行一件事}
+  hero:   {need: true,  desc: 主角，这句话变成的看得见的东西，按 kind 填}
+# 主角的种类。每种：要填什么、强调色给谁。新的主角种类 = 这里加一条 + scripts/poster_compose.js 加一个排法
+heroes:
+  glyph:  {fields: {ch: 1, tag: 8}, optional: [object, tag], accent: 有 tag 给 tag，否则给大字, desc: 一个大字（这句话里的那个动词或名词），可配一个实物（catalog/subjects.yaml）}
+  number: {fields: {value: 4, tag: 8}, optional: [object, tag], accent: 数字, desc: 一个数字（5%、6 个月）}
+  word:   {fields: {text: 5}, max_lines: 2, accent: 带方括号的那行，没有就最后一行, desc: 一个词或短语直接做主角（不由你控制、AIGC）}
+  clash:  {fields: {a: 1, a_note: 8, b: 1, b_note: 8}, accent: b, desc: 两个字对撞，讲反差（在 / 没）}
+  device: {fields: {tag: 8, ch: 1}, optional: [ch], needs_spec: ui, accent: tag, desc: 一台去色的手机（界面取配图规格的 ui），标签指出要看的地方}
+  stack:  {fields: {top: 6, top_show: 8, bottom: 6, bottom_show: 8}, accent: bottom_show, desc: 叠在一起的两层（画面上 / 文件里），上面一层有的、下面一层还在的}

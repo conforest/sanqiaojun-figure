@@ -1,0 +1,39 @@
+# 作图效果目录（2026-11-30）：同一个配图节点，可以用不同的作图效果出图。
+# 每个配图节点默认用「信息图」：按类型走 renderers.yaml（推文配图原来的样子，不变）。
+# 想换效果，在这篇的 effects.json 里给那个节点写 effect，不改配图链、不改正文。
+# 加一种效果 = 在这里加一条 + 一个出图入口。效果管「怎么画」，场景模板（templates/*.json）管画布和手机上的显示大小。
+version: effects-v0.2
+default: 信息图
+# 一篇统一（本人 2026-11-30：「推文里应该统一，一个一种风格颜色就很乱」）：
+#   1. 一篇一套配色：effects.json 顶层写 theme（从配色库挑），封面、文中配图、小绿书都用它；节点不能另写配色
+#   2. 文中以信息图为主；海报式只给情绪类、记忆类节点（开头定情绪、结尾留记忆），一篇最多 2 张
+article: {one_theme: true, poster_need_types: [情绪, 记忆], poster_max: 2}
+# 自动选（scripts/auto_style.py，2026-11-30 本人：「该选什么作图、什么配色，都让规则自动判断、执行，持续迭代」）
+auto:
+  version: auto-v0.4
+  default_effect: 海报式   # 本人 2026-12-01：以后都走海报式一个入口；需求是什么图（type）就出什么版式，不再按节点挑风格
+  palette_score: {per_word_cap: 3, title_bonus: 2}   # 家族得分 = Σ 每个「适合的选题」词在正文出现次数（封顶 3）+ 标题里出现再加 2
+  tones: {wechat: light, cover: light, xiaolvshu: dark}   # 推文、封面长读用浅；小绿书在信息流里抢眼用深
+  poster: {opening: 情绪, closing: 记忆}   # 推文选中的图里：第一张是情绪类 → 海报式；最后一张是记忆类 → 海报式；其余信息图
+  # 海报式自动排版（scripts/auto_poster.py）：主体按 catalog/subjects.yaml 的 tags 和节点文字重合挑；大字按下面的分挑；版面从 catalog/poster_layouts.yaml 逐个试，第一个自检全过的用
+  poster_glyph: {title: 3, kicker: 1, focus: 2, subject_hint: 3, title_last: 2, common_penalty: 3, common_top: 10}
+  poster_subject: {per_tag_cap: 3}
+  poster_glyph_scale: [1, 0.85, 0.72]   # 只有大字压说明时，同一版面把大字缩小再试
+  poster_stop: 的了是在上下那这只就也被着不一个和与或吗呢吧啊么你我他它们后前里中把给让要会能还都又再已没有对
+effects:
+  信息图:
+    desc: 推文配图原来的样子：流程、对照、界面、架构、数字，按类型选组件
+    skill: sanqiaojun-figure
+    entry: scripts/render.js
+    by_form: true            # 组件按节点的 form 从 renderers.yaml 取
+  海报式:
+    desc: 海报语言（巨型字、颗粒纸感、细线、一处强调色、背景 IP 大字）。写了 poster 块 = 按块里的位置出；没写 = 按配图需求的 brief 自动排（scripts/poster_compose.js，主角种类见 catalog/poster_brief.yaml）
+    skill: sanqiaojun-figure
+    entry: scripts/render_poster.js
+    needs: [poster]          # 海报版要写 poster 块：大字、主体、标签、说明（位置单位 u = 画布高 / 100）；不写就要配图需求给 brief
+    palette: true            # 配色只能从配色库挑（scripts/palette.py），theme 必写
+    canvas: poster           # 用场景模板里名叫 poster 的画布
+    read_pt: {mid: 17, lead: 16, body: 14, meta: 9}
+    min_exempt: [".x-pmeta", ".x-ip", ".p-phone"]   # 手机界面按真实界面字号，和信息图的界面图一样豁免
+    check: {glyph_min: 0.7, subject_min: 0.85, touch: 0.97}
+    ip_mark: SANQIAOJUN

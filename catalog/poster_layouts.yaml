@@ -1,0 +1,49 @@
+# 海报式的版面库（2026-11-30）：每个版面都来自已经通过的海报（小绿书 X4–X9、推文 F11），位置单位 u = 画布高 / 100。
+# 自动排版（scripts/auto_poster.py）先挑形状和主体对得上的版面，逐个出图自检（大字露出、主体露出、说明不压字、不出界、IP 水印），第一个全过的就用。
+# shape：原版主体的形状（tall 竖长、wide 横宽、square 方）。focus / ghost：强调标签、划掉的标签放哪（没有 ghost 就不放）。
+version: layouts-v0.1
+layouts:
+  左字右机:   # 推文 F11
+    shape: tall
+    glyph: {left: -4, top: 8, size: 48}
+    subject: {left: 38, top: 8, w: 24, rotate: 6}
+    focus: {left: 50, top: 36, rotate: 6}
+    ghost: {left: 6, top: 55, rotate: -3}
+    deco: [{rules: 7, right: 0, top: 72}]
+    caption: {left: 7, bottom: 6, w: 70}
+  左字右物:   # 小绿书 X4
+    shape: square
+    glyph: {left: -4, top: 8, size: 52}
+    subject: {left: 42, top: 16, w: 32, rotate: 4}
+    focus: {left: 40, top: 13, rotate: 4}
+    ghost: {left: 6, top: 56, rotate: -3}
+    deco: [{rules: 7, left: 0, top: 44}]
+    caption: {left: 6, bottom: 6, w: 66}
+  字后放大:   # 小绿书 X5
+    shape: square
+    glyph: {left: -5, top: 5, size: 48}
+    subject: {left: 25, top: 13, w: 38, rotate: 0}
+    focus: {left: 34, top: 46, rotate: -4}
+    deco: [{ring: 24, left: -8, top: 50}]
+    caption: {left: 6, bottom: 6, w: 66}
+  上字下横:   # 小绿书 X6
+    shape: wide
+    glyph: {left: 18, top: 3, size: 50}
+    subject: {left: 4, top: 41, w: 56, rotate: -5}
+    focus: {left: 38, top: 64, rotate: -5}
+    deco: [{rules: 7, left: 0, top: 30}]
+    caption: {left: 6, bottom: 5, w: 63}
+  右字左横:   # 小绿书 X7
+    shape: wide
+    glyph: {right: -6, top: 5, size: 56}
+    subject: {left: 2, top: 26, w: 54, rotate: -6}
+    focus: {left: 30, top: 58, rotate: -3}
+    deco: [{ring: 22, left: 4, top: 6}]
+    caption: {left: 6, bottom: 6, w: 63}
+  上字压物:   # 小绿书 X9
+    shape: wide
+    glyph: {left: 14, top: 3, size: 48}
+    subject: {left: 6, top: 22, w: 46, rotate: 0}
+    focus: {left: 50, top: 27, rotate: 8}
+    deco: [{ring: 26, right: -10, top: 20}]
+    caption: {left: 6, bottom: 5, w: 66}

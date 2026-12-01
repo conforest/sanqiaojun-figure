@@ -1,0 +1,192 @@
+{
+ "scene": "xiaolvshu",
+ "version": "xiaolvshu-v0.3",
+ "label": "小绿书（公众号图片消息）",
+ "status": "online",
+ "entry": "scripts/render_xiaolvshu.js",
+ "_about": "一组 3:4 竖卡，读者左右滑着看，看卡的时候卡片铺满屏幕宽。字号从「卡片在手机上显示多宽」倒推。颜色不在这里（themes/*.json）。改数字要升版本。",
+ "dpr": 2,
+ "surface": "paper",
+ "canvas": {
+  "card": {
+   "label": "3:4 卡片（滑着看，铺满屏宽）",
+   "w": 1080,
+   "h": 1440,
+   "view_pt": 375
+  },
+  "thumb": {
+   "label": "首图在信息流里的缩略显示（按约一半屏宽估计，待实测）",
+   "w": 1080,
+   "h": 1440,
+   "view_pt": 180
+  },
+  "poster": {
+   "label": "海报式（同卡片）",
+   "w": 1080,
+   "h": 1440,
+   "view_pt": 375
+  }
+ },
+ "read_pt": {
+  "mega": 88,
+  "xl": 34,
+  "big": 22,
+  "mid": 17,
+  "lead": 16,
+  "body": 14,
+  "note": 13,
+  "meta": 9,
+  "_about": "越大越细：mega 200、xl 300、big 300、mid 400、正文 400，小字（meta）500 等宽"
+ },
+ "min_pt": 13,
+ "thumb_min_pt": 9,
+ "pad_ratio": {
+  "x": 0.085,
+  "y": 0.085
+ },
+ "pages": {
+  "min": 3,
+  "max": 9,
+  "_about": "平台一组最多 20 张；我们限 9 张：一张卡一个判断，超过 9 张读者滑不完"
+ },
+ "copy": {
+  "title_max": 20,
+  "text_max": 1000,
+  "text_aim": [
+   200,
+   600
+  ],
+  "_about": "标题和正文字数上限按平台估计，发之前在后台核一次"
+ },
+ "layout": {
+  "cover": "图文穿插海报（同封面 D 的规则）：两个大字左上、右下错开；主体从顶上吊下来，挂在左下、两字之间：灯罩压住上面那个字的底边（主体挡字），焦点字的左边压回灯罩的右沿（字压主体）；灯泡不许被挡",
+  "card": "眉题行（这页讲什么 + 页码，等宽小字，下面一道黑细线）/ 标题（大而细）/ 一种版式，行高拉开撑满 / 收尾句（上面一道黑细线）。没有页脚署名，不用圆角卡片、阴影、渐变",
+  "poster": {
+   "_about": "单位 u = 卡片高 / 100。位置按字算，不手摆",
+   "glyph_u": 46,
+   "first": {
+    "left": 3,
+    "top": 6
+   },
+   "last": {
+    "right": -4,
+    "top": 50
+   },
+   "subject": {
+    "_about": "cx = 主体中线在画布宽的百分比；rim = 灯罩下沿的高（u）；height = 主体高（u）；吊线自动接到画布顶",
+    "cx_pct": 38.5,
+    "rim": 64,
+    "height": 50,
+    "rim_at": 0.711
+   },
+   "ring": {
+    "d": 36
+   },
+   "subline": {
+    "left": 6,
+    "bottom": 5
+   }
+  },
+  "recipes": {
+   "statement": "原文 + 一个大数字",
+   "layers": "分层：在哪、能不能关 | 装着什么",
+   "ledger": "高行账本：编号 / 做了什么 / 结果",
+   "matrix": "四格",
+   "pipeline": "竖排流程",
+   "split": "上下两块（一块不用管、一块要做）",
+   "survivor": "丢了的划掉，留下的那个是焦点",
+   "checklist": "收尾清单：问一句答一句"
+  },
+  "rhythm": "9 张里至少 6 种版式，同一种版式不连着用"
+ },
+ "poster_check": {
+  "glyph_min": 0.7,
+  "subject_min": 0.85,
+  "touch": 0.97
+ },
+ "min_exempt": [
+  ".x-meta",
+  ".x-ip",
+  ".n",
+  ".x-pmeta"
+ ],
+ "ip_mark": {
+  "_about": "IP 水印：画面上是背景大字（多种摆法轮换，相邻不重复；很淡、出血裁掉一部分；第一眼看不出、细看认得出），文件里写入作者信息用来溯源。只在配色库主题里用（推文旧的 orange、teal 主题仍是底部署名行）",
+  "opacity": {
+   "light": 0.05,
+   "dark": 0.035
+  },
+  "variants": [
+   {
+    "name": "竖排 · 贴右边",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "vertical": true,
+    "size_w": 0.26,
+    "at": {
+     "right": -0.035,
+     "top": 0.03
+    }
+   },
+   {
+    "name": "倒置竖排 · 贴左边",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "vertical": true,
+    "rotate": 180,
+    "size_w": 0.26,
+    "at": {
+     "left": -0.035,
+     "bottom": 0.03
+    }
+   },
+   {
+    "name": "正放 · 压底边",
+    "text": "三桥君",
+    "size_w": 0.34,
+    "at": {
+     "right": -0.08,
+     "bottom": -0.28
+    }
+   },
+   {
+    "name": "斜放 · 拼音",
+    "text": "sanqiaojun",
+    "latin": true,
+    "size_w": 0.22,
+    "rotate": -12,
+    "at": {
+     "left": -0.15,
+     "bottom": 0.26
+    }
+   },
+   {
+    "name": "镜面 · 压顶边",
+    "text": "三桥君",
+    "size_w": 0.32,
+    "mirror": true,
+    "at": {
+     "left": -0.06,
+     "top": -0.32
+    }
+   }
+  ],
+  "check": {
+   "op_max": 0.08,
+   "op_min": 0.025,
+   "shown_min": 0.4,
+   "shown_max": 0.97
+  },
+  "meta": {
+   "Author": "三桥君 SANQIAOJUN",
+   "Copyright": "三桥君 · AI 落地记录",
+   "Source": "sanqiaojun-figure"
+  }
+ },
+ "density": {
+  "cover_min": 0.75,
+  "gap_max": 0.15,
+  "_about": "内页卡：内容从上到下要撑满 ≥ 75% 画布高；任何一段空白不超过 15% 画布高（216px）。不许用上下留空把内容挤到中间"
+ },
+ "focus_max": 1
+}

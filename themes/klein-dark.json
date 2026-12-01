@@ -1,0 +1,101 @@
+{
+ "name": "klein-dark",
+ "label": "克莱因蓝 · 深（夜蓝底、骨白字、亮克莱因蓝）",
+ "version": "0.1.0",
+ "_about": "2026-11-30：klein 的另一档，配成一明一暗。强调色同色相，浅底压深、深底提亮。颜色只在这里。",
+ "color": {
+  "accent": {
+   "hot": "#5A78FF",
+   "gradient": "linear-gradient(110deg,#5A78FF,#5A78FF)",
+   "soft": "rgba(90,120,255,.3)",
+   "ring": "rgba(90,120,255,.55)",
+   "glow": "rgba(90,120,255,.25)",
+   "tint": "#1E2A66"
+  },
+  "on_accent": "#10152E",
+  "page": {
+   "ink": "#10152E",
+   "paper": "#10152E"
+  },
+  "surfaces": {
+   "ink": {
+    "--m-text": "#EFEBE3",
+    "--m-sub": "#9EA3BD",
+    "--m-acc": "#9EA3BD",
+    "--m-bad": "#9EA3BD",
+    "--m-dim": "rgba(239,235,227,.4)",
+    "--m-fill": "#171D3C",
+    "--m-fill2": "#171D3C",
+    "--m-chipbg": "rgba(239,235,227,.06)",
+    "--m-rule": "rgba(239,235,227,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(239,235,227,.4)",
+    "--m-line": "rgba(239,235,227,.16)",
+    "--m-inv": "#171D3C"
+   },
+   "paper": {
+    "--m-text": "#EFEBE3",
+    "--m-sub": "#9EA3BD",
+    "--m-acc": "#9EA3BD",
+    "--m-bad": "#9EA3BD",
+    "--m-dim": "rgba(239,235,227,.4)",
+    "--m-fill": "#171D3C",
+    "--m-fill2": "#171D3C",
+    "--m-chipbg": "rgba(239,235,227,.06)",
+    "--m-rule": "rgba(239,235,227,.16)",
+    "--m-shadow": "none",
+    "--m-wire": "rgba(239,235,227,.4)",
+    "--m-line": "rgba(239,235,227,.16)",
+    "--m-inv": "#171D3C"
+   }
+  }
+ },
+ "type": {
+  "title": 44,
+  "body": 27,
+  "caption": 18,
+  "small": 15,
+  "label": 22,
+  "num": 150,
+  "brand": 17,
+  "lh": 1.55
+ },
+ "space": {
+  "xs": 8,
+  "s": 14,
+  "m": 22,
+  "l": 34,
+  "xl": 52
+ },
+ "radius": {
+  "card": 18,
+  "chip": 10,
+  "device": 40
+ },
+ "line": {
+  "width": 2.6,
+  "arrow_scale": 1.45
+ },
+ "font": {
+  "zh": "\"Noto Sans SC\",\"PingFang SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "display": "\"Noto Sans CJK SC\",\"Noto Sans SC\",\"WenQuanYi Zen Hei\",sans-serif",
+  "brand_serif": "Newsreader,Georgia,serif",
+  "mono": "\"JetBrains Mono\",\"SF Mono\",\"DejaVu Sans Mono\",monospace"
+ },
+ "brand": {
+  "name": "SANQIAOJUN",
+  "tagline": "AI PRODUCT PRACTICE"
+ },
+ "palette": {
+  "fits": [
+   "产品",
+   "设计",
+   "体验",
+   "交互",
+   "理性"
+  ],
+  "mood": "完全不用橙，蓝是唯一的强调，干净、克制（深底版）",
+  "family": "克莱因蓝",
+  "tone": "dark"
+ }
+}

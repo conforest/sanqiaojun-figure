@@ -30,7 +30,7 @@ node scripts/render_cover.js cover-need.json out/ --text 正文.md --title "选�
 | 层 | 文件 | 管什么 |
 | --- | --- | --- |
 | 令牌 | `themes/*.json` | 颜色、字体。封面不另设颜色 |
-| 场景模板 | `templates/cover.json` | 画布、手机上的显示大小、字号（pt）、留白比例、三个方案的版式 |
+| 场景模板 | `templates/cover.json`（各场景模板见 [scenes.md](scenes.md)） | 画布、手机上的显示大小、字号（pt）、留白比例、三个方案的版式 |
 | 样式 | `styles/cover.css` | 只用变量，测试会查有没有写死色值 |
 | 出图 | `scripts/render_cover.js` | 按模板算尺寸、拼版、自检 |
 
