@@ -67,5 +67,45 @@
    "surface": "paper"
   }
  },
- "layout": "2.35:1 和 1:1 各排各的，四个方案见 variants；上传图 3.35:1 横拼"
+ "layout": "2.35:1 和 1:1 各排各的，四个方案见 variants；上传图 3.35:1 横拼",
+ "ip_mark": {
+  "_about": "IP 水印（封面，2026-12-02 补上；本人：所有图都要有）：和小绿书、视频同一套背景大字。2.35:1 横图用第 1 种（正放压底边），1:1 用第 2 种（竖排贴右边）。",
+  "opacity": {
+   "light": 0.05,
+   "dark": 0.035
+  },
+  "variants": [
+   {
+    "name": "正放 · 压底边",
+    "text": "三桥君",
+    "size_w": 0.3,
+    "at": {
+     "right": -0.04,
+     "bottom": -0.3
+    }
+   },
+   {
+    "name": "竖排 · 贴右边",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "vertical": true,
+    "size_w": 0.26,
+    "at": {
+     "right": -0.035,
+     "top": 0.03
+    }
+   }
+  ],
+  "check": {
+   "op_max": 0.08,
+   "op_min": 0.025,
+   "shown_min": 0.4,
+   "shown_max": 0.97
+  },
+  "meta": {
+   "Author": "三桥君 SANQIAOJUN",
+   "Copyright": "三桥君 · AI 落地记录",
+   "Source": "sanqiaojun-figure"
+  }
+ }
 }

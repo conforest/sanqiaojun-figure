@@ -80,7 +80,7 @@ async function main() {
   const htmlOf = pg => pg.recipe === 'poster'
     ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}</style></head><body class="c-poster x-cover x-pcard">${posterCard(pg, N.pages.indexOf(pg), N.pages.length, ipmark.html(T.ip_mark, C.w, ipmark.toneOf(ROOT, theme), N.pages.indexOf(pg)), base)}</body></html>`
     : pg.role === 'cover'
-    ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}</style></head><body class="c-poster x-cover">${cover(pg, T, base)}</body></html>`
+    ? `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('cover.css')}${css('xiaolvshu.css')}${css('ipmark.css')}</style></head><body class="c-poster x-cover">${ipmark.html(T.ip_mark, C.w, ipmark.toneOf(ROOT, theme), N.pages.indexOf(pg))}${cover(pg, T, base)}</body></html>`
     : `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css('xiaolvshu.css')}</style></head><body class="${T.surface} x-card">${card(pg, N.pages.indexOf(pg), N.pages.length, T.ip_mark?.text)}</body></html>`;
   for (const pg of N.pages) {
     const p = await b.newPage({ viewport: { width: C.w, height: C.h }, deviceScaleFactor: T.dpr }), isCover = pg.role === 'cover';

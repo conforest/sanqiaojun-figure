@@ -73,7 +73,7 @@ function poster(P, kind, base) {
 }
 
 function page(T, c, v, kind, vars) {
-  if (T.variants[v].visual === 'poster') return `<html><head><meta charset="utf-8"><style>${vars}</style></head><body class="c-${kind} c-poster"><div class="c-wrap">${poster(c.styles[kind].poster, kind, c.base)}</div></body></html>`;
+  if (T.variants[v].visual === 'poster') return `<html><head><meta charset="utf-8"><style>${vars}${IPCSS}</style></head><body class="c-${kind} c-poster">${ghost(T, c, kind)}<div class="c-wrap">${poster(c.styles[kind].poster, kind, c.base)}</div></body></html>`;
   const V = T.variants[v], C = T.canvas[kind], ls = lines(c.cover_text, T.text.lines_max);
   const titleFocus = V.visual === 'question' ? c.focus : null;       // 一张图一个焦点：有符号时焦点给符号，标题不上渐变
   const title = `<div class="c-title">${ls.map(l => hot(l, titleFocus)).join('\n')}</div>`;
@@ -83,7 +83,7 @@ function page(T, c, v, kind, vars) {
     body = V.visual === 'question' ? text : text + VIS[V.visual](c, true);
   } else body = VIS[V.share](c, false);   // 1:1 按 C2 需求：只放符号
   const cls = kind === 'feed' ? `c-feed${V.visual === 'question' ? ' c-solo' : ''}` : 'c-share';
-  return `<html><head><meta charset="utf-8"><style>${vars}</style></head><body class="${cls}"><div class="c-wrap">${body}</div></body></html>`;
+  return `<html><head><meta charset="utf-8"><style>${vars}${IPCSS}</style></head><body class="${cls}">${ghost(T, c, kind)}<div class="c-wrap">${body}</div></body></html>`;
 }
 
 function sizeVars(T, kind) {
@@ -93,7 +93,9 @@ function sizeVars(T, kind) {
   return { css: ':root{' + Object.entries(v).map(([a, b]) => `${a}:${b}`).join(';') + '}', minPx: Math.round(T.min_pt / k) };
 }
 
-const { visibility, judge } = require('./poster');
+const { visibility, judge } = require('./poster'), ipmark = require('./ipmark');
+const IPCSS = fs.readFileSync(path.join(ROOT, 'styles', 'ipmark.css'), 'utf8');
+const ghost = (T, c, kind) => ipmark.html(T.ip_mark, T.canvas[kind].w, c.tone, kind === 'feed' ? 0 : 1);   // IP 水印：2.35:1 用第 1 种，1:1 用第 2 种
 
 async function main() {
   const a = process.argv.slice(2), th0 = opt(a, '--theme', 'orange'), only = opt(a, '--variant', null), textFile = opt(a, '--text', null), artTitle = opt(a, '--title', '');
@@ -112,7 +114,7 @@ async function main() {
   }
   const css = fs.readFileSync(path.join(ROOT, 'styles', 'cover.css'), 'utf8');
   const colorsOf = sf => execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, sf]).toString(), colors = colorsOf(T.surface);
-  c.base = path.dirname(path.resolve(specFile));
+  c.base = path.dirname(path.resolve(specFile)); c.tone = ipmark.toneOf(ROOT, theme);
   const variants = Object.keys(T.variants).filter(v => !only || v === only);
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch(), meta = {};
@@ -137,8 +139,9 @@ async function main() {
         errs.push(...judge(vis, T.poster_check, `${v}-${kind}`, kind === 'feed'));   // 两向穿插只要求 2.35:1
         console.log(`  穿插：大字露出 ${vis.glyphs.map(r => Math.round(r * 100) + '%').join(' / ')}，主体露出 ${Math.round(vis.subject * 100)}%`);
       }
+      errs.push(...await ipmark.check(p, T.ip_mark, `${v}-${kind}`));
       const f = path.join(outDir, `${v}-${kind === 'feed' ? '235' : '1x1'}.png`);
-      await p.screenshot({ path: f }); await p.close(); files[kind] = f;
+      await p.screenshot({ path: f }); await p.close(); files[kind] = f; ipmark.stamp(f, T.ip_mark, { Title: c.cover_text });
       console.log(`${v} ${kind} → ${f}  (${C.w * T.dpr}×${C.h * T.dpr})`);
     }
     // 上传用拼图 3.35:1：左 2.35:1、右 1:1，两块各自设计，公众号「编辑封面」里分别框选（接口裁剪框 pic_crop_235_1 / pic_crop_1_1）
@@ -146,7 +149,7 @@ async function main() {
     const p = await b.newPage({ viewport: { width: W, height: F.h }, deviceScaleFactor: T.dpr });
     const img = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
     await p.setContent(`<html><head><style>body{margin:0;display:flex}img{display:block}</style></head><body><img src="${img(files.feed)}" width="${F.w}" height="${F.h}"><img src="${img(files.share)}" width="${S.w}" height="${S.h}"></body></html>`);
-    const up = path.join(outDir, `${v}-upload.png`); await p.screenshot({ path: up }); await p.close();
+    const up = path.join(outDir, `${v}-upload.png`); await p.screenshot({ path: up }); await p.close(); ipmark.stamp(up, T.ip_mark, { Title: c.cover_text });
     const r6 = n => +n.toFixed(6);
     meta[v] = { label: T.variants[v].label, feed: path.basename(files.feed), share: path.basename(files.share), upload: path.basename(up), upload_ratio: `${r6(W / F.h)}:1`,
       pic_crop_235_1: `0_0_${r6(F.w / W)}_1`, pic_crop_1_1: `${r6(F.w / W)}_0_1_1` };
