@@ -7,18 +7,18 @@ const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'wechat.json')
 async function main() {
   const argv = process.argv.slice(2), ti = argv.indexOf('--theme'), th0 = ti >= 0 ? argv.splice(ti, 2)[1] : 'orange';
   // --theme 可以直接给这篇的 effects.json：按配色家族取推文那一档明暗
-  const theme = th0.endsWith('.json') ? JSON.parse(execFileSync('python3', [path.join(HERE, 'palette.py'), 'resolve', th0, 'wechat']).toString()).name : th0;
+  const theme = th0.endsWith('.json') ? JSON.parse(execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'palette.py'), 'resolve', th0, 'wechat']).toString()).name : th0;
   const [specFile, outDir] = argv; let specs = JSON.parse(fs.readFileSync(specFile, 'utf8'));
   // 也能直接吃 image-skill 的 images.json：{images:[{id,type,data,status}]}
   if (specs.images) specs = specs.images.filter(i => i.data && i.mode === 'auto').map(i => ({ id: i.id, type: i.type, data: i.data, surface: i.surface, look: i.look }));
   // 配色库里的主题（带 palette）：叠一层印刷感样式，和小绿书、海报式同一套语言；推文原来的 orange、teal 照旧
-  const lib = !JSON.parse(execFileSync('python3', [path.join(HERE, 'palette.py'), 'check', theme]).toString()).some(e => e.includes('不在配色库'));
-  const sizes = execFileSync('python3', [path.join(HERE, 'rules.py')]).toString(), css = fs.readFileSync(path.join(ROOT, 'styles', 'post.css'), 'utf8') + (lib ? fs.readFileSync(path.join(ROOT, 'styles', 'post-print.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'styles', 'ipmark.css'), 'utf8') : '');
+  const lib = !JSON.parse(execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'palette.py'), 'check', theme]).toString()).some(e => e.includes('不在配色库'));
+  const sizes = execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'rules.py')]).toString(), css = fs.readFileSync(path.join(ROOT, 'styles', 'post.css'), 'utf8') + (lib ? fs.readFileSync(path.join(ROOT, 'styles', 'post-print.css'), 'utf8') + fs.readFileSync(path.join(ROOT, 'styles', 'ipmark.css'), 'utf8') : '');
   fs.mkdirSync(outDir, { recursive: true });
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 600 }, deviceScaleFactor: 2 });
   for (const s of specs) {
     const surface = s.surface || 'ink';
-    const colors = execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, surface]).toString() + execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, 'paper']).toString().replace(':root', '.p-phone .scr');
+    const colors = execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'tokens_css.py'), theme, surface]).toString() + execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'tokens_css.py'), theme, 'paper']).toString().replace(':root', '.p-phone .scr');
     const d = s.data;
     const body = `${lib ? ipmark.html(W.ip_mark, 1080, ipmark.toneOf(ROOT, theme), /^F\d+$/.test(s.id) ? +s.id.slice(1) : specs.indexOf(s)) : ''}<div class="p-title">${hot(d.title)}</div>${d.sub ? `<div class="p-sub">${esc(d.sub)}</div>` : ''}${L[s.type](d, s.look)}${d.answer ? `<div class="p-answer">${hot(d.answer)}</div>` : ''}${lib ? '' : `<div class="p-sign"><b>三桥君</b><span>${esc(d.sign || 'AI 落地记录')}</span></div>`}`;
     const html = `<html><head><meta charset="utf-8"><style>${colors}${sizes}${css}</style></head><body class="${surface}${lib ? ' print' : ''}">${body}</body></html>`;

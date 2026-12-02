@@ -6,7 +6,7 @@ const { R, card, esc } = require('./card_recipes'), { visibility, judge, caption
 const HERE = __dirname, ROOT = path.join(HERE, '..');
 const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
 const norm = s => String(s).replace(/[\s“”"「」『』·]/g, '');
-const py = (...a) => execFileSync('python3', a).toString();
+const py = (...a) => execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), a).toString();
 
 // 需求自检：张数、首图、每个认知节点都落在卡上、配图节点存在、文案字数和叫法
 function checkNeed(N, T, base) {

@@ -100,7 +100,7 @@ const ghost = (T, c, kind) => ipmark.html(T.ip_mark, T.canvas[kind].w, c.tone, k
 async function main() {
   const a = process.argv.slice(2), th0 = opt(a, '--theme', 'orange'), only = opt(a, '--variant', null), textFile = opt(a, '--text', null), artTitle = opt(a, '--title', '');
   // --theme 可以直接给这篇的 effects.json：按配色家族取封面那一档明暗
-  const theme = th0.endsWith('.json') ? JSON.parse(execFileSync('python3', [path.join(HERE, 'palette.py'), 'resolve', th0, 'cover']).toString()).name : th0;
+  const theme = th0.endsWith('.json') ? JSON.parse(execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'palette.py'), 'resolve', th0, 'cover']).toString()).name : th0;
   const [specFile, outDir] = a, N = JSON.parse(fs.readFileSync(specFile, 'utf8')), c = fromNeed(N), T = JSON.parse(fs.readFileSync(path.join(ROOT, 'templates', 'cover.json'), 'utf8'));
   const errs = checkNeed(N);
   for (const n of N.nodes) { const P = n.form.styles?.poster; if (P && n.slot === 'feed' && ([...P.display].length < 2 || [...P.display].length > 8)) errs.push(`${n.fid} 海报大字 ${[...P.display].length} 个，应 2 到 8 个（短、准、狠）`); }
@@ -113,7 +113,7 @@ async function main() {
     for (const w of words) if (!text.includes(norm(w))) errs.push(`「${w}」正文里没有，图和正文叫法要一致`);
   }
   const css = fs.readFileSync(path.join(ROOT, 'styles', 'cover.css'), 'utf8');
-  const colorsOf = sf => execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, sf]).toString(), colors = colorsOf(T.surface);
+  const colorsOf = sf => execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'tokens_css.py'), theme, sf]).toString(), colors = colorsOf(T.surface);
   c.base = path.dirname(path.resolve(specFile)); c.tone = ipmark.toneOf(ROOT, theme);
   const variants = Object.keys(T.variants).filter(v => !only || v === only);
   fs.mkdirSync(outDir, { recursive: true });
@@ -157,7 +157,7 @@ async function main() {
   fs.writeFileSync(path.join(outDir, 'covers.json'), JSON.stringify({ template: T.version, theme, cover_text: c.cover_text, variants: meta }, null, 1));
   // 预览：按手机上的真实显示大小（2.35:1 宽 343pt，1:1 宽 56pt）摆出信息流卡片和转发卡片
   const P = await b.newPage({ viewport: { width: 390 * variants.length + 40, height: 600 }, deviceScaleFactor: 2 });
-  const paper = execFileSync('python3', [path.join(HERE, 'tokens_css.py'), theme, 'paper']).toString();
+  const paper = execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'tokens_css.py'), theme, 'paper']).toString();
   const col = v => `<div class="col"><div class="tag">${esc(T.variants[v].label)}</div>
     <div class="feed"><img src="${'data:image/png;base64,' + fs.readFileSync(path.join(outDir, meta[v].feed)).toString('base64')}"><div class="t">${esc(artTitle || c.cover_text)}</div></div>
     <div class="cap">转发给朋友时</div><div class="share"><div><div class="t">${esc(artTitle || c.cover_text)}</div><div class="s">三桥君</div></div><img src="${'data:image/png;base64,' + fs.readFileSync(path.join(outDir, meta[v].share)).toString('base64')}"></div></div>`;
