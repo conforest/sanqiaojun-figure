@@ -1,5 +1,5 @@
 // IP 水印 · 背景大字（2026-11-30）：出图入口共用。本人：「注意力不在水印上，第一眼看不到；要溯源时知道是我们做的」。
-// 1. 画面上：IP 名是版面里最大、最淡的一层，压在所有内容后面、出血裁掉一部分。摆法有好几种（正放、竖排、倒置、斜放、镜面），
+// 1. 画面上：IP 名是版面里最大、最淡的一层，压在所有内容后面、出血裁掉一部分。摆法有好几种（竖排拼音、倒置、斜放、镜面；中文不正放），
 //    写在场景模板 ip_mark.variants；一组图按顺序轮换，相邻不重复，看起来是设计的一部分，不是同一个戳反复盖。
 // 2. 文件里：每张 PNG 写入作者信息（scripts/png_meta.py），画面上看不见，要溯源时一查就有。
 // variant 字段：text、latin、vertical、rotate（度）、mirror（左右镜像）、size_w（字号 = 画布宽 × 它）、
@@ -28,6 +28,8 @@ async function check(p, M, label) {
   });
   if (!r) return [`${label} 没有 IP 水印`];
   const e = [];
+  const v = variants(M).find(x => (x.name || '') === r.v) || {};   // 本人 2026-12-02：中文正放第一眼会被读出来、抢海报本身；只许倒置、镜像、斜放
+  if (/[\u4e00-\u9fff]/.test(v.text || '') && !v.mirror && !(v.rotate && v.rotate % 360)) e.push(`${label} IP 水印中文正放（${r.v}），会被一眼读出来；改成倒置、镜像或斜放`);
   if (C.op_max && r.op > C.op_max) e.push(`${label} IP 水印太显眼（透明度 ${r.op}，最多 ${C.op_max}）`);
   if (C.op_min && r.op < C.op_min) e.push(`${label} IP 水印淡到看不见（透明度 ${r.op}，至少 ${C.op_min}）`);
   if (C.shown_min && r.shown < C.shown_min) e.push(`${label} IP 水印（${r.v}）裁掉太多，只露出 ${Math.round(r.shown * 100)}%，至少 ${C.shown_min * 100}%`);
