@@ -1,0 +1,51 @@
+{
+ "template": "video-v0.1",
+ "theme": "orange-card",
+ "frames": [
+  {
+   "id": "F1",
+   "file": "F1.png",
+   "lines": [
+    "S1"
+   ]
+  },
+  {
+   "id": "F2",
+   "file": "F2.png",
+   "lines": [
+    "S2"
+   ]
+  },
+  {
+   "id": "F3",
+   "file": "F3.png",
+   "lines": [
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "id": "F4",
+   "file": "F4.png",
+   "lines": [
+    "S5"
+   ]
+  },
+  {
+   "id": "F5",
+   "file": "F5.png",
+   "lines": [
+    "S6",
+    "S7",
+    "S8"
+   ]
+  },
+  {
+   "id": "F6",
+   "file": "F6.png",
+   "lines": [
+    "S9"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "scene": "video-cover",
+ "version": "video-cover-v0.3",
+ "label": "视频号封面",
+ "status": "online",
+ "entry": "scripts/render_poster.js",
+ "_about": "视频号封面场景模板（2026-12-02 v0.3）。只出一张 9:16 海报式封面（同推文封面 D 图文穿插：巨型字是画面、一个主体、一处强调色）。安全区按各展示场景的最大公约数：都比 9:16 宽，只上下裁，所以封面字和主体放 1:1 核心区。",
+ "canvas": {
+  "poster": {
+   "label": "海报式封面（9:16 原稿）",
+   "w": 1080,
+   "h": 1920,
+   "view_pt": 375
+  }
+ },
+ "text": {
+  "cover_text_max": 16,
+  "lines_max": 2,
+  "title_px": [
+   96,
+   112
+  ],
+  "min_px_in_grid": 60,
+  "focus_words_max": 1
+ },
+ "rules": [
+  "只出一张 9:16 图，各场景由平台自己裁",
+  "海报式：巨型字（2 到 4 个，取封面字里的核心词）就是画面；一个主体（视频里的招牌物）；强调色只给一处焦点字",
+  "封面字（完整问题）、巨型字、主体都在 1:1 核心区（y 420 到 1500，u 21.9 到 78.1）；最上最下各 330 只放背景和 IP 水印",
+  "封面字取发布标题或开头那句问题，正文能回答，不用正文没有的数字",
+  "第一帧不是封面：信息流里自动播放看的是第一帧，第一帧要亮、主体在画面里"
+ ],
+ "zones": {
+  "core": {
+   "rect": [
+    0,
+    420,
+    1080,
+    1500
+   ],
+   "put": "封面字、主体（人脸、关键视觉）"
+  },
+  "buffer": {
+   "rect": [
+    0,
+    330,
+    1080,
+    1590
+   ],
+   "put": "次要信息、装饰"
+  },
+  "sacrificial": {
+   "rect": "y<330 或 y>1590",
+   "put": "纯背景、氛围，被裁掉不心疼"
+  }
+ },
+ "zone_choice": "核心区先按 1:1（1080×1080）这一最保守假设：知识类内容常被转发到聊天和朋友圈。若确认只在视频号站内传播，核心区可放大到 6:7（1080×1260），画面张力更强。",
+ "surface": "ink",
+ "dpr": 1,
+ "read_pt": {
+  "mega": 64,
+  "head": 30,
+  "big": 22,
+  "body": 17,
+  "note": 14,
+  "_about": "head 是画面标题（≤12 字，补口播没说的那一眼）；body 是图里的字；note 是出处角标，不小于 min_pt"
+ },
+ "min_pt": 14,
+ "pad_ratio": {
+  "x": 0.08,
+  "y": 0.12
+ },
+ "ip_mark": {
+  "_about": "IP 水印：画面上是背景大字（多种摆法轮换，相邻不重复；很淡、出血裁掉一部分；第一眼看不出、细看认得出），文件里写入作者信息用来溯源。只在配色库主题里用（推文旧的 orange、teal 主题仍是底部署名行）",
+  "opacity": {
+   "light": 0.05,
+   "dark": 0.035
+  },
+  "variants": [
+   {
+    "name": "竖排 · 贴右边",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "vertical": true,
+    "size_w": 0.26,
+    "at": {
+     "right": -0.035,
+     "top": 0.03
+    }
+   },
+   {
+    "name": "倒置竖排 · 贴左边",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "vertical": true,
+    "rotate": 180,
+    "size_w": 0.26,
+    "at": {
+     "left": -0.035,
+     "bottom": 0.03
+    }
+   },
+   {
+    "name": "正放 · 压底边",
+    "text": "三桥君",
+    "size_w": 0.34,
+    "at": {
+     "right": -0.08,
+     "bottom": -0.28
+    }
+   },
+   {
+    "name": "斜放 · 拼音",
+    "text": "sanqiaojun",
+    "latin": true,
+    "size_w": 0.22,
+    "rotate": -12,
+    "at": {
+     "left": -0.15,
+     "bottom": 0.26
+    }
+   },
+   {
+    "name": "镜面 · 压顶边",
+    "text": "三桥君",
+    "size_w": 0.32,
+    "mirror": true,
+    "at": {
+     "left": -0.06,
+     "top": -0.32
+    }
+   }
+  ],
+  "check": {
+   "op_max": 0.08,
+   "op_min": 0.025,
+   "shown_min": 0.4,
+   "shown_max": 0.97
+  },
+  "meta": {
+   "Author": "三桥君 SANQIAOJUN",
+   "Copyright": "三桥君 · AI 落地记录",
+   "Source": "sanqiaojun-figure"
+  }
+ },
+ "layout": {
+  "poster": "海报式（图文穿插，同推文封面 D）：巨型字是画面，一个主体，一处强调色；封面字和主体都在 1:1 核心区"
+ },
+ "poster_check": {
+  "glyph_min": 0.7,
+  "subject_min": 0.85,
+  "touch": 0.97
+ },
+ "crops": {
+  "feed_6x7": {
+   "h": 1260,
+   "crop_y": 330
+  },
+  "grid_3x4": {
+   "h": 1440,
+   "crop_y": 240
+  },
+  "share_1x1": {
+   "h": 1080,
+   "crop_y": 420
+  },
+  "_about": "平台各自裁，只出一张图；这里只用来检查"
+ }
+}

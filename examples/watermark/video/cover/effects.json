@@ -1,0 +1,66 @@
+{
+ "_about": "水印篇视频号封面（海报式，2026-12-02）。只出一张 9:16；封面字和主体都在 1:1 核心区（u 22 到 78，u = 画布高 / 100）。",
+ "scene": "video-cover",
+ "palette": {
+  "family": "推文橙",
+  "video-cover": "dark"
+ },
+ "theme": "orange-card",
+ "nodes": {
+  "V1": {
+   "effect": "海报式",
+   "out": "cover.png",
+   "poster": {
+    "glyphs": [
+     {
+      "ch": "水",
+      "left": 1,
+      "top": 35.5,
+      "size": 28
+     },
+     {
+      "ch": "印",
+      "right": 0,
+      "top": 48.8,
+      "size": 28,
+      "hot": true,
+      "front": true,
+      "focus": true
+     }
+    ],
+    "subjects": [
+     {
+      "image": "assets/subjects/phone.svg",
+      "abs": true,
+      "left": 19,
+      "top": 35,
+      "w": 18,
+      "rotate": 7
+     }
+    ],
+    "tags": [
+     {
+      "text": "AI 生成",
+      "left": 31,
+      "top": 31.5,
+      "rotate": 7,
+      "ghost": true
+     }
+    ],
+    "deco": [
+     {
+      "rules": 6,
+      "right": 2,
+      "top": 25
+     }
+    ],
+    "caption": {
+     "left": 4,
+     "top": 22.5,
+     "w": 48,
+     "title": "关了豆包水印\n还认得出是 AI 图？"
+    }
+   }
+  }
+ }
+}

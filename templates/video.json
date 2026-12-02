@@ -1,15 +1,131 @@
 {
  "scene": "video",
- "version": "video-v0",
+ "version": "video-v0.1",
  "label": "短视频画面（视频号 / 抖音竖屏）",
- "status": "planned",
- "_about": "只登记画布和显示大小，还没有作图入口。做短视频时在这里补 read_pt、layout 和 entry。",
- "entry": null,
+ "status": "online",
+ "_about": "短视频画面（2026-12-01 v0.1）：一句口播一个画面需求，一张画面一个焦点，3 秒看懂。画面不写字幕（字幕合成时烧进字幕带），不放平台按钮能挡住的地方。字号从「全屏在手机上约 375pt 宽」倒推。改数字要升版本。",
+ "entry": "scripts/render_video.js",
  "dpr": 1,
  "surface": "ink",
- "canvas": {"main": {"label": "竖屏 9:16 全屏", "w": 1080, "h": 1920, "view_pt": 375}},
- "read_pt": {},
+ "canvas": {
+  "main": {
+   "label": "竖屏 9:16 全屏",
+   "w": 1080,
+   "h": 1920,
+   "view_pt": 375
+  }
+ },
+ "read_pt": {
+  "mega": 64,
+  "head": 30,
+  "big": 22,
+  "body": 17,
+  "note": 14,
+  "_about": "head 是画面标题（≤12 字，补口播没说的那一眼）；body 是图里的字；note 是出处角标，不小于 min_pt"
+ },
  "min_pt": 14,
- "pad_ratio": {"x": 0.08, "y": 0.12},
- "layout": "待定：上下各留出平台按钮和字幕的安全区"
+ "pad_ratio": {
+  "x": 0.08,
+  "y": 0.12
+ },
+ "layout": "顶上眉题（这一段在讲什么，等宽小字）/ 画面标题（≤12 字，大而细）/ 一种画面（spot 圈位置、layers 分层、quote 原文高亮、ui 界面、hook 开头、ask 自问）/ 出处角标。焦点只有一处用强调色。",
+ "safe": {
+  "_about": "按像素（1080×1920）。上面留给状态栏和平台标题；字幕带放口播字幕；下面和右下留给平台的头像、文案、按钮。内容只能放在 content 里。",
+  "content": {
+   "x": 80,
+   "y": 200,
+   "w": 920,
+   "h": 1100
+  },
+  "subtitle": {
+   "y": 1330,
+   "h": 180,
+   "max_chars": 14,
+   "pt": 20
+  },
+  "platform_bottom": 1520,
+  "platform_right": {
+   "x": 930,
+   "y": 900
+  }
+ },
+ "motion": {
+  "push_max": 0.05,
+  "cut": "hard",
+  "_about": "MVP 只做三种动：慢推（整段放大不超过 5%）、硬切、圈出焦点"
+ },
+ "fps": 30,
+ "ip_mark": {
+  "_about": "IP 水印：画面上是背景大字（多种摆法轮换，相邻不重复；很淡、出血裁掉一部分；第一眼看不出、细看认得出），文件里写入作者信息用来溯源。只在配色库主题里用（推文旧的 orange、teal 主题仍是底部署名行）",
+  "opacity": {
+   "light": 0.05,
+   "dark": 0.035
+  },
+  "variants": [
+   {
+    "name": "竖排 · 贴右边",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "vertical": true,
+    "size_w": 0.26,
+    "at": {
+     "right": -0.035,
+     "top": 0.03
+    }
+   },
+   {
+    "name": "倒置竖排 · 贴左边",
+    "text": "SANQIAOJUN",
+    "latin": true,
+    "vertical": true,
+    "rotate": 180,
+    "size_w": 0.26,
+    "at": {
+     "left": -0.035,
+     "bottom": 0.03
+    }
+   },
+   {
+    "name": "正放 · 压底边",
+    "text": "三桥君",
+    "size_w": 0.34,
+    "at": {
+     "right": -0.08,
+     "bottom": -0.28
+    }
+   },
+   {
+    "name": "斜放 · 拼音",
+    "text": "sanqiaojun",
+    "latin": true,
+    "size_w": 0.22,
+    "rotate": -12,
+    "at": {
+     "left": -0.15,
+     "bottom": 0.26
+    }
+   },
+   {
+    "name": "镜面 · 压顶边",
+    "text": "三桥君",
+    "size_w": 0.32,
+    "mirror": true,
+    "at": {
+     "left": -0.06,
+     "top": -0.32
+    }
+   }
+  ],
+  "check": {
+   "op_max": 0.08,
+   "op_min": 0.025,
+   "shown_min": 0.4,
+   "shown_max": 0.97
+  },
+  "meta": {
+   "Author": "三桥君 SANQIAOJUN",
+   "Copyright": "三桥君 · AI 落地记录",
+   "Source": "sanqiaojun-figure"
+  }
+ }
 }
