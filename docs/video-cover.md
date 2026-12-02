@@ -32,3 +32,6 @@ effects.json 写 `scene: video-cover`、海报块（巨型字、主体、标签�
 
 ## 没有平台原图时
 先按常见做法自己做示意，拿到真实界面或数据再微调（本人 2026-12-02 定）。
+
+## 字体
+巨型字要用 Noto Sans SC Black（900）。云端容器里没有预装中文粗体时，会退回文泉驿，字会变细、没有海报感。出图前确认 `fc-list | grep "Noto Sans SC"` 有结果；没有就从 Google Fonts 下载 900 和 700 两个字重放进 `~/.fonts` 再 `fc-cache -f`。
