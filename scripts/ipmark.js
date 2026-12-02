@@ -39,5 +39,5 @@ async function check(p, M, label) {
 // 主题的明暗：配色库主题写在 palette.tone；不在库里的按 light
 const toneOf = (root, theme) => { try { return JSON.parse(fs.readFileSync(path.join(root, 'themes', theme + '.json'), 'utf8')).palette?.tone || 'light'; } catch { return 'light'; } };
 // 溯源：给出好的 PNG 写入作者信息（看不见）
-const stamp = (file, M, extra = {}) => M?.meta && require('child_process').execFileSync('python3', [path.join(__dirname, 'png_meta.py'), 'write', file, JSON.stringify({ ...M.meta, ...extra })]);
+const stamp = (file, M, extra = {}) => M?.meta && require('child_process').execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(__dirname, 'png_meta.py'), 'write', file, JSON.stringify({ ...M.meta, ...extra })]);
 module.exports = { html, check, toneOf, stamp };

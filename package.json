@@ -1,0 +1,6 @@
+{
+  "name": "sanqiaojun-figure",
+  "private": true,
+  "description": "配图、封面、小绿书、视频画面出图（node + playwright 截图）",
+  "dependencies": { "playwright": "^1.49.0" }
+}

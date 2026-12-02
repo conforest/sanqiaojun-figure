@@ -1,7 +1,7 @@
 // 图文穿插的共用部分（封面 D、小绿书首图）：穿插检查。约定的类名：.c-poster .c-wrap 里，.gl.back span 是主体后面的大字，.gl.front span.hot 是压回主体前面的字，.subj 是主体
 const { execFileSync } = require('child_process');
 // 穿插检查（2026-11-30）：字和主体都要认得出。把要量的东西涂黑、挡它的东西涂白，数黑像素，算露出比例
-const darkCount = buf => +execFileSync('python3', ['-c', 'import sys,io;from PIL import Image;im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("L");print(sum(im.histogram()[:60]))'], { input: buf }).toString();
+const darkCount = buf => +execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), ['-c', 'import sys,io;from PIL import Image;im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("L");print(sum(im.histogram()[:60]))'], { input: buf }).toString();
 async function visibility(p) {
   // 量图专用的临时样式（黑 = 要量的东西，白 = 挡它的东西），只在这里用，不进成图
   const shot = async css => { await p.evaluate(c => { const t = document.createElement('style'); t.dataset.vis = 1; t.textContent = c; document.head.appendChild(t); }, css); const b = await p.screenshot(); await p.evaluate(() => document.querySelectorAll('style[data-vis]').forEach(e => e.remove())); return darkCount(b); };

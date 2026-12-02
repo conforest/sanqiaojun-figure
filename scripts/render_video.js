@@ -8,7 +8,7 @@ const ipmark = require('./ipmark');
 const HERE = __dirname, ROOT = path.join(HERE, '..');
 const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
 const flag = (a, k) => { const i = a.indexOf(k); return i >= 0 ? (a.splice(i, 1), true) : false; };
-const py = (...a) => execFileSync('python3', a).toString();
+const py = (...a) => execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), a).toString();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const len = s => [...String(s).replace(/\s/g, '')].length;
 // 把一句里的焦点词包成强调色（只包第一次出现）

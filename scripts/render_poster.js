@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright');
 const { visibility, judge, captionClash, outOfCanvas, measureHero, designCheck } = require('./poster'), ipmark = require('./ipmark'), { posterCard } = require('./poster_card'), { compose } = require('./poster_compose');
 const HERE = __dirname, ROOT = path.join(HERE, '..');
-const py = (...a) => execFileSync('python3', a).toString();
+const py = (...a) => execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), a).toString();
 const opt = (a, k, d) => { const i = a.indexOf(k); return i >= 0 ? a.splice(i, 2)[1] : d; };
 
 async function main() {
@@ -16,7 +16,7 @@ async function main() {
   const sizes = py(path.join(HERE, 'scene.py'), C.scene, E.canvas, '--effect', '海报式'), minPx = +sizes.match(/--min-px:(\d+)px/)[1];
   const css = f => fs.readFileSync(path.join(ROOT, 'styles', f), 'utf8'), errs = [];
   const res = JSON.parse(py(path.join(HERE, 'palette.py'), 'resolve', JSON.stringify(C.palette || C.theme), C.scene)), theme = res.name; errs.push(...res.errs);
-  const plan = require('child_process').spawnSync('python3', [path.join(HERE, 'effects.py'), 'plan', cfgFile], { encoding: 'utf8' }).stdout.split('\n').filter(l => l.startsWith('✗'));   // 有 ✗ 时 effects.py 退出码非 0，照样读它的输出
+  const plan = require('child_process').spawnSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), [path.join(HERE, 'effects.py'), 'plan', cfgFile], { encoding: 'utf8' }).stdout.split('\n').filter(l => l.startsWith('✗'));   // 有 ✗ 时 effects.py 退出码非 0，照样读它的输出
   errs.push(...plan.map(l => l.slice(2)));
   // 哪些节点出海报式：effects.json 里写了 effect = 海报式 的；顶层 default = 海报式 时，配图规格里其余节点也都出（信息版）
   const specFile = path.join(base, C.specs || 'figure-specs.json'), SPECS = fs.existsSync(specFile) ? JSON.parse(fs.readFileSync(specFile, 'utf8')) : {};

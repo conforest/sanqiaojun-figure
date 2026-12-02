@@ -6,7 +6,7 @@
 const path = require('path'), fs = require('fs');
 const { L, esc } = require('./layouts');
 const ROOT = path.join(__dirname, '..');
-const SUBJ = JSON.parse(require('child_process').execFileSync('python3', ['-c', 'import yaml,json,sys;print(json.dumps(yaml.safe_load(open(sys.argv[1]))["subjects"]))', path.join(ROOT, 'catalog', 'subjects.yaml')]).toString());
+const SUBJ = JSON.parse(require('child_process').execFileSync((process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')), ['-c', 'import yaml,json,sys;print(json.dumps(yaml.safe_load(open(sys.argv[1]))["subjects"]))', path.join(ROOT, 'catalog', 'subjects.yaml')]).toString());
 const aspect = f => { const m = fs.readFileSync(path.join(ROOT, f), 'utf8').match(/viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/); return m ? m[2] / m[1] : 1; };
 const wid = s => [...String(s).replace(/\n/g, '')].reduce((a, c) => a + (c.charCodeAt(0) < 128 ? .5 : 1), 0);
 
