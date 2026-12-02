@@ -42,9 +42,10 @@
   },
   "variants": [
    {
-    "name": "正放 · 压底边",
+    "name": "斜放 · 压底边",
     "text": "三桥君",
     "size_w": 0.36,
+    "rotate": -10,
     "at": {
      "left": 0.08,
      "bottom": -0.26
@@ -103,6 +104,7 @@
    "Author": "三桥君 SANQIAOJUN",
    "Copyright": "三桥君 · AI 落地记录",
    "Source": "sanqiaojun-figure"
-  }
+  },
+  "rule": "中文 IP 名不正放：只能倒置（180°）、镜像或斜放，让它成为版面的一部分，不被一眼读出来；拼音可以竖排。ipmark.check 会拦正放的中文。"
  }
 }
