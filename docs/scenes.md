@@ -14,7 +14,7 @@ python3 scripts/scene.py xiaolvshu card   # 输出这个画布的尺寸变量（
 | 推文配图 | `templates/wechat.json` | 上线 | 1080 × 高随内容 | 约 343pt 宽 | `scripts/render.js` |
 | 推文封面 | `templates/cover.json` | 上线 | 2.35:1（900×383）+ 1:1（383×383） | 343pt / 56pt | `scripts/render_cover.js` |
 | 小绿书 | `templates/xiaolvshu.json` | 上线 | 3:4（1080×1440） | 铺满屏宽约 375pt；首图在信息流约 180pt（待实测） | `scripts/render_xiaolvshu.js` |
-| 视频号封面 | `templates/video-cover.json` | 上线 v0.1 | 9:16（1080×1920），字和主体放中间 3:4 | 主页格子约 3:4（待实测） | 视频风格 skill 出静帧（[video-cover.md](video-cover.md)） |
+| 视频号封面 | `templates/video-cover.json` | 上线 v0.2 | 9:16（1080×1920），字和主体放中央 1:1 核心区 | 信息流 6:7、主页和分享 3:4、微信分享可能 1:1 | 视频风格 skill 出静帧（[video-cover.md](video-cover.md)） |
 | 短视频画面 | `templates/video.json` | 上线 v0.1 | 9:16（1080×1920），内容只放安全区，下面留字幕带和平台按钮 | 约 375pt | `scripts/render_video.js` |
 | 课件 | `templates/deck.json` | 外部 | 16:9（1920×1080） | — | course-html-ppt |
 
